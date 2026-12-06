@@ -127,6 +127,96 @@ jobs:
           # 6. summary
           { echo "### cc10"; echo '~~~'; wc -l cc-files.txt "$OUT/lists/assets.txt"; du -sh "$OUT"; ls "$OUT/headers"; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Wallpapers, pictures and layout code
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/cc10"
+          mkdir -p "$OUT/lists" "$OUT/wall" "$OUT/car" "$OUT/asm"
+          (cd mnt && find . -type f | sed 's|^\./||') > "$OUT/lists/all-files.txt"
+          wc -l "$OUT/lists/all-files.txt"
+
+          # wallpapers anywhere in the image
+          { grep -i 'wallpaper' "$OUT/lists/all-files.txt" | grep -vE '\.lproj/'; grep -iE '(^|/)(en|English)\.lproj/.*wallpaper' "$OUT/lists/all-files.txt"; } > "$OUT/lists/wallpaper-files.txt"
+          wc -l "$OUT/lists/wallpaper-files.txt"
+          while IFS= read -r rel; do
+            f="mnt/$rel"
+            case "$f" in
+              *.png|*.jpg|*.jpeg|*.heic|*.plist|*.strings)
+                [ "$(stat -f %z "$f")" -lt 4000000 ] || continue
+                mkdir -p "$OUT/wall/$(dirname "$rel")"
+                case "$f" in
+                  *.png) sips -s format png "$f" --out "$OUT/wall/$rel" >/dev/null 2>&1 || cp "$f" "$OUT/wall/$rel";;
+                  *) cp "$f" "$OUT/wall/$rel";;
+                esac;;
+            esac
+          done < "$OUT/lists/wallpaper-files.txt"
+
+          # every asset catalog in the image: names and sizes
+          find mnt -name '*.car' 2>/dev/null | while IFS= read -r c; do
+            xcrun assetutil --info "$c" 2>/dev/null | python3 car.py "${c#mnt}"
+          done > "$OUT/lists/assets-all.txt"
+          wc -l "$OUT/lists/assets-all.txt"
+
+          # picture extractor for .car files (CoreUI)
+          cat > extract.m <<'OBJC'
+          #import <Foundation/Foundation.h>
+          #import <ImageIO/ImageIO.h>
+          #import <objc/message.h>
+          #import <dlfcn.h>
+          int main(int argc, char **argv) {
+            @autoreleasepool {
+              dlopen("/System/Library/PrivateFrameworks/CoreUI.framework/CoreUI", RTLD_NOW);
+              NSURL *url = [NSURL fileURLWithPath:[NSString stringWithUTF8String:argv[1]]];
+              NSString *out = [NSString stringWithUTF8String:argv[2]];
+              NSError *err = nil;
+              Class C = NSClassFromString(@"CUICatalog");
+              id cat = ((id (*)(id, SEL, id, NSError **))objc_msgSend)([C alloc], NSSelectorFromString(@"initWithURL:error:"), url, &err);
+              if (!cat) { fprintf(stderr, "open failed %s\n", [[err description] UTF8String]); return 1; }
+              NSArray *names = ((id (*)(id, SEL))objc_msgSend)(cat, NSSelectorFromString(@"allImageNames"));
+              for (NSString *n in names) {
+                NSArray *imgs = ((id (*)(id, SEL, id))objc_msgSend)(cat, NSSelectorFromString(@"imagesWithName:"), n);
+                int k = 0;
+                for (id im in imgs) {
+                  CGImageRef cg = ((CGImageRef (*)(id, SEL))objc_msgSend)(im, NSSelectorFromString(@"image"));
+                  if (!cg) continue;
+                  double sc = ((double (*)(id, SEL))objc_msgSend)(im, NSSelectorFromString(@"scale"));
+                  NSString *fn = [NSString stringWithFormat:@"%@/%@@%dx_%d.png", out, [n stringByReplacingOccurrencesOfString:@"/" withString:@"_"], (int)sc, k++];
+                  CGImageDestinationRef d = CGImageDestinationCreateWithURL((__bridge CFURLRef)[NSURL fileURLWithPath:fn], CFSTR("public.png"), 1, NULL);
+                  CGImageDestinationAddImage(d, cg, NULL);
+                  CGImageDestinationFinalize(d);
+                  CFRelease(d);
+                }
+              }
+            }
+            return 0;
+          }
+          OBJC
+          sed -i '' 's/^          //' extract.m
+          clang -fobjc-arc -framework Foundation -framework ImageIO -framework CoreGraphics extract.m -o extract 2> "$OUT/car/build.err"
+          ls -l extract >> "$OUT/car/build.err"
+          for c in $(find mnt/System/Library/PrivateFrameworks/ControlCenterUI.framework mnt/System/Library/PrivateFrameworks/ControlCenterUIKit.framework mnt/System/Library/PrivateFrameworks/MediaControls.framework mnt/System/Library/PrivateFrameworks/PhotosUIPrivate.framework mnt/System/Library/PrivateFrameworks/PhotosUICore.framework mnt/System/Library/Frameworks/PhotosUI.framework mnt/System/Library/CoreServices/SpringBoard.app mnt/Applications/Preferences.app mnt/System/Library/PreferenceBundles -name '*.car' 2>/dev/null | tr ' ' '#'); do
+            c=$(echo "$c" | tr '#' ' ')
+            d="$OUT/car/$(echo "${c#mnt/System/Library/}" | sed 's|/Assets.car||; s|/|_|g')"
+            mkdir -p "$d"
+            ./extract "$c" "$d" 2>> "$OUT/car/build.err"
+            echo "$c: $(ls "$d" | wc -l) pictures" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          # layout code of Control Center
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          H="$OUT/headers/ControlCenterUI.h"
+          grep -hoE '^-\[(CCUIControlCenterRootView|CCUIControlCenterPagePlatterView|CCUIControlCenterSectionView|CCUIControlCenterContainerView|CCUIControlCenterViewController|CCUIControlCenterPageContainerViewController|CCUISystemControlsPageViewController|CCUIButtonStack|CCUIButtonStackPagingView|CCUIButtonLikeSectionSplitView|CCUIBrightnessContentView|CCUIBrightnessSectionController|CCUIControlCenterPushButton|CCUIControlCenterPageControl|CCUISettingsSectionController|CCUIQuickLaunchSectionController|CCUIAirStuffSectionController|CCUINightShiftContentView|CCUIButtonController|CCUISettingButtonController|CCUIControlCenterStatusView) [A-Za-z:_]+\]' "$H" | grep -E ' [_a-zA-Z:]*(ayout|rame|eight|idth|ize|nset|ounds|etup|init|oadView|iewDidLoad|etrics)' | sort -u | head -160 > "$OUT/asm/symbols.txt"
+          wc -l "$OUT/asm/symbols.txt"
+          end=$(( $(date +%s) + 1500 ))
+          while IFS= read -r sym; do
+            [ $(date +%s) -lt $end ] || { echo "time is up" >> "$GITHUB_STEP_SUMMARY"; break; }
+            echo "=== $sym" >> "$OUT/asm/ControlCenterUI.s"
+            perl -e 'alarm shift; exec @ARGV' 90 ipsw dyld disass "$D" --symbol "$sym" --symbol-image ControlCenterUI 2>/dev/null | grep -v '^ *$' | cut -c1-160 >> "$OUT/asm/ControlCenterUI.s"
+          done < "$OUT/asm/symbols.txt"
+          { echo "### extra"; echo '~~~'; du -sh "$OUT"/*; wc -l "$OUT/asm/ControlCenterUI.s" "$OUT/lists/wallpaper-files.txt"; cat "$OUT/car/build.err" | head -20; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Commit data
         run: |
           git config user.name "github-actions"
