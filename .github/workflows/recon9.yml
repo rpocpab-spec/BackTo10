@@ -1,0 +1,150 @@
+name: recon9
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  lock10:
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+      - name: Headers, files and strings
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/ln10"
+          mkdir -p "$OUT/headers" "$OUT/lists" "$OUT/strings" "$OUT/asm" "$OUT/res"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          ipsw dyld info "$D" --dylibs 2>/dev/null | grep -Eo '/System/[^ ]+' | sort -u > "$OUT/lists/all-dylibs.txt"
+          grep -Ei 'notification|bulletin|SpringBoard|lock|CoverSheet|today|widget|NotificationCenter|CameraUI|MediaControls|Passbook|PassKitUI|SpotlightUI|Search|Siri|Assistant|BatteryCenter|SpringBoardFoundation|UIKit$|UserNotifications' "$OUT/lists/all-dylibs.txt" > "$OUT/lists/relevant.txt"
+          wc -l "$OUT/lists/relevant.txt"
+          while read -r path; do
+            name=$(basename "$path")
+            ipsw class-dump "$D" "$path" > "$OUT/headers/$name.h" 2>/dev/null
+            [ -s "$OUT/headers/$name.h" ] || rm -f "$OUT/headers/$name.h"
+            ipsw dyld macho "$D" "$path" --strings > "$OUT/strings/$name.strings.txt" 2>/dev/null
+            [ -s "$OUT/strings/$name.strings.txt" ] || rm -f "$OUT/strings/$name.strings.txt"
+          done < "$OUT/lists/relevant.txt"
+          # binaries on the disk
+          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/PrivateFrameworks mnt/System/Library/Frameworks mnt/System/Library/SpringBoardPlugins mnt/System/Library/PreferenceBundles mnt/Applications/Preferences.app -type f 2>/dev/null | while IFS= read -r f; do
+            file -b "$f" | grep -q 'Mach-O' || continue
+            case "$f" in *SpringBoard.app/SpringBoard|*Lock*|*Notification*|*Bulletin*|*Widget*|*Today*|*Passcode*) ;; *) continue;; esac
+            n=$(basename "$f")
+            ipsw class-dump "$f" > "$OUT/headers/disk-$n.h" 2>/dev/null
+            ipsw macho info "$f" --strings > "$OUT/strings/disk-$n.strings.txt" 2>/dev/null
+            [ -s "$OUT/headers/disk-$n.h" ] || rm -f "$OUT/headers/disk-$n.h"
+            [ -s "$OUT/strings/disk-$n.strings.txt" ] || rm -f "$OUT/strings/disk-$n.strings.txt"
+          done
+          # files: lock screen, notifications, today, bulletins
+          find mnt/System mnt/Applications -type f \( -ipath '*SpringBoard.app*' -o -ipath '*UserNotifications*' -o -ipath '*NotificationCenter*' -o -ipath '*Bulletin*' -o -ipath '*SpringBoardUI*' -o -ipath '*Passcode*' -o -ipath '*CameraUI*' -o -ipath '*TodayView*' -o -ipath '*Widget*' \) 2>/dev/null | grep -vE '\.lproj/|Fonts' > files.txt
+          while IFS= read -r f; do
+            rel="${f#mnt/}"
+            size=$(stat -f %z "$f")
+            case "$f" in
+              *.png)
+                dim=$(sips -g pixelWidth -g pixelHeight "$f" 2>/dev/null | awk '/pixel/ {printf "%s ", $2}')
+                printf '%s\t%s\t%s\n' "$rel" "$size" "$dim"
+                if [ "$size" -lt 400000 ]; then mkdir -p "$OUT/res/$(dirname "$rel")"; sips -s format png "$f" --out "$OUT/res/$rel" >/dev/null 2>&1 || cp "$f" "$OUT/res/$rel"; fi;;
+              *.plist|*.strings|*.json)
+                printf '%s\t%s\n' "$rel" "$size"
+                if [ "$size" -lt 300000 ]; then mkdir -p "$OUT/res/$(dirname "$rel")"; cp "$f" "$OUT/res/$rel"; plutil -convert xml1 "$OUT/res/$rel" 2>/dev/null; fi;;
+              *) printf '%s\t%s\n' "$rel" "$size";;
+            esac
+          done < files.txt > "$OUT/lists/files.txt"
+          # localised strings of English
+          find mnt/System/Library/CoreServices/SpringBoard.app/en.lproj mnt/System/Library/CoreServices/SpringBoard.app/English.lproj -name '*.strings' 2>/dev/null | while IFS= read -r f; do
+            rel="${f#mnt/}"; mkdir -p "$OUT/res/$(dirname "$rel")"; cp "$f" "$OUT/res/$rel"; plutil -convert xml1 "$OUT/res/$rel" 2>/dev/null
+          done
+          du -sh "$OUT"/*
+      - name: Asset catalogs
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/ln10/car"
+          mkdir -p "$OUT"
+          cat > extract.m <<'OBJC'
+          #import <Foundation/Foundation.h>
+          #import <ImageIO/ImageIO.h>
+          #import <objc/message.h>
+          #import <dlfcn.h>
+          int main(int argc, char **argv) {
+            @autoreleasepool {
+              dlopen("/System/Library/PrivateFrameworks/CoreUI.framework/CoreUI", RTLD_NOW);
+              NSURL *url = [NSURL fileURLWithPath:[NSString stringWithUTF8String:argv[1]]];
+              NSString *out = [NSString stringWithUTF8String:argv[2]];
+              NSError *err = nil;
+              Class C = NSClassFromString(@"CUICatalog");
+              id cat = ((id (*)(id, SEL, id, NSError **))objc_msgSend)([C alloc], NSSelectorFromString(@"initWithURL:error:"), url, &err);
+              if (!cat) { fprintf(stderr, "open failed %s\n", [[err description] UTF8String]); return 1; }
+              NSArray *names = ((id (*)(id, SEL))objc_msgSend)(cat, NSSelectorFromString(@"allImageNames"));
+              for (NSString *n in names) {
+                NSArray *imgs = ((id (*)(id, SEL, id))objc_msgSend)(cat, NSSelectorFromString(@"imagesWithName:"), n);
+                int k = 0;
+                for (id im in imgs) {
+                  CGImageRef cg = ((CGImageRef (*)(id, SEL))objc_msgSend)(im, NSSelectorFromString(@"image"));
+                  if (!cg) continue;
+                  double sc = ((double (*)(id, SEL))objc_msgSend)(im, NSSelectorFromString(@"scale"));
+                  NSString *fn = [NSString stringWithFormat:@"%@/%@@%dx_%d.png", out, [n stringByReplacingOccurrencesOfString:@"/" withString:@"_"], (int)sc, k++];
+                  CGImageDestinationRef d = CGImageDestinationCreateWithURL((__bridge CFURLRef)[NSURL fileURLWithPath:fn], CFSTR("public.png"), 1, NULL);
+                  CGImageDestinationAddImage(d, cg, NULL);
+                  CGImageDestinationFinalize(d);
+                  CFRelease(d);
+                }
+              }
+            }
+            return 0;
+          }
+          OBJC
+          sed -i '' 's/^          //' extract.m
+          clang -fobjc-arc -framework Foundation -framework ImageIO -framework CoreGraphics extract.m -o extract 2> "$OUT/build.err"
+          find mnt/System mnt/Applications -name '*.car' 2>/dev/null > cars.txt
+          while IFS= read -r c; do
+            case "$c" in *SpringBoard.app*|*UserNotifications*|*SpringBoardUI*|*SpringBoardFoundation*|*NotificationCenter*|*Bulletin*|*CameraUI*|*MediaControls*|*BatteryCenter*|*Passcode*|*Lock*) ;; *) continue;; esac
+            d="$OUT/$(echo "${c#mnt/System/Library/}" | sed 's|/Assets.car||; s|/|_|g')"
+            mkdir -p "$d"
+            ./extract "$c" "$d" 2>> "$OUT/build.err"
+            xcrun assetutil --info "$c" > "$d/info.json" 2>/dev/null
+            echo "$c: $(ls "$d" | wc -l)" >> "$GITHUB_STEP_SUMMARY"
+          done < cars.txt
+          du -sh "$OUT"
+      - name: Disassembly
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/ln10/asm"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          P=/System/Library/PrivateFrameworks
+          for path in $P/UserNotificationsUIKit.framework/UserNotificationsUIKit $P/SpringBoardUI.framework/SpringBoardUI $P/SpringBoardUIServices.framework/SpringBoardUIServices $P/BulletinBoard.framework/BulletinBoard; do
+            name=$(basename "$path")
+            perl -e 'alarm shift; exec @ARGV' 1800 ipsw dyld disass "$D" --image "$path" --cache "$PWD/dsc.a2s" --force 2> "$name.err" | python3 "$GITHUB_WORKSPACE/scripts/annotate.py" "$D" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 | gzip -9 > "$OUT/$name.s.gz"
+            echo "disass $name: $(du -h "$OUT/$name.s.gz" | cut -f1)" >> "$GITHUB_STEP_SUMMARY"
+          done
+          sb=mnt/System/Library/CoreServices/SpringBoard.app/SpringBoard
+          perl -e 'alarm shift; exec @ARGV' 3000 ipsw macho disass "$sb" 2> sb.err | python3 "$GITHUB_WORKSPACE/scripts/annotate.py" "$sb" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 | gzip -9 > "$OUT/SpringBoard.s.gz"
+          tail -3 sb.err >> "$GITHUB_STEP_SUMMARY"
+          du -sh "$OUT"/* >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@users.noreply.github.com
+          git add ln10
+          git commit -m "recon9: iOS 10.3.3 notification center, notifications, lock screen [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
