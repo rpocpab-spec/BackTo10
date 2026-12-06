@@ -1546,7 +1546,7 @@ mov	x19, x0
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xd18] ; _OBJC_IVAR_$_PLPhotoTileViewController._imageSize
 add	x8, x19, x8
-ldp	d10, d11, [x8]
+ldp	d10, d11, [x8]  ;= 1.08997e-311, 1.08996e-311
 adrp	x8, 0x1a68c9000
 ldr	x20, [x8, #0xea0] ; sel_isViewLoaded
 mov	x1, x20
@@ -1566,7 +1566,7 @@ b	loc_18e80d938 ; ⤵ 0x14
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xcd8] ; _OBJC_IVAR_$_PLPhotoTileViewController._tileFrame
 add	x8, x19, x8
-ldp	d8, d9, [x8, #0x10]
+ldp	d8, d9, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 0x18e80d938:  ; loc_18e80d938
 adrp	x8, 0x1a68cd000
 ldrsw	x23, [x8, #0xc98] ; _OBJC_IVAR_$_PLPhotoTileViewController._tileParentIsPageController
@@ -2222,7 +2222,7 @@ ldr	x1, [x8, #0x700] ; sel_contentSize
 bl	0x18775d530
 fsub	d2, d9, d1
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0xe8]
+ldr	d3, [x8, #0xe8]  ;= 110
 fcmp	d2, d3
 fccmp	d9, d1, #0x4, gt
 fcsel	d2, d2, d3, gt
@@ -2365,15 +2365,15 @@ mov	x19, x0
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xcd8] ; _OBJC_IVAR_$_PLPhotoTileViewController._tileFrame
 add	x8, x19, x8
-ldp	d8, d9, [x8]
-ldp	d10, d11, [x8, #0x10]
+ldp	d8, d9, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d10, d11, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xbc0] ; sel_isTVOut
 bl	0x18775d530
 adrp	x8, 0x1a68d0000
-ldr	d0, [x8, #0xdf0] ; ___TVOutTileSize.0
+ldr	d0, [x8, #0xdf0] ; ___TVOutTileSize.0  ;= 0
 adrp	x8, 0x1a68d0000
-ldr	d1, [x8, #0xdf8] ; ___TVOutTileSize.1
+ldr	d1, [x8, #0xdf8] ; ___TVOutTileSize.1  ;= 0
 cmp	w0, #0
 fcsel	d10, d0, d10, ne
 fcsel	d11, d1, d11, ne
@@ -2862,8 +2862,8 @@ adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xd18] ; _OBJC_IVAR_$_PLPhotoTileViewController._imageSize
 add	x8, x19, x8
 adrp	x9, 0x18e899000
-ldr	d0, [x9, #0x270]
-ldp	d1, d2, [x8]
+ldr	d0, [x9, #0x270]  ;= 0.0166
+ldp	d1, d2, [x8]  ;= 1.08997e-311, 1.08996e-311
 fmul	d3, d1, d0
 fmul	d4, d2, d0
 fcmp	d3, d4
@@ -2891,7 +2891,7 @@ mov	w8, #0
 0x18e80ecbc:  ; loc_18e80ecbc
 cmp	w8, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x278]
+ldr	d0, [x8, #0x278]  ;= 1.15
 fcsel	d1, d0, d9, ne
 ldr	d2, [x19, x24]
 fcsel	d0, d0, d8, ne
@@ -3002,9 +3002,9 @@ mov	v9.16b, v3.16b
 b	loc_18e80ee64 ; ⤵ 0x14
 0x18e80ee54:  ; loc_18e80ee54
 adrp	x8, 0x1a68d0000
-ldr	d8, [x8, #0xdf0] ; ___TVOutTileSize.0
+ldr	d8, [x8, #0xdf0] ; ___TVOutTileSize.0  ;= 0
 adrp	x8, 0x1a68d0000
-ldr	d9, [x8, #0xdf8] ; ___TVOutTileSize.1
+ldr	d9, [x8, #0xdf8] ; ___TVOutTileSize.1  ;= 0
 0x18e80ee64:  ; loc_18e80ee64
 adrp	x25, 0x1a68cc000
 ldr	x0, [x25, #0xe78] ; _OBJC_CLASS_$_UIApplication
@@ -3102,11 +3102,11 @@ str	d0, [x8, #0xdd8]
 b	loc_18e80f020 ; ⤵ 0x5c
 0x18e80efc8:  ; loc_18e80efc8
 adrp	x19, 0x1a68d0000
-ldr	d0, [x19, #0xdd8] ; ___cloudDerivativeLoadStartTime
+ldr	d0, [x19, #0xdd8] ; ___cloudDerivativeLoadStartTime  ;= 0
 fcmp	d0, #0.00000000
 b.le	loc_18e80f020 ; ⤵ 0x4c
 bl	0x18775dc44
-ldr	d1, [x19, #0xdd8]
+ldr	d1, [x19, #0xdd8]  ;= 0
 fsub	d0, d0, d1
 bl	_PLSAggregateDictionaryKeyForPhotoStreamTimeToFullResolution
 cbz	x0, loc_18e80eff4 ; ⤵ 0xc
@@ -3117,7 +3117,7 @@ str	xzr, [x19, #0xdd8]
 b	loc_18e80f020 ; ⤵ 0x28
 0x18e80effc:  ; loc_18e80effc
 adrp	x19, 0x1a68d0000
-ldr	d0, [x19, #0xdd8] ; ___cloudDerivativeLoadStartTime
+ldr	d0, [x19, #0xdd8] ; ___cloudDerivativeLoadStartTime  ;= 0
 fcmp	d0, #0.00000000
 b.ne	loc_18e80f020 ; ⤵ 0x18
 bl	0x18775dc44
@@ -3413,13 +3413,13 @@ ldrsw	x9, [x9, #0xcac] ; _OBJC_IVAR_$_PLPhotoTileViewController._imageView
 ldr	x2, [x19, x9]
 adrp	x9, 0x1a68c8000
 ldr	x1, [x9, #0x300] ; sel_convertRect:fromView:
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xce4] ; _OBJC_IVAR_$_PLPhotoTileViewController._cropOverlayRect
 add	x8, x19, x8
-ldp	d2, d3, [x8]
+ldp	d2, d3, [x8]  ;= 1.08997e-311, 1.08996e-311
 fsub	d0, d0, d2
 fsub	d1, d1, d3
 ldr	x0, [x19, x20]
@@ -3760,8 +3760,8 @@ tbnz	w8, #0x1f, loc_18e80f994 ; ⤵ 0x30
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xcec] ; _OBJC_IVAR_$_PLPhotoTileViewController._cropRect
 add	x8, x19, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 adrp	x8, 0x1a34b7000
 ldr	x8, [x8, #0x108] ; __got._CGRectZero
 ldp	d4, d5, [x8]
@@ -5179,7 +5179,7 @@ mov	x0, #0
 bl	j__dispatch_time
 mov	x1, x0
 ldr	x0, [x19, x22]
-mov	x2, #0xffffffffffffffff
+mov	x2, #0xffffffffffffffff  ;= nan
 mov	x3, #0x200000000
 movk	x3, #0x540b, lsl #0x10
 movk	x3, #0xe400
@@ -8120,7 +8120,7 @@ b.ne	loc_18e813bd8 ; ⤵ 0x23c
 adrp	x8, 0x1a68c8000
 ldr	x24, [x8, #0x118] ; sel__newOverlayViewWithFrame:lighterEdgeOnTop:
 adrp	x8, 0x18e899000
-ldr	d9, [x8]
+ldr	d9, [x8]  ;= 53
 movi	v1.16b, #0
 mov	v0.16b, v11.16b
 mov	v2.16b, v8.16b
@@ -8143,7 +8143,7 @@ mov	x1, x22
 bl	0x18775d530
 fadd	d0, d12, d10
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x8]
+ldr	d1, [x8, #0x8]  ;= -53
 fadd	d1, d0, d1
 orr	w2, wzr, #0x1
 mov	v0.16b, v11.16b
@@ -8546,8 +8546,8 @@ ldrsw	x8, [x8, #0x724] ; _OBJC_IVAR_$_PLCropOverlay._cropRect
 add	x8, x19, x8
 adrp	x9, 0x1a68c8000
 ldr	x1, [x9, #0x2c8] ; sel_setCropRect:
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 bl	0x18775d530
 0x18e81404c:  ; loc_18e81404c
 adrp	x8, 0x1a68c8000
@@ -8570,10 +8570,10 @@ mov	v13.16b, v0.16b
 cmp	w20, #0x6
 b.ne	loc_18e8140b4 ; ⤵ 0x20
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x18]
+ldr	d0, [x8, #0x18]  ;= -49
 fadd	d13, d13, d0
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x20]
+ldr	d3, [x8, #0x20]  ;= 49
 mov	v14.16b, v11.16b
 b	loc_18e81412c ; ⤵ 0x7c
 0x18e8140b4:  ; loc_18e8140b4
@@ -8590,7 +8590,7 @@ bl	0x18775d530
 fmov	d1, #1.00000000
 fdiv	d0, d1, d0
 adrp	x8, 0x18e899000
-ldr	d15, [x8, #0x10]
+ldr	d15, [x8, #0x10]  ;= 72
 fadd	d0, d0, d15
 fsub	d13, d13, d0
 mov	v0.16b, v8.16b
@@ -8737,9 +8737,9 @@ mov	v3.16b, v10.16b
 mov	x1, x20
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x28]
+ldr	d2, [x8, #0x28]  ;= 132
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x30]
+ldr	d3, [x8, #0x30]  ;= 52
 movi	v0.16b, #0
 movi	v1.16b, #0
 movi	v4.16b, #0
@@ -8755,10 +8755,10 @@ fcvt	s0, d0
 frinta	s0, s0
 fcvt	d0, s0
 adrp	x8, 0x18e899000
-ldr	d4, [x8, #0x38]
+ldr	d4, [x8, #0x38]  ;= -132
 fadd	d0, d0, d4
 adrp	x8, 0x18e899000
-ldr	d4, [x8, #0x40]
+ldr	d4, [x8, #0x40]  ;= 148
 fadd	d0, d0, d4
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x734] ; _OBJC_IVAR_$_PLCropOverlay._okButton
@@ -9002,7 +9002,7 @@ mov	x1, x20
 bl	0x18775d530
 tbz	w0, #0, loc_18e814704 ; ⤵ 0x10
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0x48]
+ldr	d9, [x8, #0x48]  ;= 480
 b	loc_18e81473c ; ⤵ 0x3c
 0x18e814704:  ; loc_18e814704
 adrp	x8, 0x1a68cc000
@@ -9076,8 +9076,8 @@ ldrsw	x8, [x8, #0x724] ; _OBJC_IVAR_$_PLCropOverlay._cropRect
 add	x8, x19, x8
 adrp	x9, 0x1a68c8000
 ldr	x1, [x9, #0x2c8] ; sel_setCropRect:
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 bl	0x18775d530
 ldr	x0, [x19, x22]
 adrp	x8, 0x1a68c8000
@@ -10576,8 +10576,8 @@ cbz	x0, loc_18e815ec8 ; ⤵ 0xa4
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x724] ; _OBJC_IVAR_$_PLCropOverlay._cropRect
 add	x8, x19, x8
-ldp	d8, d9, [x8]
-ldp	d10, d11, [x8, #0x10]
+ldp	d8, d9, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d10, d11, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 b	loc_18e815f44 ; ⤵ 0x108
 0x18e815e40:  ; loc_18e815e40
 adrp	x8, 0x1a68cd000
@@ -11357,9 +11357,9 @@ ldr	x0, [x22, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x20, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x50]
+ldr	d0, [x8, #0x50]  ;= 0.098
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x58]
+ldr	d1, [x8, #0x58]  ;= 0.62
 mov	x1, x20
 bl	0x18775d530
 adrp	x8, 0x1a68c8000
@@ -11377,7 +11377,7 @@ fadd	d0, d8, d0
 fcvt	s14, d0
 ldr	x0, [x22, #0xe30]
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x60]
+ldr	d1, [x8, #0x60]  ;= 0.37
 fmov	d13, #1.00000000
 mov	v0.16b, v13.16b
 mov	x1, x20
@@ -11526,8 +11526,8 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x770] ; _OBJC_IVAR_$_PLCropOverlayCropView._cropRect
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLCropOverlayCropView drawRect:]:
 stp	d13, d12, [sp, #-0x60]!
@@ -11715,11 +11715,11 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x794] ; _OBJC_IVAR_$_PLEmptyAlbumView._edgeInsets
 add	x8, x0, x8
-ldr	d4, [x8, #0x8]
+ldr	d4, [x8, #0x8]  ;= 1.08996e-311
 fcmp	d4, d1
 b.ne	loc_18e816f1c ; ⤵ 0x1c
-ldp	d4, d5, [x8, #0x10]
-ldr	d6, [x8]
+ldp	d4, d5, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
+ldr	d6, [x8]  ;= 1.08997e-311
 fcmp	d4, d2
 fccmp	d5, d3, #0, eq
 fccmp	d6, d0, #0, eq
@@ -12371,9 +12371,9 @@ ldr	x1, [x8, #0x5c8] ; sel_isPhotoStreamAlbum
 bl	0x18775d530
 cmp	w0, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x68]
+ldr	d0, [x8, #0x68]  ;= 38
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x70]
+ldr	d1, [x8, #0x70]  ;= 58
 fcsel	d0, d1, d0, ne
 fsub	d0, d8, d0
 fcvt	s0, d0
@@ -12690,7 +12690,7 @@ cbz	w8, loc_18e817dd0 ; ⤵ 0x6c
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x78]
+ldr	d0, [x8, #0x78]  ;= 0.7
 fmov	d1, #1.00000000
 bl	0x18775d530
 mov	x2, x0
@@ -12717,11 +12717,11 @@ b	loc_18e817e44 ; ⤵ 0x78
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x80]
+ldr	d0, [x8, #0x80]  ;= 0.501961
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x88]
+ldr	d1, [x8, #0x88]  ;= 0.533333
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x90] ; "\xb3\xb2\xb2\xb2\xb2\xb2\xe2?ffffff\xd6?"
+ldr	d2, [x8, #0x90] ; "\xb3\xb2\xb2\xb2\xb2\xb2\xe2?ffffff\xd6?"  ;= 0.584314
 fmov	d3, #1.00000000
 bl	0x18775d530
 mov	x2, x0
@@ -12858,7 +12858,7 @@ cbz	w8, loc_18e818040 ; ⤵ 0x48
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x78]
+ldr	d0, [x8, #0x78]  ;= 0.7
 fmov	d1, #1.00000000
 bl	0x18775d530
 mov	x2, x0
@@ -12876,11 +12876,11 @@ b	loc_18e818090 ; ⤵ 0x54
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x80]
+ldr	d0, [x8, #0x80]  ;= 0.501961
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x88]
+ldr	d1, [x8, #0x88]  ;= 0.533333
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x90] ; "\xb3\xb2\xb2\xb2\xb2\xb2\xe2?ffffff\xd6?"
+ldr	d2, [x8, #0x90] ; "\xb3\xb2\xb2\xb2\xb2\xb2\xe2?ffffff\xd6?"  ;= 0.584314
 fmov	d3, #1.00000000
 bl	0x18775d530
 mov	x2, x0
@@ -13207,8 +13207,8 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x794] ; _OBJC_IVAR_$_PLEmptyAlbumView._edgeInsets
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLEmptyAlbumView album]:
 adrp	x8, 0x1a68cd000
@@ -13302,7 +13302,7 @@ ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 cmp	w20, #0x1
 b.ne	loc_18e8186b0 ; ⤵ 0x14
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x98] ; "ffffff\xd6?"
+ldr	d1, [x8, #0x98] ; "ffffff\xd6?"  ;= 0.35
 fmov	d0, #1.00000000
 b	loc_18e8186b8 ; ⤵ 0xc
 0x18e8186b0:  ; loc_18e8186b0
@@ -15518,9 +15518,9 @@ ldr	x1, [x8, #0x810] ; sel_setProgressDone
 b	0x18775d530
 -[PLUIImageViewController previewFrame]:
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0xa0]
+ldr	d2, [x8, #0xa0]  ;= 320
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0xa8]
+ldr	d3, [x8, #0xa8]  ;= 426
 fmov	d1, #1.00000000
 movi	v0.16b, #0
 ret
@@ -15574,10 +15574,10 @@ ldr	x1, [x8, #0xf8] ; sel_userInterfaceIdiom
 bl	0x18775d530
 cmp	x0, #0x1
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xa0]
+ldr	d0, [x8, #0xa0]  ;= 320
 fcsel	d2, d0, d11, eq
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xa8]
+ldr	d0, [x8, #0xa8]  ;= 426
 fcsel	d3, d0, d10, eq
 mov	v0.16b, v8.16b
 mov	v1.16b, v9.16b
@@ -15755,7 +15755,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x868] ; sel_setPreferredContentSize:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xa0]
+ldr	d0, [x8, #0xa0]  ;= 320
 mov	v1.16b, v3.16b
 mov	x0, x19
 bl	0x18775d530
@@ -16237,8 +16237,8 @@ ldrsw	x8, [x8, #0x7f4] ; _OBJC_IVAR_$_PLUIImageViewController._cropRect
 add	x8, x19, x8
 adrp	x9, 0x1a68c8000
 ldr	x1, [x9, #0x970] ; sel_setCropOverlayRect:forCropRect:
-ldp	d4, d5, [x8]
-ldp	d6, d7, [x8, #0x10]
+ldp	d4, d5, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d6, d7, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 mov	x0, x25
 bl	0x18775d530
 b	loc_18e81b2ac ; ⤵ 0xc
@@ -18154,7 +18154,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0xb8] ; "333333\xd3?"
+ldr	d1, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 movi	v0.16b, #0
 bl	0x18775d530
 mov	x25, x0
@@ -21415,9 +21415,9 @@ ldr	x1, [x8, #0xf70] ; sel__shouldShowSlalomEditor
 bl	0x18775d530
 cmp	w0, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xc0]
+ldr	d0, [x8, #0xc0]  ;= 42
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x10]
+ldr	d1, [x8, #0x10]  ;= 72
 fcsel	d0, d1, d0, ne
 ldp	fp, lr, [sp], #0x10
 ret
@@ -21510,7 +21510,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xc8]
+ldr	d0, [x8, #0xc8]  ;= 0.101961
 fmov	d1, #0.75000000
 bl	0x18775d530
 mov	x2, x0
@@ -23289,7 +23289,7 @@ ldr	x2, [x8, #0x190] ; sel__updatePosterFrameVisibility
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x198] ; sel_performSelector:withObject:afterDelay:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 mov	x0, x19
 mov	x3, #0
 bl	0x18775d530
@@ -24853,7 +24853,7 @@ mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x93c] ; _OBJC_IVAR_$_PLVideoView._lastScrubbedValue
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x940] ; _OBJC_IVAR_$_PLVideoView._lastActualValue
@@ -25261,7 +25261,7 @@ adrp	x8, 0x1a68c8000
 ldr	x23, [x8, #0x78] ; sel_addObject:
 adrp	x25, 0x1a68cc000
 adrp	x8, 0x18e899000
-ldr	d13, [x8, #0xd8] ; "\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d13, [x8, #0xd8] ; "\xfc\xa9\xf1\xd2MbP\xbf"  ;= -0.001
 mov	v11.16b, v8.16b
 0x18e8237ec:  ; loc_18e8237ec
 ldr	x0, [x25, #0xe00]
@@ -26493,7 +26493,7 @@ orr	w9, w9, #0x1
 strb	w9, [x19, x8]
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x93c] ; _OBJC_IVAR_$_PLVideoView._lastScrubbedValue
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 0x18e824994:  ; loc_18e824994
 adrp	x8, 0x1a68c9000
@@ -27016,7 +27016,7 @@ ldrsw	x8, [x8, #0x950] ; _OBJC_IVAR_$_PLVideoView._thumbnailSize
 add	x8, x0, x8
 adrp	x9, 0x1a68c9000
 ldr	x1, [x9, #0x120] ; sel__configureImageGenerator:thumbnailSize:forSummaryThumbnails:
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 ldr	w3, [sp, #0x14]
 mov	x2, x19
 bl	0x18775d530
@@ -27378,7 +27378,7 @@ b.ne	loc_18e825684 ; ⤵ 0x14
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x950] ; _OBJC_IVAR_$_PLVideoView._thumbnailSize
 add	x8, x20, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 0x18e825684:  ; loc_18e825684
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x598] ; sel_setMaximumSize:
@@ -27483,7 +27483,7 @@ bl	0x18775f428
 mov	v9.16b, v0.16b
 mov	v10.16b, v2.16b
 adrp	x8, 0x18e899000
-ldr	s0, [x8, #0x118]
+ldr	s0, [x8, #0x118]  ;= -90
 fadd	s0, s8, s0
 fcvt	d8, s0
 adrp	x8, 0x1a68cd000
@@ -27494,7 +27494,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe0] ; sel_initWithFrame:
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0xe0]
+ldr	d3, [x8, #0xe0]  ;= 90
 mov	v0.16b, v9.16b
 mov	v1.16b, v8.16b
 mov	v2.16b, v10.16b
@@ -27954,7 +27954,7 @@ ldr	x2, [x8, #0xf20] ; sel__scrubberAnimationFinished
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x198] ; sel_performSelector:withObject:afterDelay:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 mov	x3, #0
 b	0x18775d530
 -[PLVideoView _scrubberAnimationFinished]:
@@ -28222,7 +28222,7 @@ ldr	x3, [x8, #0x628] ; sel__updateTrimProgress
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x4d0] ; sel_scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 orr	w5, wzr, #0x1
 mov	x2, x19
 mov	x4, #0
@@ -29023,7 +29023,7 @@ mov	v0.16b, v8.16b
 bl	0x18775fd74
 add	x9, sp, #0xd0
 ldp	q2, q0, [x9, #0xa0]
-ldr	q1, [x9, #0x90]
+ldr	q1, [x9, #0x90]  ;= 0, 1.97626e-322
 stp	q2, q0, [x9, #0x10]
 ldr	x0, [x23, #0x58]
 adrp	x8, 0x1a68c9000
@@ -29036,7 +29036,7 @@ ldur	q0, [x23, #0xff]
 str	q0, [sp, #0xb0]
 ldr	x8, [sp, #0x140]
 str	x8, [sp, #0xa0]
-ldr	q0, [x9, #0x60]
+ldr	q0, [x9, #0x60]  ;= 0, 1.97626e-322
 str	q0, [sp, #0x90]
 add	x2, sp, #0xd0
 add	x3, sp, #0xb0
@@ -29055,7 +29055,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x6e0] ; sel_initWithSlowMotionTimeRange:rate:
 add	x8, sp, #0xd0
-ldr	q1, [x8, #0x50]
+ldr	q1, [x8, #0x50]  ;= 1.08977e-311, 1.08977e-311
 str	q1, [sp, #0x80]
 ldp	q1, q2, [x8, #0x30]
 stp	q1, q2, [sp, #0x60]
@@ -30036,7 +30036,7 @@ fdiv	d0, d0, d1
 fcvt	s0, d0
 fcvt	d0, s0
 adrp	x8, 0x18e899000
-ldr	d8, [x8, #0xe8]
+ldr	d8, [x8, #0xe8]  ;= 110
 fmul	d0, d0, d8
 frintx	d9, d0
 adrp	x8, 0x1a68cc000
@@ -30113,7 +30113,7 @@ ldr	x1, [x8, #0x7e8] ; sel_imageWithCGImage:
 mov	x2, x23
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xf0]
+ldr	d0, [x8, #0xf0]  ;= 0.9
 bl	_UIImageJPEGRepresentation
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x40] ; sel_retain
@@ -30405,7 +30405,7 @@ ret
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x820] ; sel_toggleScaleMode:
 adrp	x8, 0x18e899000
-ldr	s0, [x8, #0x11c] ; "\xcd\xccL>"
+ldr	s0, [x8, #0x11c] ; "\xcd\xccL>"  ;= 0.2
 mov	x0, x19
 ldp	fp, lr, [sp, #0x10]
 ldp	x20, x19, [sp], #0x20
@@ -31696,7 +31696,7 @@ ldrb	w8, [x19, x20]
 tbnz	w8, #0x5, loc_18e829700 ; ⤵ 0x30
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x93c] ; _OBJC_IVAR_$_PLVideoView._lastScrubbedValue
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x8a8] ; _OBJC_IVAR_$_PLVideoView._scrubber
@@ -31853,7 +31853,7 @@ mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x93c] ; _OBJC_IVAR_$_PLVideoView._lastScrubbedValue
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 cbz	w21, loc_18e829978 ; ⤵ 0x44
 adrp	x8, 0x1a68cd000
@@ -31987,7 +31987,7 @@ mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x93c] ; _OBJC_IVAR_$_PLVideoView._lastScrubbedValue
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 sub	sp, fp, #0x20
 ldp	fp, lr, [sp, #0x20]
@@ -32127,7 +32127,7 @@ bl	0x18775d530
 0x18e829d34:  ; loc_18e829d34
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08997e-311, 1.08996e-311
 add	sp, sp, #0x60
 ret
 ___53-[PLVideoView _updateScrubberVisibilityWithDuration:]_block_invoke:
@@ -32436,10 +32436,10 @@ bl	0x18775d530
 0x18e82a1b8:  ; loc_18e82a1b8
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
-ldp	d9, d8, [sp, #0x40]
-ldp	d11, d10, [sp, #0x30]
-ldp	d13, d12, [sp, #0x20]
-ldp	d15, d14, [sp, #0x10]
+ldp	d9, d8, [sp, #0x40]  ;= 1.08996e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x30]  ;= 1.08997e-311, 1.08996e-311
+ldp	d13, d12, [sp, #0x20]  ;= 1.08996e-311, 1.08996e-311
+ldp	d15, d14, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x70
 ret
 -[PLVideoView willMoveToSuperview:]:
@@ -32518,7 +32518,7 @@ b.eq	loc_18e82a300 ; ⤵ 0x1c
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08996e-311, 1.08997e-311
 ldp	d11, d10, [sp], #0x50
 ret
 0x18e82a300:  ; loc_18e82a300
@@ -32531,7 +32531,7 @@ mov	x0, x22
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08996e-311, 1.08997e-311
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 -[PLVideoView setPosterFrameImage:]:
@@ -33041,7 +33041,7 @@ bl	0x18775d530
 0x18e82aa80:  ; loc_18e82aa80
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x60
 ret
 ___41-[PLVideoView setShowsScrubber:duration:]_block_invoke:
@@ -33380,7 +33380,7 @@ mov	v8.16b, v0.16b
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x50
 ret
 -[PLVideoView _thumbnailSourceAsset]:
@@ -33459,7 +33459,7 @@ str	xzr, [sp, #0x40]
 0x18e82b060:  ; loc_18e82b060
 ldr	x8, [sp, #0x50]
 str	x8, [sp, #0x10]
-ldr	q0, [sp, #0x40]
+ldr	q0, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
 str	q0, [sp]
 mov	x0, sp
 bl	0x18775fae0
@@ -33468,7 +33468,7 @@ mov	v8.16b, v0.16b
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08996e-311, 1.08996e-311
 add	sp, sp, #0xa0
 ret
 -[PLVideoView _movieTimeFromScrubberTime:]:
@@ -33512,7 +33512,7 @@ str	xzr, [sp, #0x40]
 0x18e82b124:  ; loc_18e82b124
 ldr	x8, [sp, #0x50]
 str	x8, [sp, #0x10]
-ldr	q0, [sp, #0x40]
+ldr	q0, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
 str	q0, [sp]
 mov	x0, sp
 bl	0x18775fae0
@@ -33521,7 +33521,7 @@ mov	v8.16b, v0.16b
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xa0
 ret
 -[PLVideoView _scrubberTimeFromMovieTime:]:
@@ -33565,7 +33565,7 @@ str	xzr, [sp, #0x40]
 0x18e82b1e8:  ; loc_18e82b1e8
 ldr	x8, [sp, #0x50]
 str	x8, [sp, #0x10]
-ldr	q0, [sp, #0x40]
+ldr	q0, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
 str	q0, [sp]
 mov	x0, sp
 bl	0x18775fae0
@@ -33574,7 +33574,7 @@ mov	v8.16b, v0.16b
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xa0
 ret
 -[PLVideoView shouldShowCopyCalloutAtPoint:]:
@@ -33684,7 +33684,7 @@ mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x93c] ; _OBJC_IVAR_$_PLVideoView._lastScrubbedValue
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0x95c] ; _OBJC_IVAR_$_PLVideoView._playFromBeginning
@@ -33813,7 +33813,7 @@ stp	xzr, xzr, [sp, #0x40]
 0x18e82b580:  ; loc_18e82b580
 ldr	x8, [sp, #0x50]
 str	x8, [sp, #0x30]
-ldr	q0, [sp, #0x40]
+ldr	q0, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
 str	q0, [sp, #0x20]
 add	x0, sp, #0x20
 bl	0x18775fae0
@@ -33855,7 +33855,7 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xb0
 ret
 -[PLVideoView _updateScrubberValue]:
@@ -33907,7 +33907,7 @@ b	loc_18e82b6fc ; ⤵ 0x18
 fcmp	d0, d9
 b.mi	loc_18e82b6fc ; ⤵ 0x10
 0x18e82b6f0:  ; loc_18e82b6f0
-mov	x9, #0xbff0000000000000
+mov	x9, #0xbff0000000000000  ;= -1
 str	x9, [x19, x8]
 0x18e82b6f8:  ; loc_18e82b6f8
 mov	v9.16b, v0.16b
@@ -34070,10 +34070,10 @@ stp	xzr, xzr, [sp, #0xd0]
 stp	xzr, xzr, [sp, #0xc0]
 0x18e82b950:  ; loc_18e82b950
 ldp	q2, q0, [x21, #0x40]
-ldr	q1, [x21, #0x30]
+ldr	q1, [x21, #0x30]  ;= 1.08996e-311, 1.08996e-311
 stp	q2, q0, [x21, #0x10]
 str	q1, [x21]
-ldr	q0, [x21, #0xb0]
+ldr	q0, [x21, #0xb0]  ;= 1.08996e-311, 1.08996e-311
 str	q0, [sp, #0x80]
 ldp	q0, q1, [x21, #0x90]
 stp	q0, q1, [sp, #0x60]
@@ -34096,7 +34096,7 @@ mov	x1, x20
 bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x6e0] ; sel_initWithSlowMotionTimeRange:rate:
-ldr	q0, [x21, #0xb0]
+ldr	q0, [x21, #0xb0]  ;= 1.08996e-311, 1.08996e-311
 str	q0, [sp, #0x50]
 ldp	q0, q1, [x21, #0x90]
 stp	q0, q1, [sp, #0x30]
@@ -34192,7 +34192,7 @@ ldp	fp, lr, [sp, #0x190]
 ldp	x20, x19, [sp, #0x180]
 ldp	x22, x21, [sp, #0x170]
 ldp	x24, x23, [sp, #0x160]
-ldp	d9, d8, [sp, #0x150]
+ldp	d9, d8, [sp, #0x150]  ;= 1.08996e-311, 1.08997e-311
 add	sp, sp, #0x1a0
 ret
 ___47-[PLVideoView slalomRegionEditorDidEndEditing:]_block_invoke:
@@ -34253,7 +34253,7 @@ ldr	x2, [x8, #0x9a8] ; sel__commitPendingAdjustmentsUpdate
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x198] ; sel_performSelector:withObject:afterDelay:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xf8]
+ldr	d0, [x8, #0xf8]  ;= 40
 mov	x0, x19
 mov	x3, #0
 ldp	fp, lr, [sp, #0x20]
@@ -35613,7 +35613,7 @@ mov	x1, x23
 str	x23, [sp, #0x8]
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x100]
+ldr	d3, [x8, #0x100]  ;= 32
 fmov	d1, #16.00000000
 movi	v0.16b, #0
 mov	v2.16b, v12.16b
@@ -35687,7 +35687,7 @@ mov	x1, x20
 bl	0x18775d530
 bl	0x18775f410
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x108]
+ldr	d1, [x8, #0x108]  ;= -48
 fadd	d9, d0, d1
 bl	__UIKitSafeTextView
 mov	x1, x23
@@ -35695,7 +35695,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xa88] ; sel_initWithFrame:textContainer:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x110]
+ldr	d1, [x8, #0x110]  ;= 48
 movi	v0.16b, #0
 mov	v2.16b, v8.16b
 mov	v3.16b, v9.16b
@@ -35807,9 +35807,9 @@ ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
 ldp	x26, x25, [sp, #0x70]
 ldp	x28, x27, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
+ldp	d9, d8, [sp, #0x50]  ;= 1.52784e-312, 4.41375e-312
+ldp	d11, d10, [sp, #0x40]  ;= 2.20688e-312, 2.71615e-312
+ldp	d13, d12, [sp, #0x30]  ;= 3.39519e-313, 1.35808e-312
 add	sp, sp, #0xc0
 ret
 -[PLVideoEditingOverlayView setTitle:]:
@@ -37282,7 +37282,7 @@ mov	x1, x24
 bl	0x18775d530
 cmp	x0, #0x1
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0x128]
+ldr	d9, [x8, #0x128]  ;= 44
 fmov	d10, #22.00000000
 fcsel	d8, d9, d10, eq
 ldr	x0, [x26, #0xe18]
@@ -37327,8 +37327,8 @@ ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
 ldp	x26, x25, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.6976e-312, 6.79039e-313
+ldp	d11, d10, [sp, #0x10]  ;= 3.39519e-313, 5.09279e-313
 add	sp, sp, #0x80
 ret
 -[PLPhotoTileCloudPlaceholderView dealloc]:
@@ -37404,7 +37404,7 @@ ldrsw	x8, [x8, #0x9ec] ; _OBJC_IVAR_$_PLPhotoTileCloudPlaceholderView._lastViewP
 ldr	d1, [x19, x8]
 fsub	d1, d0, d1
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 fsub	d2, d0, d1
 fcmp	d1, d0
 adrp	x8, 0x1a68cc000
@@ -37720,7 +37720,7 @@ mov	x1, x21
 bl	0x18775d530
 cmp	x0, #0x1
 adrp	x8, 0x18e899000
-ldr	d11, [x8, #0x128]
+ldr	d11, [x8, #0x128]  ;= 44
 fmov	d12, #22.00000000
 fcsel	d8, d11, d12, eq
 ldr	x0, [x25, #0xe18]
@@ -37730,9 +37730,9 @@ mov	x1, x21
 bl	0x18775d530
 cmp	x0, #0x1
 adrp	x8, 0x18e899000
-ldr	d13, [x8, #0xf8]
+ldr	d13, [x8, #0xf8]  ;= 40
 adrp	x8, 0x18e899000
-ldr	d14, [x8, #0x130]
+ldr	d14, [x8, #0x130]  ;= 60
 fcsel	d0, d14, d13, eq
 fsub	d8, d8, d0
 ldr	x0, [x25, #0xe18]
@@ -37874,10 +37874,10 @@ ldp	x20, x19, [sp, #0xa0]
 ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
 ldp	x26, x25, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08996e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.01856e-311, 1.00158e-311
+ldp	d13, d12, [sp, #0x40]  ;= 9.16702e-312, 9.84606e-312
+ldp	d15, d14, [sp, #0x30]  ;= 1.35808e-311, 8.8275e-312
 add	sp, sp, #0xc0
 ret
 ___53-[PLPhotoTileCloudPlaceholderView showErrorIndicator]_block_invoke:
@@ -38019,7 +38019,7 @@ bl	0x18775f404
 tbz	w0, #0, loc_18e82f350 ; ⤵ 0x18
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08994e-311, 1.08996e-311
 ldp	d11, d10, [sp], #0x40
 ret
 0x18e82f350:  ; loc_18e82f350
@@ -38032,7 +38032,7 @@ ldr	x1, [x8, #0x338] ; sel_setNeedsLayout
 mov	x0, x19
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08994e-311, 1.08996e-311
 ldp	d11, d10, [sp], #0x40
 b	0x18775d530
 -[PLPhotoTileCloudPlaceholderView layoutSubviews]:
@@ -38130,7 +38130,7 @@ mov	x1, x21
 bl	0x18775d530
 cmp	x0, #0x1
 adrp	x8, 0x18e899000
-ldr	d14, [x8, #0x128]
+ldr	d14, [x8, #0x128]  ;= 44
 fmov	d15, #22.00000000
 fcsel	d12, d14, d15, eq
 ldr	x0, [x24, #0xe18]
@@ -38167,7 +38167,7 @@ bl	0x18775f410
 fadd	d13, d0, d9
 mov	v0.16b, v10.16b
 mov	v1.16b, v8.16b
-ldr	d9, [sp, #0x8]
+ldr	d9, [sp, #0x8]  ;= 0
 mov	v2.16b, v9.16b
 mov	v3.16b, v11.16b
 bl	0x18775f40c
@@ -38191,10 +38191,10 @@ ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 2.17611e-311, 0
+ldp	d11, d10, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x30]  ;= 0, 1.08994e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08997e-311, 2.17611e-311
 add	sp, sp, #0xa0
 ret
 -[PLWallpaperButton initWithFrame:]:
@@ -38275,14 +38275,14 @@ bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xc60] ; sel_setContentCompressionResistancePriority:forAxis:
 adrp	x8, 0x18e899000
-ldr	s0, [x8, #0x138]
+ldr	s0, [x8, #0x138]  ;= 750
 mov	x0, x19
 mov	x2, #0
 bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xc68] ; sel_setContentHuggingPriority:forAxis:
 adrp	x8, 0x18e899000
-ldr	s0, [x8, #0x13c]
+ldr	s0, [x8, #0x13c]  ;= 250
 mov	x0, x19
 mov	x2, #0
 bl	0x18775d530
@@ -39510,11 +39510,11 @@ b	0x18775d530
 adrp	x9, 0x1a68cd000
 ldrsw	x9, [x9, #0xa1c] ; _OBJC_IVAR_$_PLUICameraViewController._previewViewTransform
 add	x9, x0, x9
-ldr	q0, [x9, #0x20]
+ldr	q0, [x9, #0x20]  ;= 1.08997e-311, 1.08997e-311
 str	q0, [x8, #0x20]
-ldr	q0, [x9, #0x10]
+ldr	q0, [x9, #0x10]  ;= 1.08997e-311, 1.08996e-311
 str	q0, [x8, #0x10]
-ldr	q0, [x9]
+ldr	q0, [x9]  ;= 1.08997e-311, 1.08996e-311
 str	q0, [x8]
 ret
 -[PLUICameraViewController _setCameraViewTransform:]:
@@ -39727,9 +39727,9 @@ ldr	x0, [x19, #0x20]
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xe60] ; sel_setPopoverContentSize:animated:
 adrp	x8, 0x18e899000
-ldr	d8, [x8, #0xa0]
+ldr	d8, [x8, #0xa0]  ;= 320
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0x48]
+ldr	d9, [x8, #0x48]  ;= 480
 b	loc_18e830cf4 ; ⤵ 0x2c
 0x18e830ccc:  ; loc_18e830ccc
 sub	x8, x8, #0x3
@@ -39739,9 +39739,9 @@ ldr	x0, [x19, #0x20]
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xe60] ; sel_setPopoverContentSize:animated:
 adrp	x8, 0x18e899000
-ldr	d8, [x8, #0x48]
+ldr	d8, [x8, #0x48]  ;= 480
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0xa0]
+ldr	d9, [x8, #0xa0]  ;= 320
 0x18e830cf4:  ; loc_18e830cf4
 mov	v0.16b, v8.16b
 mov	v1.16b, v9.16b
@@ -39887,7 +39887,7 @@ add	x1, sp, #0x8
 bl	_pl_dispatch_async
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
-ldp	d9, d8, [sp, #0x40]
+ldp	d9, d8, [sp, #0x40]  ;= 1.08997e-311, 2.17611e-311
 add	sp, sp, #0x70
 ret
 ___79-[PLUICameraViewController viewWillTransitionToSize:withTransitionCoordinator:]_block_invoke:
@@ -40993,7 +40993,7 @@ orr	w0, wzr, #0x1
 ret
 -[PLPublishingAgent maximumVideoDuration]:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x140]
+ldr	d0, [x8, #0x140]  ;= 600
 ret
 -[PLPublishingAgent dataArrayInputStreamBytesWereRead:]:
 stp	x20, x19, [sp, #-0x20]!
@@ -41219,7 +41219,7 @@ b.ne	loc_18e8321f4 ; ⤴ -0x88
 ucvtf	d0, x20
 fdiv	d0, d10, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x148]
+ldr	d1, [x8, #0x148]  ;= 1.19209e-07
 fcmp	d0, d1
 b.le	loc_18e8322c8 ; ⤵ 0x34
 adrp	x8, 0x1a68cd000
@@ -41248,7 +41248,7 @@ ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
 ldp	x26, x25, [sp, #0x30]
 ldp	x28, x27, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08994e-311, 1.08996e-311
 ldp	d11, d10, [sp], #0x80
 ret
 -[PLPublishingAgent estimatedTimeRemaining]:
@@ -41542,7 +41542,7 @@ ldr	x2, [x8, #0x30] ; sel__remakerDidFinish:
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x198] ; sel_performSelector:withObject:afterDelay:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x150]
+ldr	d0, [x8, #0x150]  ;= 0.01
 mov	x0, x20
 mov	x3, x19
 ldp	fp, lr, [sp, #0x20]
@@ -42288,7 +42288,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x78]
+ldr	d0, [x8, #0x78]  ;= 0.7
 fmov	d1, #1.00000000
 bl	0x18775d530
 mov	x2, x0
@@ -42589,8 +42589,8 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x10]  ;= 0, 1.08994e-311
 add	sp, sp, #0x60
 ret
 -[PLTableViewEditableCell initHDSDCell]:
@@ -42632,7 +42632,7 @@ ldr	x0, [x22, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x78]
+ldr	d0, [x8, #0x78]  ;= 0.7
 fmov	d1, #1.00000000
 bl	0x18775d530
 mov	x2, x0
@@ -42947,9 +42947,9 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 0, 1.08994e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08997e-311, 2.17611e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08994e-311, 1.08997e-311
 add	sp, sp, #0x70
 ret
 .long	0xfffffe50 ; (probably a jump-table)
@@ -43164,7 +43164,7 @@ bl	0x18775f424
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x728] ; sel_sizeThatFits:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x158]
+ldr	d1, [x8, #0x158]  ;= 999999
 mov	x0, x19
 ldp	fp, lr, [sp, #0x10]
 ldp	x20, x19, [sp], #0x20
@@ -44206,8 +44206,8 @@ mov	x1, x20
 bl	0x18775d530
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 0, 1.08994e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08997e-311, 2.17611e-311
 add	sp, sp, #0x50
 ret
 -[PLCropOverlayBottomBar setCameraBottomBar:]:
@@ -44358,7 +44358,7 @@ ldr	x0, [x8, #0xe90] ; _OBJC_CLASS_$_UIView
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x9f0] ; sel_animateWithDuration:animations:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 add	x2, sp, #0x8
 bl	0x18775d530
 0x18e835050:  ; loc_18e835050
@@ -44538,7 +44538,7 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 2.17611e-311, 0
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 0x18e8352e0:  ; loc_18e8352e0
@@ -44546,7 +44546,7 @@ orr	w2, wzr, #0x1
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 2.17611e-311, 0
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 -[PLCropOverlayBottomBar style]:
@@ -45337,7 +45337,7 @@ ldr	x0, [x23, #0xe30]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x160]
+ldr	d1, [x8, #0x160]  ;= 0.2
 movi	v0.16b, #0
 bl	0x18775d530
 mov	x2, x0
@@ -45466,9 +45466,9 @@ ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 2.17611e-311, 0
+ldp	d11, d10, [sp, #0x20]  ;= 1.08996e-311, 1.08996e-311
+ldp	d13, d12, [sp, #0x10]  ;= 0, 1.08994e-311
 ldp	d15, d14, [sp], #0x80
 b	0x18775d530
 -[PLProgressView setBackgroundType:]:
@@ -45761,7 +45761,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xc8]
+ldr	d0, [x8, #0xc8]  ;= 0.101961
 fmov	d1, #0.75000000
 bl	0x18775d530
 mov	x2, x0
@@ -45858,7 +45858,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 1.08994e-311
 add	sp, sp, #0x60
 ret
 0x18e83666c:  ; loc_18e83666c
@@ -45925,7 +45925,7 @@ mov	x1, #0
 bl	_PLLocalizedFrameworkString
 mov	x21, x0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x130]
+ldr	d0, [x8, #0x130]  ;= 60
 fdiv	d0, d8, d0
 frintx	d0, d0
 fcvtzs	w23, d0
@@ -46031,7 +46031,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x60
 b	0x18775d530
 -[PLProgressView setLabelText:]:
@@ -46694,7 +46694,7 @@ stur	x8, [fp, #-0x18]
 cmp	w19, #0x4
 b.hi	loc_18e837300 ; ⤵ 0xc4
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x168]
+ldr	d0, [x8, #0x168]  ;= 3.40282e+38
 mov	w8, w19
 adrp	x9, 0x18e837000
 add	x9, x9, #0x340
@@ -46736,17 +46736,17 @@ mov	x3, x20
 bl	0x18775d530
 ldr	x8, [sp, #0x30]
 str	x8, [sp, #0x10]
-ldr	q0, [sp, #0x20]
+ldr	q0, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
 str	q0, [sp]
 mov	x0, sp
 bl	0x18775fae0
 b	loc_18e837314 ; ⤵ 0x18
 0x18e837300:  ; loc_18e837300
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x140]
+ldr	d0, [x8, #0x140]  ;= 600
 b	loc_18e837314 ; ⤵ 0xc
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x170]
+ldr	d0, [x8, #0x170]  ;= 900
 0x18e837314:  ; loc_18e837314
 ldur	x8, [fp, #-0x18]
 adrp	x9, 0x1a34b7000
@@ -46789,7 +46789,7 @@ mov	x4, #0
 bl	0x18775d530
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08994e-311, 1.08997e-311
 add	sp, sp, #0x50
 ret
 +[PLVideoRemaker getHDRemakerModeForMode:]:
@@ -47156,7 +47156,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe0] ; sel_initWithFrame:
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x178]
+ldr	d3, [x8, #0x178]  ;= 45
 movi	v0.16b, #0
 movi	v1.16b, #0
 mov	v2.16b, v8.16b
@@ -47256,7 +47256,7 @@ ldr	x3, [x8, #0x1d0] ; sel__updateProgress
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x4d0] ; sel_scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 orr	w5, wzr, #0x1
 mov	x2, x19
 mov	x4, #0
@@ -47532,7 +47532,7 @@ ldur	q0, [fp, #-0x90]
 str	q0, [sp, #0x80]
 ldur	x8, [fp, #-0x98]
 str	x8, [sp, #0x70]
-ldr	q0, [x20, #0x30]
+ldr	q0, [x20, #0x30]  ;= 0, 1.08994e-311
 str	q0, [sp, #0x60]
 add	x0, sp, #0x80
 add	x1, sp, #0x60
@@ -47541,7 +47541,7 @@ bl	0x18775fd80
 ldr	x0, [x19, x22]
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x790] ; sel_setTimeRange:
-ldr	q0, [x20, #0x20]
+ldr	q0, [x20, #0x20]  ;= 1.08997e-311, 2.17611e-311
 str	q0, [sp, #0x50]
 ldp	q0, q1, [x20]
 stp	q0, q1, [sp, #0x30]
@@ -47604,7 +47604,7 @@ ldp	x20, x19, [sp, #0x160]
 ldp	x22, x21, [sp, #0x150]
 ldp	x24, x23, [sp, #0x140]
 ldp	x28, x27, [sp, #0x130]
-ldp	d9, d8, [sp, #0x120]
+ldp	d9, d8, [sp, #0x120]  ;= 1.08994e-311, 1.08997e-311
 add	sp, sp, #0x180
 ret
 mov	x19, x0
@@ -48553,7 +48553,7 @@ mov	x1, x20
 bl	0x18775d530
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08997e-311, 2.17611e-311
 add	sp, sp, #0x40
 ret
 -[PLHighFidelityVideoOverlayButton dealloc]:
@@ -48619,7 +48619,7 @@ ldr	x0, [x0, x8]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x3b0] ; sel_setAlpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x180]
+ldr	d0, [x8, #0x180]  ;= 0.3
 b	0x18775d530
 -[PLHighFidelityVideoOverlayButton _playButtonTapped:]:
 stp	x22, x21, [sp, #-0x30]!
@@ -48794,9 +48794,9 @@ ldr	x0, [x0, #0x20]
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x478] ; sel__createOverlayImageWithBackgroundWhite:backgroundAlpha:glyphAlpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x188]
+ldr	d0, [x8, #0x188]  ;= 0.96
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x180]
+ldr	d2, [x8, #0x180]  ;= 0.3
 mov	v1.16b, v0.16b
 bl	0x18775d530
 adrp	x8, 0x1a68d0000
@@ -48843,7 +48843,7 @@ ldr	x0, [x0, #0x20]
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x478] ; sel__createOverlayImageWithBackgroundWhite:backgroundAlpha:glyphAlpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x188]
+ldr	d0, [x8, #0x188]  ;= 0.96
 fmov	d2, #0.50000000
 mov	v1.16b, v0.16b
 bl	0x18775d530
@@ -48957,9 +48957,9 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08997e-311, 2.17611e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08994e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x10]  ;= 2.17611e-311, 0
 ldp	d15, d14, [sp], #0x70
 ret
 -[PLUIView didMoveToWindow]:
@@ -49607,9 +49607,9 @@ mov	w0, #0x5
 ret
 -[PLUIEditVideoViewController previewFrame]:
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0xa0]
+ldr	d2, [x8, #0xa0]  ;= 320
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0xa8]
+ldr	d3, [x8, #0xa8]  ;= 426
 fmov	d1, #20.00000000
 movi	v0.16b, #0
 ret
@@ -49684,7 +49684,7 @@ adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x538] ; sel_errorWithDomain:code:userInfo:
 adrp	x2, 0x1a34bc000
 add	x2, x2, #0x3d0 ; ___CFConstantStringClassReference
-mov	x3, #0xfffffffffffffbb4
+mov	x3, #0xfffffffffffffbb4  ;= nan
 mov	x4, x21
 bl	0x18775d530
 mov	x22, x0
@@ -50252,8 +50252,8 @@ b	loc_18e83a6c4 ; ⤵ 0x6c
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xc04] ; _OBJC_IVAR_$_PLExpandableView._contractedFrame
 add	x8, x19, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 bl	0x18775f438
 cbz	w0, loc_18e83a698 ; ⤵ 0x24
 adrp	x8, 0x1a68c8000
@@ -50432,18 +50432,18 @@ ldr	x1, [x8, #0x688] ; sel_updatePinchState:
 mov	x0, x19
 mov	x2, x20
 bl	0x18775d530
-ldr	d0, [x25]
+ldr	d0, [x25]  ;= 1.08977e-311
 ldr	d1, [x26]
 fcmp	d0, d1
 b.lt	loc_18e83a940 ; ⤵ 0x28
-ldr	q0, [x25]
+ldr	q0, [x25]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp]
 orr	w8, wzr, #0x1
 str	x8, [x19, x23]
 str	xzr, [x19, x24]
 ldr	q0, [x26]
 str	q0, [x25]
-ldr	q0, [sp]
+ldr	q0, [sp]  ;= 0, 2.1764e-311
 str	q0, [x26]
 0x18e83a940:  ; loc_18e83a940
 ldr	w8, [x19, x22]
@@ -50606,7 +50606,7 @@ ldrsw	x8, [x8, #0xc0c] ; _OBJC_IVAR_$_PLExpandableView._expansionFraction
 ldr	d0, [x19, x8]
 0x18e83ab8c:  ; loc_18e83ab8c
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0xb8] ; "333333\xd3?"
+ldr	d1, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 fmul	d8, d0, d1
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x690] ; sel_setState:withDuration:
@@ -50685,7 +50685,7 @@ orr	w21, wzr, #0x4
 orr	w2, wzr, #0x6
 0x18e83acb4:  ; loc_18e83acb4
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0xb8] ; "333333\xd3?"
+ldr	d1, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 fmul	d8, d0, d1
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x690] ; sel_setState:withDuration:
@@ -50848,7 +50848,7 @@ fcmp	s0, s2
 b.le	loc_18e83af24 ; ⤵ 0x20
 fcvt	d1, s1
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x1b0]
+ldr	d2, [x8, #0x1b0]  ;= -0.2
 fcmp	d1, d2
 b.lt	loc_18e83af24 ; ⤵ 0xc
 0x18e83af1c:  ; loc_18e83af1c
@@ -50857,7 +50857,7 @@ b	loc_18e83af38 ; ⤵ 0x18
 0x18e83af24:  ; loc_18e83af24
 fcvt	d0, s0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x78]
+ldr	d1, [x8, #0x78]  ;= 0.7
 fcmp	d0, d1
 cset	w8, gt
 0x18e83af38:  ; loc_18e83af38
@@ -50951,7 +50951,7 @@ mov	v8.16b, v3.16b
 mov	v12.16b, v2.16b
 mov	x20, x0
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x1b8]
+ldr	d3, [x8, #0x1b8]  ;= 0.21
 fmul	d2, d12, d3
 cmp	w3, #0
 movi	v5.16b, #0
@@ -50974,7 +50974,7 @@ ldrsw	x8, [x8, #0xc18] ; _OBJC_IVAR_$_PLExpandableView._leftTouchLocation
 add	x8, x20, x8
 adrp	x9, 0x1a68ca000
 ldr	x21, [x9, #0x6d8] ; sel_convertPoint:toView:
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 mov	x0, x20
 mov	x1, x21
 mov	x2, x19
@@ -50984,7 +50984,7 @@ mov	v11.16b, v1.16b
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xc1c] ; _OBJC_IVAR_$_PLExpandableView._rightTouchLocation
 add	x8, x20, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 mov	x0, x20
 mov	x1, x21
 mov	x2, x19
@@ -50992,7 +50992,7 @@ bl	0x18775d530
 stp	d0, d8, [sp, #0x8]
 fsub	d0, d9, d0
 fabs	d0, d0
-ldr	d2, [sp, #0x30]
+ldr	d2, [sp, #0x30]  ;= 0
 fadd	d2, d2, d2
 mov	v3.16b, v1.16b
 fadd	d0, d2, d0
@@ -51003,7 +51003,7 @@ fmaxnm	d0, d0, d1
 str	d3, [sp]
 fsub	d2, d11, d3
 fabs	d2, d2
-ldr	d3, [sp, #0x18]
+ldr	d3, [sp, #0x18]  ;= 4.34932e-311
 fadd	d3, d3, d3
 fadd	d2, d3, d2
 fdiv	d2, d2, d8
@@ -51062,7 +51062,7 @@ mov	v1.16b, v14.16b
 mov	v2.16b, v15.16b
 mov	v3.16b, v10.16b
 bl	0x18775f41c
-ldr	d12, [sp, #0x8]
+ldr	d12, [sp, #0x8]  ;= 2.1764e-311
 fcmp	d12, d0
 b.mi	loc_18e83b26c ; ⤵ 0x24
 mov	v0.16b, v13.16b
@@ -51086,7 +51086,7 @@ mov	v1.16b, v14.16b
 mov	v2.16b, v15.16b
 mov	v3.16b, v10.16b
 bl	0x18775f420
-ldr	d11, [sp]
+ldr	d11, [sp]  ;= 0
 fcmp	d11, d0
 b.mi	loc_18e83b2c4 ; ⤵ 0x24
 mov	v0.16b, v13.16b
@@ -51116,8 +51116,8 @@ b	loc_18e83b304 ; ⤵ 0x10
 stp	xzr, xzr, [fp, #-0x70]
 stp	xzr, xzr, [fp, #-0x80]
 stp	xzr, xzr, [fp, #-0x90]
-0x18e83b304:  ; loc_18e83b304
-ldr	d0, [sp, #0x38]
+0x18e83b304:  ; loc_18e83b304  ;= 1.08977e-311
+ldr	d0, [sp, #0x38]  ;= 1.08977e-311
 fadd	d0, d0, d8
 fmov	d1, #0.50000000
 fmul	d0, d0, d1
@@ -51138,12 +51138,12 @@ ldur	q0, [fp, #-0xb0]
 stur	q0, [fp, #-0x80]
 ldur	q0, [fp, #-0xc0]
 stur	q0, [fp, #-0x90]
-ldp	d13, d11, [sp, #0x20]
+ldp	d13, d11, [sp, #0x20]  ;= 0, 0
 mov	v0.16b, v13.16b
 mov	v1.16b, v11.16b
-ldr	d10, [sp, #0x30]
+ldr	d10, [sp, #0x30]  ;= 0
 mov	v2.16b, v10.16b
-ldr	d12, [sp, #0x10]
+ldr	d12, [sp, #0x10]  ;= 4.74303e-322
 mov	v3.16b, v12.16b
 bl	_UIRectGetCenter
 mov	v8.16b, v0.16b
@@ -51158,51 +51158,51 @@ add	x0, sp, #0x130
 add	x8, sp, #0x160
 mov	v0.16b, v8.16b
 bl	0x18775f32c
-ldr	q0, [sp, #0x180]
+ldr	q0, [sp, #0x180]  ;= 0, 0
 stur	q0, [fp, #-0x70]
-ldr	q0, [sp, #0x170]
+ldr	q0, [sp, #0x170]  ;= 0, 4.34932e-311
 stur	q0, [fp, #-0x80]
-ldr	q0, [sp, #0x160]
+ldr	q0, [sp, #0x160]  ;= 3.26286e-311, 0
 stur	q0, [fp, #-0x90]
-ldr	q0, [sp, #0x180]
+ldr	q0, [sp, #0x180]  ;= 0, 0
 str	q0, [sp, #0xf0]
-ldr	q0, [sp, #0x170]
+ldr	q0, [sp, #0x170]  ;= 0, 4.34932e-311
 str	q0, [sp, #0xe0]
-ldr	q0, [sp, #0x160]
+ldr	q0, [sp, #0x160]  ;= 3.26286e-311, 0
 str	q0, [sp, #0xd0]
 add	x0, sp, #0xd0
 add	x8, sp, #0x100
-ldr	d0, [sp, #0x18]
+ldr	d0, [sp, #0x18]  ;= 4.34932e-311
 mov	v1.16b, v0.16b
 bl	0x18775f328
-ldr	q0, [sp, #0x120]
+ldr	q0, [sp, #0x120]  ;= 0, 0
 stur	q0, [fp, #-0x70]
-ldr	q0, [sp, #0x110]
+ldr	q0, [sp, #0x110]  ;= 0, 4.34932e-311
 stur	q0, [fp, #-0x80]
-ldr	q0, [sp, #0x100]
+ldr	q0, [sp, #0x100]  ;= 1.08994e-311, 2.1764e-311
 stur	q0, [fp, #-0x90]
 fneg	d0, d8
 fneg	d1, d9
-ldr	q2, [sp, #0x120]
+ldr	q2, [sp, #0x120]  ;= 0, 0
 str	q2, [sp, #0x90]
-ldr	q2, [sp, #0x110]
+ldr	q2, [sp, #0x110]  ;= 0, 4.34932e-311
 str	q2, [sp, #0x80]
-ldr	q2, [sp, #0x100]
+ldr	q2, [sp, #0x100]  ;= 1.08994e-311, 2.1764e-311
 str	q2, [sp, #0x70]
 add	x0, sp, #0x70
 add	x8, sp, #0xa0
 bl	0x18775f32c
-ldr	q0, [sp, #0xc0]
+ldr	q0, [sp, #0xc0]  ;= 0, 0
 stur	q0, [fp, #-0x70]
-ldr	q0, [sp, #0xb0]
+ldr	q0, [sp, #0xb0]  ;= 0, 0
 stur	q0, [fp, #-0x80]
-ldr	q0, [sp, #0xa0]
+ldr	q0, [sp, #0xa0]  ;= 1.08994e-311, 6.52225e-311
 stur	q0, [fp, #-0x90]
-ldr	q0, [sp, #0xc0]
+ldr	q0, [sp, #0xc0]  ;= 0, 0
 str	q0, [sp, #0x60]
-ldr	q0, [sp, #0xb0]
+ldr	q0, [sp, #0xb0]  ;= 0, 0
 str	q0, [sp, #0x50]
-ldr	q0, [sp, #0xa0]
+ldr	q0, [sp, #0xa0]  ;= 1.08994e-311, 6.52225e-311
 str	q0, [sp, #0x40]
 add	x0, sp, #0x40
 mov	v0.16b, v13.16b
@@ -51214,9 +51214,9 @@ add	sp, sp, #0x220
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 4.74303e-322, 4.34932e-311
+ldp	d11, d10, [sp, #0x20]  ;= 0, 0
+ldp	d13, d12, [sp, #0x10]  ;= 0, 0
 ldp	d15, d14, [sp], #0x70
 ret
 -[PLExpandableView beginTrackingPinch:]:
@@ -51238,7 +51238,7 @@ mov	x20, x2
 mov	x19, x0
 cmp	w20, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 movi	v1.16b, #0
 fcsel	d8, d0, d1, ne
 cbnz	w20, loc_18e83b518 ; ⤵ 0x34
@@ -51317,7 +51317,7 @@ bl	0x18775d530
 cbz	w0, loc_18e83b6d0 ; ⤵ 0xd4
 cmp	w20, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 movi	v1.16b, #0
 fcsel	d8, d0, d1, ne
 tbnz	w20, #0, loc_18e83b62c ; ⤵ 0x18
@@ -51540,7 +51540,7 @@ str	w9, [x19, x8]
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x50
 ret
 -[PLExpandableView contractedFrame]:
@@ -51638,7 +51638,7 @@ str	w9, [x19, x8]
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x50
 ret
 -[PLExpandableView expandedFrame]:
@@ -52005,7 +52005,7 @@ mov	x0, x20
 mov	x3, x19
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x40
 b	0x18775d530
 -[UIScrollView(SavingState) restoreScrollPositionForKey:]:
@@ -52069,7 +52069,7 @@ cmp	x20, #0
 cset	w0, ne
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x40
 ret
 +[PLExpandableImageView imageBorderWidth]:
@@ -52222,7 +52222,7 @@ ldr	d0, [x19, x8]
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xc40] ; _OBJC_IVAR_$_PLExpandableImageView._originalSize
 add	x8, x19, x8
-ldr	d1, [x8, #0x8]
+ldr	d1, [x8, #0x8]  ;= 1.08996e-311
 fmul	d3, d0, d1
 b	loc_18e83c3a4 ; ⤵ 0x44
 0x18e83c364:  ; loc_18e83c364
@@ -52256,7 +52256,7 @@ fdiv	d0, d8, d0
 fcvt	s0, d0
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x40
 ret
 -[PLExpandableImageView _snappedExpandedFrame]:
@@ -52488,7 +52488,7 @@ fcmp	d12, d13
 b.le	loc_18e83c764 ; ⤵ 0x20
 ldr	d0, [x19, x25]
 adrp	x9, 0x18e899000
-ldr	d1, [x9, #0x1e0]
+ldr	d1, [x9, #0x1e0]  ;= 3.14159
 fadd	d0, d0, d1
 str	d0, [x19, x25]
 ldr	x8, [x19, x8]
@@ -52553,9 +52553,9 @@ ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
 ldp	x26, x25, [sp, #0x50]
 ldp	x28, x27, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 4.74303e-322, 4.34932e-311
+ldp	d11, d10, [sp, #0x20]  ;= 0, 2.1764e-311
+ldp	d13, d12, [sp, #0x10]  ;= 0, 0
 ldp	d15, d14, [sp], #0xa0
 b	0x18775d530
 -[PLExpandableImageView setSize:angle:]:
@@ -52639,11 +52639,11 @@ mov	v1.16b, v0.16b
 bl	0x18775f328
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe28] ; sel_setTransform:
-ldr	q0, [sp, #0x80]
+ldr	q0, [sp, #0x80]  ;= 0, 0
 str	q0, [sp, #0x20]
-ldr	q0, [sp, #0x70]
+ldr	q0, [sp, #0x70]  ;= 0, 0
 str	q0, [sp, #0x10]
-ldr	q0, [sp, #0x60]
+ldr	q0, [sp, #0x60]  ;= 1.08994e-311, 6.52225e-311
 str	q0, [sp]
 mov	x2, sp
 mov	x0, x19
@@ -52659,9 +52659,9 @@ str	s8, [x19, x20]
 ldp	fp, lr, [sp, #0x110]
 ldp	x20, x19, [sp, #0x100]
 ldp	x28, x27, [sp, #0xf0]
-ldp	d9, d8, [sp, #0xe0]
-ldp	d11, d10, [sp, #0xd0]
-ldp	d13, d12, [sp, #0xc0]
+ldp	d9, d8, [sp, #0xe0]  ;= 0, 0
+ldp	d11, d10, [sp, #0xd0]  ;= 0, 0
+ldp	d13, d12, [sp, #0xc0]  ;= 0, 6.52225e-311
 add	sp, sp, #0x120
 ret
 -[PLExpandableImageView _borderAlphaForExpansionFraction:]:
@@ -52724,7 +52724,7 @@ b.le	loc_18e83cae4 ; ⤵ 0x20
 fdiv	d1, d0, d1
 fsub	d1, d0, d1
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d2, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.2
 fmul	d1, d1, d2
 fadd	d0, d1, d0
 str	d0, [x19, x20]
@@ -52755,7 +52755,7 @@ ldrsw	x8, [x8]
 add	x8, x19, x8
 adrp	x9, 0x1a68ca000
 ldr	x22, [x9, #0x6d8] ; sel_convertPoint:toView:
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.10344e-311, 1.17134e-311
 mov	x0, x19
 mov	x1, x22
 mov	x2, x21
@@ -52766,7 +52766,7 @@ adrp	x8, 0x1a68cd000
 add	x8, x8, #0xc1c ; _OBJC_IVAR_$_PLExpandableView._rightTouchLocation
 ldrsw	x8, [x8]
 add	x8, x19, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.13739e-311, 1.23925e-311
 mov	x0, x19
 mov	x1, x22
 mov	x2, x21
@@ -52827,8 +52827,8 @@ ldrsw	x8, [x8, #0xc44] ; _OBJC_IVAR_$_PLExpandableImageView._initialExpandingFra
 add	x8, x19, x8
 adrp	x9, 0x1a68c8000
 ldr	x1, [x9, #0x300] ; sel_convertRect:fromView:
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 mov	x2, #0
 bl	0x18775d530
 bl	_PLIntegralRect
@@ -52873,13 +52873,13 @@ bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xc5c] ; _OBJC_IVAR_$_PLExpandableImageView._centerOffset
 add	x9, x19, x8
-ldr	d0, [x9]
+ldr	d0, [x9]  ;= 1.08971e-311
 fadd	d0, d0, d0
 fabs	d0, d0
 fadd	d0, d12, d0
 fcmp	d0, d15
 b.pl	loc_18e83cd58 ; ⤵ 0x2c
-ldr	d0, [x9, #0x8]
+ldr	d0, [x9, #0x8]  ;= 1.08971e-311
 fadd	d0, d0, d0
 fabs	d0, d0
 fadd	d0, d11, d0
@@ -52894,17 +52894,17 @@ ldrb	w9, [x19, x23]
 mov	w10, #0xfb
 and	w9, w9, w10
 strb	w9, [x19, x23]
-ldr	d9, [sp, #0x8]
+ldr	d9, [sp, #0x8]  ;= 6.52225e-311
 0x18e83cd6c:  ; loc_18e83cd6c
 add	x8, x19, w8, sxtw
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 fadd	d12, d13, d0
 fadd	d11, d8, d1
 adrp	x8, 0x1a68cd000
 add	x8, x8, #0xc20 ; _OBJC_IVAR_$_PLExpandableView._previousLeftLocation
 ldrsw	x8, [x8]
 add	x8, x19, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.17134e-311, 1.25622e-311
 mov	x0, x19
 mov	x1, x22
 mov	x2, x21
@@ -52915,7 +52915,7 @@ adrp	x8, 0x1a68cd000
 add	x8, x8, #0xc24 ; _OBJC_IVAR_$_PLExpandableView._previousRightLocation
 ldrsw	x8, [x8]
 add	x8, x19, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.23925e-311, 1.30715e-311
 mov	x0, x19
 mov	x1, x22
 mov	x2, x21
@@ -52939,17 +52939,17 @@ mov	x0, x20
 bl	0x18775d530
 fabs	d0, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x1f0] ; "\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d1, [x8, #0x1f0] ; "\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.05
 fcmp	d0, d1
 b.ls	loc_18e83cfd0 ; ⤵ 0x1b0
-0x18e83ce24:  ; loc_18e83ce24
-ldp	d8, d0, [sp, #0x10]
+0x18e83ce24:  ; loc_18e83ce24  ;= 0, 0
+ldp	d8, d0, [sp, #0x10]  ;= 0, 0
 fsub	d0, d9, d0
 fsub	d1, d10, d8
 fdiv	d0, d0, d1
 bl	0x18775d6ec
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x1e0]
+ldr	d1, [x8, #0x1e0]  ;= 3.14159
 fadd	d1, d0, d1
 fcmp	d8, d10
 fcsel	d9, d1, d0, gt
@@ -52961,7 +52961,7 @@ ldr	d8, [x19, x20]
 fsub	d0, d9, d8
 fabs	d0, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x1f8] ; "es-8R\xc1\xd0?"
+ldr	d1, [x8, #0x1f8] ; "es-8R\xc1\xd0?"  ;= 0.261799
 fcmp	d0, d1
 mov	v10.16b, v11.16b
 b.le	loc_18e83cecc ; ⤵ 0x54
@@ -52996,7 +52996,7 @@ ldrsw	x8, [x8, #0xc48] ; _OBJC_IVAR_$_PLExpandableImageView._anchorPoint
 add	x8, x19, x8
 adrp	x9, 0x1a68ca000
 ldr	x1, [x9, #0x7b0] ; sel_setAnchorPoint:
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 bl	0x18775d530
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe20] ; sel_setCenter:
@@ -53017,7 +53017,7 @@ add	x8, x19, x8
 adrp	x9, 0x1a68cd000
 ldrsw	x9, [x9, #0xc3c] ; _OBJC_IVAR_$_PLExpandableImageView._pinchScale
 ldr	d1, [x19, x9]
-ldp	d0, d2, [x8]
+ldp	d0, d2, [x8]  ;= 1.08997e-311, 1.08996e-311
 fmul	d0, d0, d1
 fcvt	s0, d0
 frintx	s0, s0
@@ -53047,10 +53047,10 @@ ldp	fp, lr, [sp, #0xc0]
 ldp	x20, x19, [sp, #0xb0]
 ldp	x22, x21, [sp, #0xa0]
 ldp	x24, x23, [sp, #0x90]
-ldp	d9, d8, [sp, #0x80]
-ldp	d11, d10, [sp, #0x70]
-ldp	d13, d12, [sp, #0x60]
-ldp	d15, d14, [sp, #0x50]
+ldp	d9, d8, [sp, #0x80]  ;= 6.52225e-311, 0
+ldp	d11, d10, [sp, #0x70]  ;= 2.17623e-311, 0
+ldp	d13, d12, [sp, #0x60]  ;= nan, 0
+ldp	d15, d14, [sp, #0x50]  ;= 1.08977e-311, 3.26269e-311
 add	sp, sp, #0xd0
 ret
 0x18e83cfd0:  ; loc_18e83cfd0
@@ -53136,7 +53136,7 @@ ldr	x1, [x8, #0xe20] ; sel_setCenter:
 mov	x0, x19
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x40
 b	0x18775d530
 -[PLExpandableImageView completeTrackingPinch:toState:duration:]:
@@ -53230,7 +53230,7 @@ fcmp	d0, #0.00000000
 b.le	loc_18e83d380 ; ⤵ 0x11c
 orr	w22, wzr, #0x1
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d9, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.2
 b	loc_18e83d688 ; ⤵ 0x414
 0x18e83d278:  ; loc_18e83d278
 adrp	x8, 0x1a68ca000
@@ -53252,10 +53252,10 @@ fneg	d1, d0
 fcmp	d0, #0.00000000
 fcsel	d0, d1, d0, mi
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x1e0]
+ldr	d1, [x8, #0x1e0]  ;= 3.14159
 fdiv	d0, d0, d1
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x78]
+ldr	d1, [x8, #0x78]  ;= 0.7
 fmul	d9, d0, d1
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe10] ; sel_center
@@ -53278,7 +53278,7 @@ mov	v0.16b, v14.16b
 mov	v1.16b, v15.16b
 bl	_UIDistanceBetweenPoints
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x200]
+ldr	d1, [x8, #0x200]  ;= 0.000976562
 fmul	d14, d0, d1
 adrp	x8, 0x1a68cd000
 add	x8, x8, #0xc28 ; _OBJC_IVAR_$_PLExpandableView._pinchVelocity
@@ -53331,7 +53331,7 @@ fcvt	d3, s9
 fdiv	d0, d0, d3
 fsub	d0, d0, d2
 fdiv	d9, d0, d1
-ldr	d0, [x8, #0xb8]
+ldr	d0, [x8, #0xb8]  ;= 0.3
 mov	w22, #0
 fcmp	d9, d0
 b.le	loc_18e83d688 ; ⤵ 0x280
@@ -53340,7 +53340,7 @@ b	loc_18e83d688 ; ⤵ 0x278
 0x18e83d414:  ; loc_18e83d414
 cmp	w22, #0x3
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d0, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.2
 fccmp	d13, d0, #0, eq
 fcsel	d0, d0, d13, mi
 0x18e83d428:  ; loc_18e83d428
@@ -53349,7 +53349,7 @@ fcsel	d0, d9, d0, mi
 fcmp	d0, d14
 fcsel	d0, d14, d0, mi
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0xb8] ; "333333\xd3?"
+ldr	d1, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 fmin	d13, d0, d1
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x788] ; sel__expansionFraction
@@ -53407,7 +53407,7 @@ bl	0x18775d530
 0x18e83d518:  ; loc_18e83d518
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x810] ; sel_setTransformAndCenterForFrame:
-ldr	d0, [sp, #0x8]
+ldr	d0, [sp, #0x8]  ;= 3.26286e-311
 mov	v1.16b, v10.16b
 mov	v2.16b, v11.16b
 mov	v3.16b, v12.16b
@@ -53501,7 +53501,7 @@ mov	x0, x19
 b	loc_18e83d9a4 ; ⤵ 0x328
 0x18e83d680:  ; loc_18e83d680
 mov	w22, #0
-ldr	d9, [x8, #0xb8]
+ldr	d9, [x8, #0xb8]  ;= 1.08971e-311
 0x18e83d688:  ; loc_18e83d688
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x7e0] ; sel__snappedExpandedFrame
@@ -53531,13 +53531,13 @@ fmov	s1, #1.00000000
 fsub	s0, s1, s0
 fcvt	d0, s0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x1f0] ; "\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d1, [x8, #0x1f0] ; "\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.05
 fmul	d0, d0, d1
 fmov	d1, #1.00000000
 fadd	d0, d0, d1
 fcvt	s15, d0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 fcmp	d9, d0
 b.mi	loc_18e83d74c ; ⤵ 0x34
 adrp	x8, 0x1a68c8000
@@ -53549,7 +53549,7 @@ mov	v2.16b, v11.16b
 mov	v3.16b, v10.16b
 bl	_UIDistanceBetweenPoints
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x208]
+ldr	d1, [x8, #0x208]  ;= 50
 fcmp	d0, d1
 b.pl	loc_18e83d7b4 ; ⤵ 0x6c
 0x18e83d74c:  ; loc_18e83d74c
@@ -53674,7 +53674,7 @@ mov	x1, x23
 bl	0x18775d530
 ldr	x0, [x26, #0xe90]
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 fmul	d0, d9, d0
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x808] ; sel_setAnimationDelay:
@@ -53725,10 +53725,10 @@ ldp	x22, x21, [sp, #0x80]
 ldp	x24, x23, [sp, #0x70]
 ldp	x26, x25, [sp, #0x60]
 ldp	x28, x27, [sp, #0x50]
-ldp	d9, d8, [sp, #0x40]
-ldp	d11, d10, [sp, #0x30]
-ldp	d13, d12, [sp, #0x20]
-ldp	d15, d14, [sp, #0x10]
+ldp	d9, d8, [sp, #0x40]  ;= 4.34932e-311, 0
+ldp	d11, d10, [sp, #0x30]  ;= 0, 4.74303e-322
+ldp	d13, d12, [sp, #0x20]  ;= 4.34932e-311, 0
+ldp	d15, d14, [sp, #0x10]  ;= 0, 0
 add	sp, sp, #0xb0
 ret
 __ZoomRectCenteredAtPoint:
@@ -53770,7 +53770,7 @@ ldr	x0, [x20, #0xe90]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x3a8] ; sel_setAnimationDuration:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x210] ; "333333\xc3?"
+ldr	d0, [x8, #0x210] ; "333333\xc3?"  ;= 0.15
 bl	0x18775d530
 ldr	x0, [x20, #0xe90]
 adrp	x8, 0x1a68ca000
@@ -53796,7 +53796,7 @@ mov	v8.16b, v2.16b
 mov	v9.16b, v3.16b
 bl	_UIRectGetCenter
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x218]
+ldr	d3, [x8, #0x218]  ;= 0.995
 fmul	d2, d8, d3
 fmul	d3, d9, d3
 fmov	d4, #0.50000000
@@ -53855,7 +53855,7 @@ ldr	x0, [x20, #0xe90]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x3a8] ; sel_setAnimationDuration:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 bl	0x18775d530
 ldr	x0, [x20, #0xe90]
 adrp	x8, 0x1a68c8000
@@ -53998,7 +53998,7 @@ bl	0x18775d534
 0x18e83ddd0:  ; loc_18e83ddd0
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 4.74303e-322
 add	sp, sp, #0x40
 ret
 -[PLExpandableImageView isBorderAndAccessoriesVisible]:
@@ -54352,13 +54352,13 @@ ldr	x25, [x8]
 movi	v9.16b, #0
 adrp	x27, 0x1a68c8000
 adrp	x8, 0x18e899000
-ldr	d8, [x8, #0x220]
+ldr	d8, [x8, #0x220]  ;= -1280
 adrp	x8, 0x18e899000
-ldr	d10, [x8, #0x148]
+ldr	d10, [x8, #0x148]  ;= 1.19209e-07
 adrp	x8, 0x18e899000
-ldr	d11, [x8, #0x228]
+ldr	d11, [x8, #0x228]  ;= -720
 adrp	x8, 0x18e899000
-ldr	d12, [x8, #0x230]
+ldr	d12, [x8, #0x230]  ;= 921600
 0x18e83e310:  ; loc_18e83e310
 mov	x28, #0
 ldr	x23, [x27, #0x310]
@@ -54425,9 +54425,9 @@ ldp	x22, x21, [sp, #0x130]
 ldp	x24, x23, [sp, #0x120]
 ldp	x26, x25, [sp, #0x110]
 ldp	x28, x27, [sp, #0x100]
-ldp	d9, d8, [sp, #0xf0]
-ldp	d11, d10, [sp, #0xe0]
-ldp	d13, d12, [sp, #0xd0]
+ldp	d9, d8, [sp, #0xf0]  ;= 3.26286e-311, 0
+ldp	d11, d10, [sp, #0xe0]  ;= 0, 1.08977e-311
+ldp	d13, d12, [sp, #0xd0]  ;= 0, 0
 add	sp, sp, #0x160
 ret
 0x18e83e408:  ; loc_18e83e408
@@ -54557,11 +54557,11 @@ mov	x19, x0
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xc7c] ; _OBJC_IVAR_$_PLPhotoTileViewController._overlayInsets
 add	x8, x19, x8
-ldr	d4, [x8, #0x8]
+ldr	d4, [x8, #0x8]  ;= 1.08996e-311
 fcmp	d1, d4
 b.ne	loc_18e83e600 ; ⤵ 0x1c
-ldp	d4, d5, [x8, #0x10]
-ldr	d6, [x8]
+ldp	d4, d5, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
+ldr	d6, [x8]  ;= 1.08997e-311
 fcmp	d2, d4
 fccmp	d3, d5, #0, eq
 fccmp	d0, d6, #0, eq
@@ -54685,7 +54685,7 @@ orr	w0, wzr, #0x1
 0x18e83e7b0:  ; loc_18e83e7b0
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 add	sp, sp, #0x40
 ret
 +[PLPhotoTileViewController tileSize]:
@@ -54693,7 +54693,7 @@ stp	x20, x19, [sp, #-0x20]!
 stp	fp, lr, [sp, #0x10]
 add	fp, sp, #0x10
 adrp	x19, 0x1a68d0000
-ldr	d0, [x19, #0xde0] ; ___TileSize.0
+ldr	d0, [x19, #0xde0] ; ___TileSize.0  ;= 0
 fcmp	d0, #0.00000000
 b.ne	loc_18e83e820 ; ⤵ 0x44
 adrp	x8, 0x1a68cc000
@@ -54708,13 +54708,13 @@ mov	v1.16b, v3.16b
 adrp	x8, 0x1a68d0000
 str	d1, [x8, #0xde8]
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xf8]
+ldr	d0, [x8, #0xf8]  ;= 40
 fadd	d0, d2, d0
 str	d0, [x19, #0xde0]
 b	loc_18e83e828 ; ⤵ 0xc
 0x18e83e820:  ; loc_18e83e820
 adrp	x8, 0x1a68d0000
-ldr	d1, [x8, #0xde8] ; ___TileSize.1
+ldr	d1, [x8, #0xde8] ; ___TileSize.1  ;= 0
 0x18e83e828:  ; loc_18e83e828
 ldp	fp, lr, [sp, #0x10]
 ldp	x20, x19, [sp], #0x20
@@ -54732,7 +54732,7 @@ adrp	x8, 0x1a34b7000
 ldr	x8, [x8]
 stur	x8, [fp, #-0x58]
 adrp	x23, 0x1a68d0000
-ldr	d0, [x23, #0xdf0] ; ___TVOutTileSize.0
+ldr	d0, [x23, #0xdf0] ; ___TVOutTileSize.0  ;= 0
 fcmp	d0, #0.00000000
 b.ne	loc_18e83e96c ; ⤵ 0xfc
 adrp	x26, 0x1a68cc000
@@ -54801,10 +54801,10 @@ bl	0x18775d530
 str	d2, [x23, #0xdf0]
 adrp	x8, 0x1a68d0000
 str	d3, [x8, #0xdf8]
-0x18e83e96c:  ; loc_18e83e96c
-ldr	d0, [x23, #0xdf0]
+0x18e83e96c:  ; loc_18e83e96c  ;= 0
+ldr	d0, [x23, #0xdf0]  ;= 0
 adrp	x8, 0x1a68d0000
-ldr	d1, [x8, #0xdf8] ; ___TVOutTileSize.1
+ldr	d1, [x8, #0xdf8] ; ___TVOutTileSize.1  ;= 0
 ldur	x8, [fp, #-0x58]
 adrp	x9, 0x1a34b7000
 ldr	x9, [x9]
@@ -54905,7 +54905,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x60
 ret
 -[PLPhotoTileViewController initForPageController]:
@@ -55044,7 +55044,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x60
 ret
 +[PLPhotoTileViewController newPhotoTileViewControllerWithFrame:image:allowZoomToFill:mode:]:
@@ -55087,7 +55087,7 @@ mov	x3, x21
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 +[PLPhotoTileViewController newPhotoTileViewControllerWithFrame:modelPhoto:mode:]:
@@ -55124,9 +55124,9 @@ bl	0x18775d530
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0x990] ; sel_imageForAsset:targetSize:contentMode:options:outInfo:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x238]
+ldr	d0, [x8, #0x238]  ;= 160
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x240]
+ldr	d1, [x8, #0x240]  ;= 120
 mov	x2, x19
 mov	x3, #0
 mov	x4, x21
@@ -55153,7 +55153,7 @@ mov	x3, x21
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 -[PLPhotoTileViewController _updateVideoViewForModelPhoto]:
@@ -55229,8 +55229,8 @@ b	loc_18e83efe4 ; ⤵ 0x18
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xcd8] ; _OBJC_IVAR_$_PLPhotoTileViewController._tileFrame
 add	x8, x19, x8
-ldp	d8, d9, [x8]
-ldp	d10, d11, [x8, #0x10]
+ldp	d8, d9, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d10, d11, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 0x18e83efe4:  ; loc_18e83efe4
 adrp	x8, 0x1a68cd000
 ldrsw	x23, [x8, #0xca0] ; _OBJC_IVAR_$_PLPhotoTileViewController._videoView
@@ -55300,7 +55300,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x60
 ret
 0x18e83f0f8:  ; loc_18e83f0f8
@@ -55312,7 +55312,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 ldp	d11, d10, [sp], #0x60
 b	0x18775d530
 -[PLPhotoTileViewController thumbnailImage]:
@@ -55337,8 +55337,8 @@ b	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xcd8] ; _OBJC_IVAR_$_PLPhotoTileViewController._tileFrame
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLPhotoTileViewController description]:
 sub	sp, sp, #0x40
@@ -55437,7 +55437,7 @@ ldr	x1, [x8, #0x8e8] ; sel__centerImageInScrollView
 mov	x0, x19
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 3.26286e-311, 0
 ldp	d11, d10, [sp], #0x40
 b	0x18775d530
 -[PLPhotoTileViewController forceZoomingGesturesEnabled]:
@@ -55849,7 +55849,7 @@ ldr	x0, [x8, #0xe90] ; _OBJC_CLASS_$_UIView
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x9f0] ; sel_animateWithDuration:animations:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x180]
+ldr	d0, [x8, #0x180]  ;= 0.3
 add	x2, sp, #0x8
 bl	0x18775d530
 0x18e83f8ec:  ; loc_18e83f8ec
@@ -55983,7 +55983,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xd18] ; _OBJC_IVAR_$_PLPhotoTileViewController._imageSize
 add	x8, x19, x8
-ldp	d1, d2, [x8]
+ldp	d1, d2, [x8]  ;= 1.08997e-311, 1.08996e-311
 fmul	d14, d0, d1
 fmul	d15, d0, d2
 ldr	x0, [x19, x20]
@@ -56042,13 +56042,13 @@ mov	v3.16b, v13.16b
 bl	0x18775f424
 fcmp	d14, d8
 b.le	loc_18e83fbc8 ; ⤵ 0x14
-0x18e83fbb8:  ; loc_18e83fbb8
-ldr	d1, [sp, #0x18]
+0x18e83fbb8:  ; loc_18e83fbb8  ;= 0
+ldr	d1, [sp, #0x18]  ;= 0
 fcmp	d1, d0
 b.gt	loc_18e83fbd4 ; ⤵ 0x14
 b	loc_18e83fbf4 ; ⤵ 0x30
-0x18e83fbc8:  ; loc_18e83fbc8
-ldr	d1, [sp, #0x18]
+0x18e83fbc8:  ; loc_18e83fbc8  ;= 0
+ldr	d1, [sp, #0x18]  ;= 0
 fcmp	d1, d0
 b.pl	loc_18e83fbf4 ; ⤵ 0x24
 0x18e83fbd4:  ; loc_18e83fbd4
@@ -56057,7 +56057,7 @@ mov	v1.16b, v11.16b
 mov	v2.16b, v12.16b
 mov	v3.16b, v13.16b
 bl	0x18775f408
-ldr	d15, [sp, #0x18]
+ldr	d15, [sp, #0x18]  ;= 0
 cbnz	w21, loc_18e83fc24 ; ⤵ 0x38
 b	loc_18e83fc30 ; ⤵ 0x40
 0x18e83fbf4:  ; loc_18e83fbf4
@@ -56098,7 +56098,7 @@ ldrsw	x21, [x8, #0xc88] ; _OBJC_IVAR_$_PLPhotoTileViewController._centerContentV
 ldrb	w8, [x19, x21]
 movi	v14.16b, #0
 cbz	w8, loc_18e83fc84 ; ⤵ 0x14
-ldr	d2, [sp, #0x10]
+ldr	d2, [sp, #0x10]  ;= 0
 fsub	d0, d2, d0
 fmul	d0, d0, d15
 frintx	d14, d0
@@ -56111,11 +56111,11 @@ mov	v1.16b, v11.16b
 mov	v2.16b, v12.16b
 mov	v3.16b, v13.16b
 bl	0x18775f424
-ldr	d1, [sp, #0x18]
+ldr	d1, [sp, #0x18]  ;= 0
 fcmp	d0, d1
 str	d14, [sp, #0x10]
 b.le	loc_18e83fce0 ; ⤵ 0x30
-ldr	d0, [sp, #0x8]
+ldr	d0, [sp, #0x8]  ;= 0
 frintx	d14, d0
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xb10] ; sel__clientIsWallpaper
@@ -56154,12 +56154,12 @@ b	loc_18e83fd54 ; ⤵ 0x20
 fcvt	s0, d0
 frintx	s0, s0
 fcvt	d0, s0
-ldr	d1, [sp]
+ldr	d1, [sp]  ;= 6.52225e-311
 frintx	d1, d1
 fcmp	d0, d1
 fcsel	d15, d0, d1, mi
-0x18e83fd54:  ; loc_18e83fd54
-ldr	d0, [sp, #0x10]
+0x18e83fd54:  ; loc_18e83fd54  ;= 0
+ldr	d0, [sp, #0x10]  ;= 0
 fsub	d1, d0, d15
 fsub	d0, d9, d14
 ldr	x0, [x19, x20]
@@ -56168,10 +56168,10 @@ ldr	x1, [x8, #0xb18] ; sel_setContentOffset:
 ldp	fp, lr, [sp, #0x80]
 ldp	x20, x19, [sp, #0x70]
 ldp	x22, x21, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08977e-311, 2.17623e-311
+ldp	d11, d10, [sp, #0x40]  ;= 0, 1.08994e-311
+ldp	d13, d12, [sp, #0x30]  ;= 3.26286e-311, 0
+ldp	d15, d14, [sp, #0x20]  ;= 0, 4.74303e-322
 add	sp, sp, #0x90
 b	0x18775d530
 -[PLPhotoTileViewController _adjustScrollViewContentOffsetForInsets]:
@@ -56261,16 +56261,16 @@ mov	v1.16b, v10.16b
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 0, 0
+ldp	d11, d10, [sp, #0x10]  ;= 4.74303e-322, 4.34932e-311
 ldp	d13, d12, [sp], #0x60
 b	0x18775d530
 0x18e83fee8:  ; loc_18e83fee8
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 0, 0
+ldp	d11, d10, [sp, #0x10]  ;= 4.74303e-322, 4.34932e-311
 ldp	d13, d12, [sp], #0x60
 ret
 -[PLPhotoTileViewController _updatePlaceholderImageRect]:
@@ -56491,7 +56491,7 @@ fcvt	d11, s8
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xd18] ; _OBJC_IVAR_$_PLPhotoTileViewController._imageSize
 add	x8, x19, x8
-ldp	d15, d8, [x8]
+ldp	d15, d8, [x8]  ;= 1.08997e-311, 1.08996e-311
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe18] ; sel_setBounds:
 movi	v0.16b, #0
@@ -56594,16 +56594,16 @@ ldr	d0, [x8]
 fcmp	d10, d0
 b.ne	loc_18e8403bc ; ⤵ 0x14
 ldr	d0, [x8, #0x8]
-ldr	d1, [sp, #0x18]
+ldr	d1, [sp, #0x18]  ;= 4.34932e-311
 fcmp	d1, d0
 b.eq	loc_18e8403d8 ; ⤵ 0x20
 0x18e8403bc:  ; loc_18e8403bc
 ldr	x0, [x25]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x188] ; sel_setFrame:
-ldp	d1, d0, [sp, #0x8]
+ldp	d1, d0, [sp, #0x8]  ;= 0, 4.74303e-322
 mov	v2.16b, v10.16b
-ldr	d3, [sp, #0x18]
+ldr	d3, [sp, #0x18]  ;= 4.34932e-311
 bl	0x18775d530
 0x18e8403d8:  ; loc_18e8403d8
 adrp	x8, 0x1a68ca000
@@ -56615,10 +56615,10 @@ ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
 ldp	x26, x25, [sp, #0x70]
 ldp	x28, x27, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 0, 4.34932e-311
+ldp	d11, d10, [sp, #0x40]  ;= 3.26286e-311, 0
+ldp	d13, d12, [sp, #0x30]  ;= 0, 1.08977e-311
+ldp	d15, d14, [sp, #0x20]  ;= 0, 0
 add	sp, sp, #0xc0
 b	0x18775d530
 0x18e840414:  ; loc_18e840414
@@ -57005,7 +57005,7 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x100]
 ldp	x20, x19, [sp, #0xf0]
 ldp	x22, x21, [sp, #0xe0]
-ldp	d9, d8, [sp, #0xd0]
+ldp	d9, d8, [sp, #0xd0]  ;= 0, 6.52225e-311
 add	sp, sp, #0x110
 ret
 ___80-[PLPhotoTileViewController viewWillTransitionToSize:withTransitionCoordinator:]_block_invoke:
@@ -57060,7 +57060,7 @@ ldr	x1, [x8, #0xc38] ; sel_updateScaleMode
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 1.08977e-311
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 ___copy_helper_block_.407:
@@ -57085,7 +57085,7 @@ mov	x1, x8
 bl	0x18775d530
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xc50] ; sel__performRotationUpdatesWithDuration:size:
-ldp	d1, d2, [x19, #0x28]
+ldp	d1, d2, [x19, #0x28]  ;= 4.34932e-311, 0
 mov	x0, x20
 ldp	fp, lr, [sp, #0x10]
 ldp	x20, x19, [sp], #0x20
@@ -57228,7 +57228,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 1.08977e-311
 ldp	d11, d10, [sp], #0x60
 b	0x18775d530
 0x18e840ce8:  ; loc_18e840ce8
@@ -57236,7 +57236,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 1.08977e-311
 ldp	d11, d10, [sp], #0x60
 ret
 0x18e840d04:  ; loc_18e840d04
@@ -57443,7 +57443,7 @@ ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
 ldp	x24, x23, [sp, #0x30]
 ldp	x26, x25, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 0, 0
 add	sp, sp, #0x70
 ret
 -[PLPhotoTileViewController resetZoom]:
@@ -57490,8 +57490,8 @@ adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xd6c] ; _OBJC_IVAR_$_PLPhotoTileViewController._dispatchTimeElapsed
 str	d0, [x19, x8]
 ldr	x0, [x19, x20]
-mov	x1, #0xffffffffffffffff
-mov	x2, #0xffffffffffffffff
+mov	x1, #0xffffffffffffffff  ;= nan
+mov	x2, #0xffffffffffffffff  ;= nan
 mov	x3, #0x200000000
 movk	x3, #0x540b, lsl #0x10
 movk	x3, #0xe400
@@ -57517,14 +57517,14 @@ ldr	d0, [x19, x8]
 fmov	d1, #5.00000000
 fsub	d0, d1, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x248]
+ldr	d1, [x8, #0x248]  ;= 1e+09
 fmul	d0, d0, d1
 fcvtzs	x1, d0
 mov	x0, #0
 bl	j__dispatch_time
 mov	x1, x0
 ldr	x0, [x19, x20]
-mov	x2, #0xffffffffffffffff
+mov	x2, #0xffffffffffffffff  ;= nan
 mov	x3, #0x200000000
 movk	x3, #0x540b, lsl #0x10
 movk	x3, #0xe400
@@ -57690,7 +57690,7 @@ sub	x1, fp, #0x78
 sub	x2, fp, #0x70
 bl	_PLGetOrientationAndUntransformedSizeFromImageData
 ldur	x0, [fp, #-0x78]
-ldp	d0, d1, [fp, #-0x70]
+ldp	d0, d1, [fp, #-0x70]  ;= 0, 0
 bl	_PLOrientationTransformImageSize
 mov	v8.16b, v0.16b
 mov	v9.16b, v1.16b
@@ -57794,7 +57794,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 4.34932e-311, 0
 ldp	d11, d10, [sp], #0x60
 ret
 0x18e84154c:  ; loc_18e84154c
@@ -58030,8 +58030,8 @@ b	loc_18e8418c4 ; ⤵ 0xc
 0x18e8418bc:  ; loc_18e8418bc
 mov	v13.16b, v9.16b
 mov	v14.16b, v15.16b
-0x18e8418c4:  ; loc_18e8418c4
-ldr	d9, [sp, #0x18]
+0x18e8418c4:  ; loc_18e8418c4  ;= 0
+ldr	d9, [sp, #0x18]  ;= 0
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xd40] ; sel_force1XCroppedImage
 mov	x0, x22
@@ -58054,15 +58054,15 @@ ldr	x1, [x8, #0xd48] ; sel_forceNativeScreenScale
 mov	x0, x22
 bl	0x18775d530
 cbz	w0, loc_18e841950 ; ⤵ 0x3c
-0x18e841918:  ; loc_18e841918
-ldr	q0, [sp, #0xa0]
+0x18e841918:  ; loc_18e841918  ;= 0, 0
+ldr	q0, [sp, #0xa0]  ;= 0, 0
 str	q0, [sp, #0x70]
-ldr	q0, [sp, #0x90]
+ldr	q0, [sp, #0x90]  ;= 1.08977e-311, 3.26286e-311
 str	q0, [sp, #0x60]
-ldr	q0, [sp, #0x80]
+ldr	q0, [sp, #0x80]  ;= 0, 0
 str	q0, [sp, #0x50]
 add	x0, sp, #0x50
-ldp	d1, d0, [sp, #0x8]
+ldp	d1, d0, [sp, #0x8]  ;= 4.74303e-322, 4.34932e-311
 mov	v2.16b, v8.16b
 mov	v3.16b, v10.16b
 bl	0x18775f3f8
@@ -58155,7 +58155,7 @@ mov	x1, x27
 bl	0x18775d530
 fadd	d0, d1, d3
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x250]
+ldr	d1, [x8, #0x250]  ;= -480
 fadd	d0, d0, d1
 fmov	d8, #0.50000000
 fmul	d0, d0, d8
@@ -58167,14 +58167,14 @@ mov	x1, x27
 bl	0x18775d530
 fadd	d0, d0, d2
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x258]
+ldr	d1, [x8, #0x258]  ;= -320
 fadd	d0, d0, d1
 fmul	d0, d0, d8
 frintx	d15, d0
 adrp	x8, 0x18e899000
-ldr	d8, [x8, #0x48]
+ldr	d8, [x8, #0x48]  ;= 480
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0xa0]
+ldr	d9, [x8, #0xa0]  ;= 320
 b	loc_18e841b1c ; ⤵ 0x38
 0x18e841ae8:  ; loc_18e841ae8
 adrp	x8, 0x1a34b7000
@@ -58224,12 +58224,12 @@ ldr	x1, [x8, #0xd48] ; sel_forceNativeScreenScale
 mov	x0, x22
 bl	0x18775d530
 cbz	w0, loc_18e841bd0 ; ⤵ 0x3c
-0x18e841b98:  ; loc_18e841b98
-ldr	q0, [sp, #0xa0]
+0x18e841b98:  ; loc_18e841b98  ;= 0, 0
+ldr	q0, [sp, #0xa0]  ;= 0, 0
 str	q0, [sp, #0x40]
-ldr	q0, [sp, #0x90]
+ldr	q0, [sp, #0x90]  ;= 1.08977e-311, 3.26286e-311
 str	q0, [sp, #0x30]
-ldr	q0, [sp, #0x80]
+ldr	q0, [sp, #0x80]  ;= 0, 0
 str	q0, [sp, #0x20]
 add	x0, sp, #0x20
 mov	v0.16b, v15.16b
@@ -58321,7 +58321,7 @@ mov	v0.16b, v9.16b
 mov	v1.16b, v8.16b
 mov	v2.16b, v11.16b
 mov	v3.16b, v10.16b
-ldp	d4, d5, [sp, #0x10]
+ldp	d4, d5, [sp, #0x10]  ;= 4.34932e-311, 0
 mov	x0, x21
 bl	_PLCreateCroppedImageFromImage
 mov	x22, x0
@@ -58359,10 +58359,10 @@ ldp	x22, x21, [sp, #0x120]
 ldp	x24, x23, [sp, #0x110]
 ldp	x26, x25, [sp, #0x100]
 ldp	x28, x27, [sp, #0xf0]
-ldp	d9, d8, [sp, #0xe0]
-ldp	d11, d10, [sp, #0xd0]
-ldp	d13, d12, [sp, #0xc0]
-ldp	d15, d14, [sp, #0xb0]
+ldp	d9, d8, [sp, #0xe0]  ;= 0, 2.17623e-311
+ldp	d11, d10, [sp, #0xd0]  ;= 3.26286e-311, 0
+ldp	d13, d12, [sp, #0xc0]  ;= 2.1764e-311, 4.74303e-322
+ldp	d15, d14, [sp, #0xb0]  ;= 2.1764e-311, 0
 add	sp, sp, #0x150
 ret
 0x18e841da4:  ; loc_18e841da4
@@ -58422,8 +58422,8 @@ adrp	x8, 0x1a68cc000
 ldr	x0, [x8, #0xfb8] ; _OBJC_CLASS_$_NSValue
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xda0] ; sel_valueWithCGRect:
-ldp	d0, d1, [sp, #0x10]
-ldp	d2, d3, [sp, #0x20]
+ldp	d0, d1, [sp, #0x10]  ;= 3.26286e-311, 0
+ldp	d2, d3, [sp, #0x20]  ;= 0, 4.34932e-311
 bl	0x18775d530
 mov	x2, x0
 adrp	x8, 0x1a34b7000
@@ -58478,9 +58478,9 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
+ldp	d9, d8, [sp, #0x60]  ;= 0, 0
+ldp	d11, d10, [sp, #0x50]  ;= 0, 0
+ldp	d13, d12, [sp, #0x40]  ;= 4.74303e-322, 3.47562e-314
 add	sp, sp, #0xa0
 ret
 -[PLPhotoTileViewController zoomToScale:animated:completionBlock:]:
@@ -58503,7 +58503,7 @@ bl	0x18775d530
 fsub	d0, d0, d8
 fabs	d0, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x148]
+ldr	d1, [x8, #0x148]  ;= 1.19209e-07
 fcmp	d0, d1
 b.pl	loc_18e841fe0 ; ⤵ 0x24
 0x18e841fc0:  ; loc_18e841fc0
@@ -58708,7 +58708,7 @@ cbz	w9, loc_18e8422c0 ; ⤵ 0x24
 fcvt	d0, s0
 fcvt	d1, s8
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x260]
+ldr	d2, [x8, #0x260]  ;= 0.001
 fadd	d1, d1, d2
 fcmp	d0, d1
 cset	w0, ls
@@ -58720,7 +58720,7 @@ fsub	s0, s0, s8
 fabs	s0, s0
 fcvt	d0, s0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x268]
+ldr	d1, [x8, #0x268]  ;= 0.0001
 fcmp	d0, d1
 cset	w0, mi
 0x18e8422e4:  ; loc_18e8422e4
@@ -58987,7 +58987,7 @@ ldr	x0, [x8, #0xe90] ; _OBJC_CLASS_$_UIView
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xdc0] ; sel_animateWithDuration:animations:completion:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 add	x2, sp, #0x30
 add	x3, sp, #0x8
 bl	0x18775d530
@@ -59013,7 +59013,7 @@ ldr	x8, [x0, #0x20]
 adrp	x9, 0x1a68cd000
 ldrsw	x9, [x9, #0xd1c] ; _OBJC_IVAR_$_PLPhotoTileViewController._reviewCheckmarkImageView
 ldr	x8, [x8, x9]
-ldr	d0, [x0, #0x28]
+ldr	d0, [x0, #0x28]  ;= 0
 adrp	x9, 0x1a68c8000
 ldr	x1, [x9, #0x3b0] ; sel_setAlpha:
 mov	x0, x8
@@ -59129,8 +59129,8 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xc7c] ; _OBJC_IVAR_$_PLPhotoTileViewController._overlayInsets
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLPhotoTileViewController wantsCompactLayout]:
 adrp	x8, 0x1a68cd000
@@ -59186,8 +59186,8 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xd9c] ; _OBJC_IVAR_$_PLTile._imageRect
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLTile setImageRect:]:
 adrp	x8, 0x1a68cd000
@@ -59308,7 +59308,7 @@ stp	wzr, wzr, [sp, #0x24]
 mov	w8, #0xa
 str	w8, [sp, #0x10]
 adrp	x8, 0x18e899000
-ldr	q0, [x8, #0x290]
+ldr	q0, [x8, #0x290]  ;= 2.122e-314, 3.39519e-313
 str	d0, [sp, #0x68]
 ext	v0.16b, v0.16b, v0.16b, #0x8
 str	d0, [sp, #0x70]
@@ -59762,7 +59762,7 @@ ldrsw	x27, [x8, #0xdc8] ; _OBJC_IVAR_$_PLTiledLayer._jpegData
 str	x0, [x19, x27]
 fmul	d0, d9, d8
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x2a0]
+ldr	d1, [x8, #0x2a0]  ;= 1e+06
 fcmp	d0, d1
 orr	w8, wzr, #0x200
 orr	w9, wzr, #0x100
@@ -59908,7 +59908,7 @@ bl	0x18775deb8
 0x18e843414:  ; loc_18e843414
 mov	x0, x22
 bl	0x18775dc8c
-ldr	d0, [sp, #0x88]
+ldr	d0, [sp, #0x88]  ;= 0
 0x18e843420:  ; loc_18e843420
 fcmp	d0, #0.00000000
 fmov	d1, #1.00000000
@@ -60048,7 +60048,7 @@ movk	w20, #0x3066
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xddc] ; _OBJC_IVAR_$_PLTiledLayer._fullSize
 add	x8, x19, x8
-ldr	d0, [sp, #0x90]
+ldr	d0, [sp, #0x90]  ;= 0
 sxtl	v0.2d, v0.2s
 scvtf	v0.2d, v0.2d
 ext	v1.16b, v0.16b, v0.16b, #0x8
@@ -60174,7 +60174,7 @@ movk	w14, #0x3066
 fcmp	d0, d1
 fcsel	d0, d0, d1, gt
 adrp	x13, 0x18e899000
-ldr	d1, [x13, #0x2a8]
+ldr	d1, [x13, #0x2a8]  ;= 4096
 fcmp	d0, d1
 cset	w13, ge
 orr	w20, w8, w13
@@ -60354,7 +60354,7 @@ ldp	x22, x21, [sp, #0x130]
 ldp	x24, x23, [sp, #0x120]
 ldp	x26, x25, [sp, #0x110]
 ldp	x28, x27, [sp, #0x100]
-ldp	d9, d8, [sp, #0xf0]
+ldp	d9, d8, [sp, #0xf0]  ;= 0, 0
 add	sp, sp, #0x160
 ret
 0x18e843ab4:  ; loc_18e843ab4
@@ -60823,7 +60823,7 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xddc] ; _OBJC_IVAR_$_PLTiledLayer._fullSize
 add	x8, x0, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLTiledLayer flushCache]:
 stp	x20, x19, [sp, #-0x20]!
@@ -61076,7 +61076,7 @@ ldp	x22, x21, [sp, #0x190]
 ldp	x24, x23, [sp, #0x180]
 ldp	x26, x25, [sp, #0x170]
 ldp	x28, x27, [sp, #0x160]
-ldp	d9, d8, [sp, #0x150]
+ldp	d9, d8, [sp, #0x150]  ;= 0, 0
 add	sp, sp, #0x1c0
 ret
 0x18e84454c:  ; loc_18e84454c
@@ -61849,7 +61849,7 @@ scvtf	d1, w24
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xddc] ; _OBJC_IVAR_$_PLTiledLayer._fullSize
 add	x8, x22, x8
-ldp	d6, d7, [x8]
+ldp	d6, d7, [x8]  ;= 1.08997e-311, 1.08996e-311
 movi	v4.16b, #0
 movi	v5.16b, #0
 mov	v0.16b, v9.16b
@@ -62431,8 +62431,8 @@ ldp	fp, lr, [sp, #0x1e0]
 ldp	x20, x19, [sp, #0x1d0]
 ldp	x22, x21, [sp, #0x1c0]
 ldp	x24, x23, [sp, #0x1b0]
-ldp	d9, d8, [sp, #0x1a0]
-ldp	d11, d10, [sp, #0x190]
+ldp	d9, d8, [sp, #0x1a0]  ;= 0, 0
+ldp	d11, d10, [sp, #0x190]  ;= 0, 0
 add	sp, sp, #0x1f0
 ret
 0x18e845978:  ; loc_18e845978
@@ -62728,7 +62728,7 @@ adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xe20] ; _OBJC_IVAR_$_PLTiledLayer._lastZoomScale
 ldr	d4, [x0, x8]
 adrp	x8, 0x1a68d0000
-ldr	d5, [x8, #0x5f0] ; _sZoomLevelScaleFactor
+ldr	d5, [x8, #0x5f0] ; _sZoomLevelScaleFactor  ;= 1
 mov	w8, #0xffffffff
 fmov	d6, #0.50000000
 0x18e845dd4:  ; loc_18e845dd4
@@ -62812,7 +62812,7 @@ ldrsw	x8, [x8, #0xdec] ; _OBJC_IVAR_$_PLTiledLayer._shouldTile
 ldrb	w8, [x20, x8]
 cbz	w8, loc_18e845f24 ; ⤵ 0x24
 adrp	x8, 0x1a68d0000
-ldr	d0, [x8, #0x5f0] ; _sZoomLevelScaleFactor
+ldr	d0, [x8, #0x5f0] ; _sZoomLevelScaleFactor  ;= 1
 mov	w8, #0xffffffff
 fmov	d1, #0.50000000
 0x18e845f14:  ; loc_18e845f14
@@ -62889,9 +62889,9 @@ mov	x1, x19
 ldp	fp, lr, [sp, #0xd0]
 ldp	x20, x19, [sp, #0xc0]
 ldp	x22, x21, [sp, #0xb0]
-ldp	d9, d8, [sp, #0xa0]
-ldp	d11, d10, [sp, #0x90]
-ldp	d13, d12, [sp, #0x80]
+ldp	d9, d8, [sp, #0xa0]  ;= 0, 0
+ldp	d11, d10, [sp, #0x90]  ;= 0, 0
+ldp	d13, d12, [sp, #0x80]  ;= 0, 0
 add	sp, sp, #0xe0
 b	_pl_dispatch_async
 0x18e846040:  ; loc_18e846040
@@ -62915,9 +62915,9 @@ bl	_pl_dispatch_async
 ldp	fp, lr, [sp, #0xd0]
 ldp	x20, x19, [sp, #0xc0]
 ldp	x22, x21, [sp, #0xb0]
-ldp	d9, d8, [sp, #0xa0]
-ldp	d11, d10, [sp, #0x90]
-ldp	d13, d12, [sp, #0x80]
+ldp	d9, d8, [sp, #0xa0]  ;= 0, 0
+ldp	d11, d10, [sp, #0x90]  ;= 0, 0
+ldp	d13, d12, [sp, #0x80]  ;= 0, 0
 add	sp, sp, #0xe0
 ret
 ___64-[PLTiledLayer setVisibleRectangle:zoomScale:completionHandler:]_block_invoke:
@@ -63808,7 +63808,7 @@ ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
 ldp	x24, x23, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08971e-311, 1.08971e-311
 add	sp, sp, #0x70
 ret
 -[PLPublishingMedia initWithAVURLAsset:]:
@@ -63911,18 +63911,18 @@ adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x7d8] ; sel_naturalSize
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x2b0]
+ldr	d2, [x8, #0x2b0]  ;= 720
 fcmp	d0, d2
 b.lt	loc_18e846f10 ; ⤵ 0x1c
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x2b8]
+ldr	d3, [x8, #0x2b8]  ;= 1280
 fcmp	d1, d3
 b.lt	loc_18e846f10 ; ⤵ 0xc
 orr	w24, wzr, #0x1
 b	loc_18e846f2c ; ⤵ 0x20
 0x18e846f10:  ; loc_18e846f10
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x2b8]
+ldr	d3, [x8, #0x2b8]  ;= 1280
 fcmp	d0, d3
 cset	w8, ge
 fcmp	d1, d2
@@ -63947,7 +63947,7 @@ orr	w2, wzr, #0x1
 add	x0, sp, #0x28
 add	x8, sp, #0x10
 bl	0x1877618f8
-ldr	d0, [sp, #0x10]
+ldr	d0, [sp, #0x10]  ;= 1.08975e-311
 scvtf	d8, d0
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xf68] ; sel_setIsVideo:
@@ -63980,7 +63980,7 @@ ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08971e-311, 1.08977e-311
 add	sp, sp, #0xa0
 ret
 -[PLPublishingMedia hash]:
@@ -64159,7 +64159,7 @@ ldrsw	x25, [x8, #0xe64] ; _OBJC_IVAR_$_PLCameraImporter._autosplitEvents
 strb	w24, [x19, x25]
 adrp	x8, 0x1a68cd000
 ldrsw	x24, [x8, #0xe68] ; _OBJC_IVAR_$_PLCameraImporter._eventSplitGranularity
-mov	x8, #0xffffffffffffffff
+mov	x8, #0xffffffffffffffff  ;= nan
 str	x8, [x19, x24]
 adrp	x8, 0x1a68cd000
 ldr	x0, [x8, #0x60] ; _OBJC_CLASS_$_PLImportFileManager
@@ -64234,7 +64234,7 @@ adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xf98] ; sel_integerValue
 bl	0x18775d530
 cmp	x0, #0x3
-mov	x8, #0xffffffffffffffff
+mov	x8, #0xffffffffffffffff  ;= nan
 ccmp	x0, x8, #0x4, le
 csel	x8, xzr, x0, eq
 str	x8, [x19, x24]
@@ -66337,13 +66337,13 @@ mov	x0, x2
 bl	0x18775d530
 ucvtf	d0, x0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x2c0]
+ldr	d1, [x8, #0x2c0]  ;= 225280
 fadd	d1, d0, d1
 mov	w8, #0x160000
 movk	w8, #0x6667
 cmp	x0, x8
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x2c8] ; "fffff\xd69A"
+ldr	d2, [x8, #0x2c8] ; "fffff\xd69A"  ;= 1.69329e+06
 fcsel	d1, d1, d2, cc
 fadd	d0, d0, d1
 fcvtzu	x0, d0
@@ -66375,14 +66375,14 @@ str	x20, [sp, #0x70]
 b.ne	loc_18e849378 ; ⤵ 0x14
 str	wzr, [sp, #0xa4]
 adrp	x8, 0x18e899000
-ldr	d8, [x8, #0x2d0]
+ldr	d8, [x8, #0x2d0]  ;= 7200
 b	loc_18e849394 ; ⤵ 0x20
 0x18e849378:  ; loc_18e849378
 cmp	x20, #0x2
 cset	w8, ne
 str	w8, [sp, #0xa4]
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x2d8]
+ldr	d0, [x8, #0x2d8]  ;= 28800
 movi	v1.16b, #0
 fcsel	d8, d0, d1, eq
 0x18e849394:  ; loc_18e849394
@@ -66413,7 +66413,7 @@ ldr	x8, [sp, #0xb8]
 ldr	x8, [x8]
 str	x8, [sp, #0x98]
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0x2e0]
+ldr	d9, [x8, #0x2e0]  ;= 300
 0x18e849404:  ; loc_18e849404
 mov	x27, #0
 adrp	x8, 0x1a68ca000
@@ -66613,7 +66613,7 @@ ldp	x22, x21, [sp, #0x1b0]
 ldp	x24, x23, [sp, #0x1a0]
 ldp	x26, x25, [sp, #0x190]
 ldp	x28, x27, [sp, #0x180]
-ldp	d9, d8, [sp, #0x170]
+ldp	d9, d8, [sp, #0x170]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0x1e0
 ret
 0x18e8496f8:  ; loc_18e8496f8
@@ -70040,7 +70040,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x198] ; sel_performSelector:withObject:afterDelay:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 mov	x0, x19
 mov	x2, x20
 mov	x3, #0
@@ -72829,8 +72829,8 @@ ldp	x22, x21, [sp, #0x60]
 ldp	x24, x23, [sp, #0x50]
 ldp	x26, x25, [sp, #0x40]
 ldp	x28, x27, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08975e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x90
 ret
 -[PLSlalomRegionEditor dealloc]:
@@ -72942,8 +72942,8 @@ strb	wzr, [x19, x22]
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08971e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 add	sp, sp, #0x60
 ret
 -[PLSlalomRegionEditor sizeThatFits:]:
@@ -72970,11 +72970,11 @@ b	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf18] ; _OBJC_IVAR_$_PLSlalomRegionEditor._trackInsets
 add	x8, x0, x8
-ldr	d4, [x8, #0x8]
+ldr	d4, [x8, #0x8]  ;= 1.08996e-311
 fcmp	d1, d4
 b.ne	loc_18e84f524 ; ⤵ 0x1c
-ldp	d4, d5, [x8, #0x10]
-ldr	d6, [x8]
+ldp	d4, d5, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
+ldr	d6, [x8]  ;= 1.08997e-311
 fcmp	d2, d4
 fccmp	d3, d5, #0, eq
 fccmp	d0, d6, #0, eq
@@ -73402,8 +73402,8 @@ bl	0x18775d530
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf18] ; _OBJC_IVAR_$_PLSlalomRegionEditor._trackInsets
 add	x8, x19, x8
-ldp	d4, d5, [x8]
-ldp	d6, d7, [x8, #0x10]
+ldp	d4, d5, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d6, d7, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 fadd	d0, d0, d5
 fadd	d1, d1, d4
 fadd	d5, d5, d7
@@ -73494,8 +73494,8 @@ mov	v2.16b, v11.16b
 mov	v3.16b, v9.16b
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d13, d12, [sp], #0x50
 ret
 -[PLSlalomRegionEditor _trackScale]:
@@ -73610,9 +73610,9 @@ mov	v2.16b, v8.16b
 mov	v3.16b, v13.16b
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x60
 ret
 -[PLSlalomRegionEditor _valueFromHandleFrame:isStart:]:
@@ -73664,9 +73664,9 @@ fadd	d0, d1, d0
 0x18e84ff14:  ; loc_18e84ff14
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x60
 ret
 -[PLSlalomRegionEditor _isTouch:inHandleIsStart:outTouchOffset:]:
@@ -73710,7 +73710,7 @@ mov	v3.16b, v13.16b
 bl	0x18775f418
 fabs	d2, d9
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x128]
+ldr	d1, [x8, #0x128]  ;= 44
 fcmp	d2, d1
 b.ls	loc_18e84ffdc ; ⤵ 0xc
 mov	w0, #0
@@ -73725,8 +73725,8 @@ str	d9, [x19]
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d13, d12, [sp], #0x60
 ret
 -[PLSlalomRegionEditor setEnabled:]:
@@ -73791,7 +73791,7 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x50
 ret
 -[PLSlalomRegionEditor beginTrackingWithTouch:withEvent:]:
@@ -73802,7 +73802,7 @@ stp	fp, lr, [sp, #0x30]
 add	fp, sp, #0x30
 mov	x20, x2
 mov	x19, x0
-mov	x8, #0x7fefffffffffffff
+mov	x8, #0x7fefffffffffffff  ;= 1.79769e+308
 stp	x8, x8, [sp]
 adrp	x8, 0x1a68cb000
 ldr	x22, [x8, #0x4f0] ; sel__isTouch:inHandleIsStart:outTouchOffset:
@@ -73817,18 +73817,18 @@ mov	x0, x19
 mov	x1, x22
 mov	x2, x20
 bl	0x18775d530
-ldr	d0, [sp, #0x8]
+ldr	d0, [sp, #0x8]  ;= 1.08977e-311
 cbz	w21, loc_18e850188 ; ⤵ 0x24
 tbz	w0, #0, loc_18e850188 ; ⤵ 0x20
 fabs	d2, d0
-ldr	d1, [sp]
+ldr	d1, [sp]  ;= 1.08977e-311
 fabs	d3, d1
 fcmp	d2, d3
 cset	w21, mi
 cset	w0, pl
 b	loc_18e85018c ; ⤵ 0x8
-0x18e850188:  ; loc_18e850188
-ldr	d1, [sp]
+0x18e850188:  ; loc_18e850188  ;= 1.08977e-311
+ldr	d1, [sp]  ;= 1.08977e-311
 0x18e85018c:  ; loc_18e85018c
 adrp	x8, 0x1a68cd000
 ldrsw	x22, [x8, #0xf2c] ; _OBJC_IVAR_$_PLSlalomRegionEditor._draggingStart
@@ -73999,8 +73999,8 @@ tbz	w0, #0, loc_18e850408 ; ⤵ 0x20
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08972e-311
 ldp	d13, d12, [sp], #0x60
 ret
 0x18e850408:  ; loc_18e850408
@@ -74064,8 +74064,8 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08972e-311
 ldp	d13, d12, [sp], #0x60
 b	0x18775d530
 -[PLSlalomRegionEditor _beginTrackingZoomWithTouch:]:
@@ -74327,7 +74327,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08972e-311
 ldp	d11, d10, [sp], #0x60
 ret
 -[PLSlalomRegionEditor _updateTrack]:
@@ -74440,11 +74440,11 @@ bl	0x18775f40c
 mov	v8.16b, v0.16b
 mov	v0.16b, v10.16b
 mov	v1.16b, v12.16b
-ldp	d3, d2, [sp, #0x20]
+ldp	d3, d2, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
 bl	0x18775f414
 mov	v12.16b, v0.16b
-ldp	d1, d0, [sp]
-ldp	d3, d2, [sp, #0x10]
+ldp	d1, d0, [sp]  ;= 1.08971e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x10]  ;= 1.08977e-311, 1.08972e-311
 bl	0x18775f414
 mov	v10.16b, v0.16b
 fmov	d0, #3.00000000
@@ -74559,10 +74559,10 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08972e-311, 1.08971e-311
 add	sp, sp, #0xa0
 ret
 -[PLSlalomRegionEditor _tickColor]:
@@ -74586,7 +74586,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x2e8] ; "\x9f\x9e\x9e\x9e\x9e\x9e\xde?"
+ldr	d1, [x8, #0x2e8] ; "\x9f\x9e\x9e\x9e\x9e\x9e\xde?"  ;= 0.478431
 fmov	d2, #1.00000000
 movi	v0.16b, #0
 mov	v3.16b, v2.16b
@@ -74617,7 +74617,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x2e8] ; "\x9f\x9e\x9e\x9e\x9e\x9e\xde?"
+ldr	d1, [x8, #0x2e8] ; "\x9f\x9e\x9e\x9e\x9e\x9e\xde?"  ;= 0.478431
 fmov	d2, #1.00000000
 movi	v0.16b, #0
 mov	v3.16b, v2.16b
@@ -74626,7 +74626,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0x5c0] ; sel_colorWithAlphaComponent:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 ldp	fp, lr, [sp], #0x10
 b	0x18775d530
 0x18e850d44:  ; loc_18e850d44
@@ -74679,7 +74679,7 @@ mov	v3.16b, v8.16b
 mov	v4.16b, v9.16b
 mov	v5.16b, v8.16b
 ldp	fp, lr, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x30
 b	0x1877618ec
 -[PLSlalomRegionEditor _handleImage]:
@@ -74713,8 +74713,8 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf18] ; _OBJC_IVAR_$_PLSlalomRegionEditor._trackInsets
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLSlalomRegionEditor trimHandleWidth]:
 adrp	x8, 0x1a68cd000
@@ -74771,17 +74771,17 @@ sub	x11, x0, #0x1
 cmp	x11, #0x6
 b.hi	loc_18e850f60 ; ⤵ 0x3c
 adrp	x9, 0x18e899000
-ldr	q2, [x9, #0x2f0]
+ldr	q2, [x9, #0x2f0]  ;= 0, -1
 adrp	x10, 0x18e899000
-ldr	q3, [x10, #0x300]
+ldr	q3, [x10, #0x300]  ;= -1, 0
 adrp	x12, 0x18e850000
 add	x12, x12, #0xfe4
 ldrsw	x11, [x12, x11, lsl #0x2]
 add	x11, x11, x12
 br	x11
 adrp	x10, 0x18e899000
-ldr	q2, [x10, #0x310]
-ldr	q3, [x9, #0x2f0]
+ldr	q2, [x10, #0x310]  ;= 1, 0
+ldr	q3, [x9, #0x2f0]  ;= 0, -1
 movi	v0.16b, #0
 b	loc_18e850fcc ; ⤵ 0x70
 0x18e850f60:  ; loc_18e850f60
@@ -74790,28 +74790,28 @@ ldr	x9, [x9, #0xf0] ; __got._CGAffineTransformIdentity
 ldp	q3, q2, [x9]
 ldp	d0, d1, [x9, #0x20]
 b	loc_18e850fcc ; ⤵ 0x5c
-ldr	q2, [x10, #0x300]
+ldr	q2, [x10, #0x300]  ;= -1, 0
 adrp	x9, 0x18e899000
-ldr	q3, [x9, #0x320]
+ldr	q3, [x9, #0x320]  ;= 0, 1
 movi	v1.16b, #0
 b	loc_18e850fcc ; ⤵ 0x48
 adrp	x9, 0x18e899000
-ldr	q2, [x9, #0x320]
+ldr	q2, [x9, #0x320]  ;= 0, 1
 movi	v1.16b, #0
 b	loc_18e850fcc ; ⤵ 0x38
 adrp	x9, 0x18e899000
-ldr	q3, [x9, #0x310]
+ldr	q3, [x9, #0x310]  ;= 1, 0
 movi	v0.16b, #0
 b	loc_18e850fcc ; ⤵ 0x28
 adrp	x9, 0x18e899000
-ldr	q2, [x9, #0x310]
+ldr	q2, [x9, #0x310]  ;= 1, 0
 adrp	x9, 0x18e899000
-ldr	q3, [x9, #0x320]
+ldr	q3, [x9, #0x320]  ;= 0, 1
 movi	v0.16b, #0
 movi	v1.16b, #0
 b	loc_18e850fcc ; ⤵ 0xc
-ldr	q2, [x10, #0x300]
-ldr	q3, [x9, #0x2f0]
+ldr	q2, [x10, #0x300]  ;= -1, 0
+ldr	q3, [x9, #0x2f0]  ;= 0, -1
 0x18e850fcc:  ; loc_18e850fcc
 ext	v4.16b, v3.16b, v3.16b, #0x8
 stp	d3, d4, [x8]
@@ -74882,8 +74882,8 @@ sub	x0, fp, #0x80
 add	x1, sp, #0x60
 mov	x8, sp
 bl	0x18775fa78
-ldp	d8, d9, [sp]
-ldp	d10, d11, [sp, #0x10]
+ldp	d8, d9, [sp]  ;= 1.08977e-311, 1.08977e-311
+ldp	d10, d11, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 bl	_PLPhysicalScreenScale
 fmov	d1, #4.00000000
 fmul	d0, d0, d1
@@ -74928,8 +74928,8 @@ ldp	fp, lr, [sp, #0x110]
 ldp	x20, x19, [sp, #0x100]
 ldp	x22, x21, [sp, #0xf0]
 ldp	x24, x23, [sp, #0xe0]
-ldp	d9, d8, [sp, #0xd0]
-ldp	d11, d10, [sp, #0xc0]
+ldp	d9, d8, [sp, #0xd0]  ;= 1.08971e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0xc0]  ;= 1.08971e-311, 1.08971e-311
 add	sp, sp, #0x120
 ret
 -[PLImageView _leftAccessoryViewFrame]:
@@ -74973,7 +74973,7 @@ bl	_UIRectCenteredYInRect
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf6c] ; _OBJC_IVAR_$_PLImageView._leftAccessoryViewOffset
 add	x8, x19, x8
-ldp	d4, d5, [x8]
+ldp	d4, d5, [x8]  ;= 1.08997e-311, 1.08996e-311
 bl	0x18775f910
 b	loc_18e851248 ; ⤵ 0x14
 0x18e851238:  ; loc_18e851238
@@ -74984,9 +74984,9 @@ ldp	d2, d3, [x8, #0x10]
 0x18e851248:  ; loc_18e851248
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x60
 ret
 -[PLImageView _bottomRightAccessoryViewFrame]:
@@ -75034,7 +75034,7 @@ mov	v2.16b, v14.16b
 mov	v3.16b, v15.16b
 bl	0x18775f40c
 mov	v11.16b, v0.16b
-ldr	d0, [sp, #0x18]
+ldr	d0, [sp, #0x18]  ;= 1.08977e-311
 mov	v1.16b, v8.16b
 mov	v2.16b, v9.16b
 mov	v3.16b, v12.16b
@@ -75043,7 +75043,7 @@ fsub	d0, d11, d0
 fsub	d0, d0, d10
 fmov	d1, #-1.00000000
 fadd	d10, d0, d1
-ldr	d0, [sp, #0x8]
+ldr	d0, [sp, #0x8]  ;= 1.08971e-311
 mov	v1.16b, v13.16b
 mov	v2.16b, v14.16b
 mov	v3.16b, v15.16b
@@ -75056,7 +75056,7 @@ mov	v2.16b, v8.16b
 mov	v3.16b, v12.16b
 bl	0x18775f408
 fsub	d0, d11, d0
-ldr	d1, [sp, #0x10]
+ldr	d1, [sp, #0x10]  ;= 1.08971e-311
 fsub	d0, d0, d1
 fmov	d1, #-1.00000000
 fadd	d1, d0, d1
@@ -75072,10 +75072,10 @@ mov	v2.16b, v8.16b
 mov	v3.16b, v12.16b
 ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08971e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08977e-311, 1.08978e-311
+ldp	d13, d12, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x80
 ret
 -[PLImageView _updateShadowPath]:
@@ -75097,7 +75097,7 @@ tbnz	w8, #0, loc_18e851410 ; ⤵ 0x1c
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x50
 ret
 0x18e851410:  ; loc_18e851410
@@ -75152,7 +75152,7 @@ mov	x0, x21
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x50
 b	0x18775f3f0
 -[PLImageView setFullSizeImageJPEGData:size:orientation:]:
@@ -75233,7 +75233,7 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 -[PLImageView updateFullSizeImageVisibleArea]:
@@ -75273,9 +75273,9 @@ ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08971e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x80
 ret
 0x18e8516c4:  ; loc_18e8516c4
@@ -75332,9 +75332,9 @@ ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08971e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x80
 b	0x18775d530
 -[PLImageView _transformForFullSizeImageTiledLayer]:
@@ -75402,11 +75402,11 @@ add	x8, sp, #0x190
 mov	v0.16b, v10.16b
 mov	v1.16b, v10.16b
 bl	0x18775f328
-ldr	q0, [sp, #0x1b0]
+ldr	q0, [sp, #0x1b0]  ;= 1.08977e-311, 1.08977e-311
 stur	q0, [fp, #-0x80]
-ldr	q0, [sp, #0x1a0]
+ldr	q0, [sp, #0x1a0]  ;= 1.08977e-311, 1.08977e-311
 stur	q0, [fp, #-0x90]
-ldr	q0, [sp, #0x190]
+ldr	q0, [sp, #0x190]  ;= 1.08977e-311, 1.08977e-311
 stur	q0, [fp, #-0xa0]
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf70] ; _OBJC_IVAR_$_PLImageView._fullSizeImageOrientation
@@ -75487,28 +75487,28 @@ bl	0x18775f32c
 stp	d10, d15, [sp, #0xa0]
 stp	d13, d12, [sp, #0xb0]
 stp	d8, d9, [sp, #0xc0]
-ldr	q0, [sp, #0x150]
+ldr	q0, [sp, #0x150]  ;= 1.08971e-311, 1.08977e-311
 str	q0, [sp, #0x90]
-ldr	q0, [sp, #0x140]
+ldr	q0, [sp, #0x140]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp, #0x80]
-ldr	q0, [sp, #0x130]
+ldr	q0, [sp, #0x130]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp, #0x70]
 add	x0, sp, #0xa0
 add	x1, sp, #0x70
 add	x8, sp, #0xd0
 bl	0x18775fa78
-ldr	q0, [sp, #0xf0]
+ldr	q0, [sp, #0xf0]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp, #0x30]
-ldr	q0, [sp, #0xe0]
+ldr	q0, [sp, #0xe0]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp, #0x20]
-ldr	q0, [sp, #0xd0]
+ldr	q0, [sp, #0xd0]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp, #0x10]
 add	x0, sp, #0x10
 add	x8, sp, #0x40
-ldr	d0, [sp, #0x8]
+ldr	d0, [sp, #0x8]  ;= 1.08977e-311
 mov	v1.16b, v11.16b
 bl	0x18775f32c
-ldr	q0, [sp, #0x60]
+ldr	q0, [sp, #0x60]  ;= 1.08977e-311, 1.08971e-311
 str	q0, [x19, #0x20]
 ldp	q1, q0, [sp, #0x40]
 stp	q1, q0, [x19]
@@ -75517,9 +75517,9 @@ ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x28, x27, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08971e-311, 1.08971e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 ldp	d15, d14, [sp], #0x80
 ret
 .long	0xffffff28 ; (probably a jump-table)
@@ -75621,13 +75621,13 @@ fcvt	d0, s0
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf7c] ; _OBJC_IVAR_$_PLImageView._lastShadowAlphaTime
 adrp	x9, 0x18e899000
-ldr	d1, [x9, #0x330]
+ldr	d1, [x9, #0x330]  ;= 0.035
 fcmp	d0, d1
 b.gt	loc_18e851c10 ; ⤵ 0x1c
 ldr	d0, [x19, x8]
 fsub	d0, d9, d0
 adrp	x9, 0x18e899000
-ldr	d1, [x9, #0x338]
+ldr	d1, [x9, #0x338]  ;= 0.0333333
 fcmp	d0, d1
 b.le	loc_18e851c28 ; ⤵ 0x1c
 0x18e851c10:  ; loc_18e851c10
@@ -75642,7 +75642,7 @@ str	d8, [x19, x21]
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 ldp	d11, d10, [sp], #0x50
 ret
 -[PLImageView setShadowEnabled:]:
@@ -75690,7 +75690,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0x670] ; sel_setShadowOpacity:
 adrp	x8, 0x18e899000
-ldr	s0, [x8, #0x358] ; "333?"
+ldr	s0, [x8, #0x358] ; "333?"  ;= 0.7
 mov	x0, x21
 bl	0x18775d530
 bl	_PLPhysicalScreenScale
@@ -75801,7 +75801,7 @@ fsub	s0, s0, s8
 fabs	s0, s0
 fcvt	d0, s0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x330]
+ldr	d1, [x8, #0x330]  ;= 0.035
 fcmp	d0, d1
 b.pl	loc_18e851ed0 ; ⤵ 0x38
 adrp	x8, 0x1a68cd000
@@ -75809,7 +75809,7 @@ ldrsw	x8, [x8, #0xf84] ; _OBJC_IVAR_$_PLImageView._lastBorderAlphaTime
 ldr	d0, [x19, x8]
 fsub	d0, d9, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x338]
+ldr	d1, [x8, #0x338]  ;= 0.0333333
 fcmp	d0, d1
 b.pl	loc_18e851ed0 ; ⤵ 0x18
 ldp	fp, lr, [sp, #0x30]
@@ -76156,20 +76156,20 @@ bl	0x18775d530
 ldr	x0, [x19, x20]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0xe28] ; sel_setTransform:
-ldr	q0, [sp, #0x50]
+ldr	q0, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
 str	q0, [sp, #0x20]
-ldr	q0, [sp, #0x40]
+ldr	q0, [sp, #0x40]  ;= 1.08977e-311, 1.08971e-311
 str	q0, [sp, #0x10]
-ldr	q0, [sp, #0x30]
+ldr	q0, [sp, #0x30]  ;= 1.08971e-311, 1.08977e-311
 str	q0, [sp]
 mov	x2, sp
 bl	0x18775d530
 0x18e8523e8:  ; loc_18e8523e8
 ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
-ldp	d9, d8, [sp, #0x80]
-ldp	d11, d10, [sp, #0x70]
-ldp	d13, d12, [sp, #0x60]
+ldp	d9, d8, [sp, #0x80]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x70]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x60]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xb0
 ret
 -[PLImageView _updatePlaceholderAlpha]:
@@ -76184,11 +76184,11 @@ adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0x90] ; sel_alpha
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x340]
+ldr	d1, [x8, #0x340]  ;= 0.08
 fadd	d0, d0, d1
 bl	0x18775ddc0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x348] ; "\x9a\x99\x99\x99\x99\x99ٿ\x9a\x99\x99\x99\x99\x99\xd9?333?"
+ldr	d1, [x8, #0x348] ; "\x9a\x99\x99\x99\x99\x99ٿ\x9a\x99\x99\x99\x99\x99\xd9?333?"  ;= -0.4
 fmul	d0, d0, d1
 movi	v1.16b, #0
 fmaxnm	d0, d0, d1
@@ -76243,7 +76243,7 @@ ldr	x0, [x23, #0xe30]
 mov	x1, x19
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 fmov	d1, #0.50000000
 mov	x1, x21
 bl	0x18775d530
@@ -76307,7 +76307,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x6f0] ; sel_setMinimumScaleFactor:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x78]
+ldr	d0, [x8, #0x78]  ;= 0.7
 mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68c9000
@@ -76393,7 +76393,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x60
 b	0x18775d530
 -[PLImageView textBadgeString]:
@@ -76502,7 +76502,7 @@ str	q0, [sp, #0xc0]
 ldur	q0, [fp, #-0x70]
 str	q0, [sp, #0xb0]
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d0, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 fmov	d1, #1.00000000
 add	x0, sp, #0xb0
 sub	x8, fp, #0xd0
@@ -76533,7 +76533,7 @@ stp	x8, x19, [sp, #0x70]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x9f0] ; sel_animateWithDuration:animations:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x350] ; "\x9a\x99\x99\x99\x99\x99\xd9?333?"
+ldr	d0, [x8, #0x350] ; "\x9a\x99\x99\x99\x99\x99\xd9?333?"  ;= 0.4
 add	x2, sp, #0x58
 bl	0x18775d530
 b	loc_18e852a40 ; ⤵ 0xb0
@@ -76562,7 +76562,7 @@ str	x21, [sp, #0x20]
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xdc0] ; sel_animateWithDuration:animations:completion:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x350] ; "\x9a\x99\x99\x99\x99\x99\xd9?333?"
+ldr	d0, [x8, #0x350] ; "\x9a\x99\x99\x99\x99\x99\xd9?333?"  ;= 0.4
 add	x2, sp, #0x30
 mov	x3, sp
 bl	0x18775d530
@@ -76703,7 +76703,7 @@ b	0x18775d584
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf6c] ; _OBJC_IVAR_$_PLImageView._leftAccessoryViewOffset
 add	x8, x0, x8
-ldp	d2, d3, [x8]
+ldp	d2, d3, [x8]  ;= 1.08997e-311, 1.08996e-311
 fcmp	d0, d2
 fccmp	d1, d3, #0, eq
 b.eq	loc_18e852c10 ; ⤵ 0x18
@@ -76778,7 +76778,7 @@ str	x21, [sp, #0x48]
 adrp	x8, 0x1a68ca000
 ldr	x1, [x8, #0xdc0] ; sel_animateWithDuration:animations:completion:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d0, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.2
 add	x2, sp, #0x58
 add	x3, sp, #0x28
 bl	0x18775d530
@@ -76835,7 +76835,7 @@ stp	x8, x19, [sp, #0x18]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x9f0] ; sel_animateWithDuration:animations:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"
+ldr	d0, [x8, #0x1e8] ; "\x9a\x99\x99\x99\x99\x99\xc9?\x9a\x99\x99\x99\x99\x99\xa9?es-8R\xc1\xd0?"  ;= 0.2
 mov	x2, sp
 bl	0x18775d530
 0x18e852df0:  ; loc_18e852df0
@@ -76991,7 +76991,7 @@ ret
 adrp	x8, 0x1a68cd000
 ldrsw	x8, [x8, #0xf6c] ; _OBJC_IVAR_$_PLImageView._leftAccessoryViewOffset
 add	x8, x0, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08997e-311, 1.08996e-311
 ret
 -[PLImageView bottomRightAccessoryView]:
 adrp	x8, 0x1a68cd000
@@ -78176,7 +78176,7 @@ ldr	x0, [x19, x22]
 add	x22, x20, #0x1
 adrp	x8, 0x1a68cb000
 ldr	x23, [x8, #0x790] ; sel_shiftIndexesStartingAtIndex:by:
-mov	x3, #0xffffffffffffffff
+mov	x3, #0xffffffffffffffff  ;= nan
 mov	x1, x23
 mov	x2, x22
 bl	0x18775d530
@@ -78187,7 +78187,7 @@ mov	x1, x21
 mov	x2, x20
 bl	0x18775d530
 ldr	x0, [x19, x24]
-mov	x3, #0xffffffffffffffff
+mov	x3, #0xffffffffffffffff  ;= nan
 mov	x1, x23
 mov	x2, x22
 bl	0x18775d530
@@ -78198,7 +78198,7 @@ mov	x1, x21
 mov	x2, x20
 bl	0x18775d530
 ldr	x0, [x19, x24]
-mov	x3, #0xffffffffffffffff
+mov	x3, #0xffffffffffffffff  ;= nan
 mov	x1, x23
 mov	x2, x22
 bl	0x18775d530
@@ -78209,7 +78209,7 @@ mov	x1, x21
 mov	x2, x20
 bl	0x18775d530
 ldr	x0, [x19, x24]
-mov	x3, #0xffffffffffffffff
+mov	x3, #0xffffffffffffffff  ;= nan
 mov	x1, x23
 mov	x2, x22
 ldp	fp, lr, [sp, #0x30]
@@ -79720,7 +79720,7 @@ mov	x0, x19
 bl	0x18775d530
 cmp	w28, #0
 adrp	x8, 0x18e899000
-ldr	d4, [x8, #0xa0]
+ldr	d4, [x8, #0xa0]  ;= 320
 movi	v5.16b, #0
 fcsel	d8, d4, d5, ne
 adrp	x8, 0x1a68c8000
@@ -79794,7 +79794,7 @@ ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
 ldp	x26, x25, [sp, #0x50]
 ldp	x28, x27, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xa0
 ret
 ___51-[PLCropOverlay(PhotoSaving) _backgroundSavePhoto:]_block_invoke:
@@ -80064,7 +80064,7 @@ mov	x5, #0
 bl	0x18775d530
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0x860] ; sel_setPreviewVariant:
-mov	x2, #0xffffffffffffffff
+mov	x2, #0xffffffffffffffff  ;= nan
 mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68cb000
@@ -80626,7 +80626,7 @@ fcsel	d3, d10, d11, cc
 mov	v0.16b, v8.16b
 mov	v1.16b, v9.16b
 ldp	fp, lr, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08971e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x30
 ret
 -[PLWallpaperImageViewController _contentAutoresizingMask]:
@@ -81560,7 +81560,7 @@ mov	v2.16b, v10.16b
 mov	v3.16b, v11.16b
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x40
 b	0x18775d530
 -[PLWallpaperImageViewController setupWallpaperPreview]:
@@ -82077,7 +82077,7 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x50
 ret
 -[PLStaticWallpaperImageViewController _wallPaperPreviewControllerForPhotoIrisAsset:]:
@@ -82261,7 +82261,7 @@ ldp	x20, x19, [sp, #0x140]
 ldp	x22, x21, [sp, #0x130]
 ldp	x24, x23, [sp, #0x120]
 ldp	x28, x27, [sp, #0x110]
-ldp	d9, d8, [sp, #0x100]
+ldp	d9, d8, [sp, #0x100]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x160
 ret
 b	loc_18e857df4 ; ⤵ 0x10
@@ -82568,7 +82568,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0xa70] ; sel_requestImageForAsset:targetSize:contentMode:options:resultHandler:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x360]
+ldr	d0, [x8, #0x360]  ;= 4000
 mov	v1.16b, v0.16b
 mov	x2, x20
 mov	x3, #0
@@ -83259,13 +83259,13 @@ add	x8, x19, x8
 adrp	x9, 0x1a68ce000
 ldrsw	x9, [x9, #0x50] ; _OBJC_IVAR_$_PLRoundProgressView._pieRadius
 ldr	d13, [x19, x9]
-ldp	d11, d12, [x8]
+ldp	d11, d12, [x8]  ;= 1.95224e-311, 2.02014e-311
 bl	0x18775f3e8
 mov	x23, x0
 fmov	d0, #-1.00000000
 fadd	d2, d13, d0
 adrp	x8, 0x18e899000
-ldr	d4, [x8, #0x368]
+ldr	d4, [x8, #0x368]  ;= 6.28319
 movi	v3.16b, #0
 mov	v0.16b, v11.16b
 mov	v1.16b, v12.16b
@@ -83426,8 +83426,8 @@ ldr	x1, [x8, #0xe08] ; sel_addSublayer:
 mov	x0, x20
 mov	x2, x24
 bl	0x18775d530
-0x18e858f24:  ; loc_18e858f24
-ldr	d0, [sp, #0x18]
+0x18e858f24:  ; loc_18e858f24  ;= 1.08977e-311
+ldr	d0, [sp, #0x18]  ;= 1.08977e-311
 mov	v1.16b, v12.16b
 mov	x0, x24
 mov	x1, x22
@@ -83476,10 +83476,10 @@ ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
 ldp	x26, x25, [sp, #0x70]
 ldp	x28, x27, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x30]  ;= 1.08977e-311, 1.08971e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0xc0
 b	0x18775d530
 -[PLRoundProgressView setPieRadius:]:
@@ -83522,8 +83522,8 @@ ldr	x1, [x8, #0xab0] ; sel_setCornerRadius:
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d13, d12, [sp], #0x60
 b	0x18775d530
 -[PLRoundProgressView stopProgressTimer]:
@@ -83593,7 +83593,7 @@ stp	x9, x8, [sp, #0x20]
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0xb48] ; sel_scheduledTimerWithTimeInterval:repeats:block:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x370]
+ldr	d0, [x8, #0x370]  ;= 0.0166667
 orr	w2, wzr, #0x1
 add	x3, sp, #0x8
 bl	0x18775d530
@@ -83645,7 +83645,7 @@ b	0x18775d584
 -[PLRoundProgressView toRadian:]:
 fadd	d0, d0, d0
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x1e0]
+ldr	d1, [x8, #0x1e0]  ;= 3.14159
 fmul	d0, d0, d1
 ret
 -[PLRoundProgressView increaseUIProgress:]:
@@ -83669,7 +83669,7 @@ fmov	d3, #1.00000000
 fcmp	d1, d3
 b.pl	loc_18e8592e4 ; ⤵ 0x38
 adrp	x8, 0x18e899000
-ldr	d4, [x8, #0x378]
+ldr	d4, [x8, #0x378]  ;= 1.1
 fmul	d4, d2, d4
 fadd	d4, d0, d4
 fcmp	d4, d3
@@ -83724,7 +83724,7 @@ adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0xb50] ; sel_toRadian:
 bl	0x18775d530
 adrp	x8, 0x18e899000
-ldr	d9, [x8, #0x380]
+ldr	d9, [x8, #0x380]  ;= 4.71239
 fadd	d8, d0, d9
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0xad0] ; sel__sliceLayer
@@ -83738,7 +83738,7 @@ add	x8, x19, x8
 adrp	x9, 0x1a68ce000
 ldrsw	x9, [x9, #0x50] ; _OBJC_IVAR_$_PLRoundProgressView._pieRadius
 ldr	d10, [x19, x9]
-ldp	d11, d12, [x8]
+ldp	d11, d12, [x8]  ;= 1.95224e-311, 2.02014e-311
 bl	0x18775f3e8
 mov	x21, x0
 mov	v0.16b, v11.16b
@@ -83782,16 +83782,16 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d13, d12, [sp], #0x60
 b	0x18775d530
 0x18e859470:  ; loc_18e859470
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d13, d12, [sp], #0x60
 ret
 -[PLRoundProgressView setInitialIncreaseRatePerFrame:]:
@@ -83807,12 +83807,12 @@ ret
 -[PLRoundProgressView recalculateIncreaseProgress:withTimeDiff:]:
 fdiv	d0, d0, d1
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x130]
+ldr	d1, [x8, #0x130]  ;= 60
 fdiv	d0, d0, d1
 adrp	x8, 0x1a68ce000
 ldrsw	x8, [x8, #0x5c] ; _OBJC_IVAR_$_PLRoundProgressView._increaseRate
 adrp	x9, 0x18e899000
-ldr	d1, [x9, #0x388] ; "\xa5\xe2\xec\xc3g\xd8%?"
+ldr	d1, [x9, #0x388] ; "\xa5\xe2\xec\xc3g\xd8%?"  ;= 0.000166667
 fmax	d0, d0, d1
 str	d0, [x0, x8]
 ret
@@ -83898,7 +83898,7 @@ fsub	d0, d10, d0
 adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0xb68] ; sel_recalculateIncreaseProgress:withTimeDiff:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"
+ldr	d1, [x8, #0xd0] ; "\x9a\x99\x99\x99\x99\x99\xb9?\xfc\xa9\xf1\xd2MbP\xbf"  ;= 0.1
 0x18e859618:  ; loc_18e859618
 mov	x0, x19
 bl	0x18775d530
@@ -83908,7 +83908,7 @@ ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
 ldp	x24, x23, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x60
 ret
 -[PLRoundProgressView resetProgress]:
@@ -83921,7 +83921,7 @@ ldrsw	x8, [x8, #0x54] ; _OBJC_IVAR_$_PLRoundProgressView._uiProgress
 str	xzr, [x19, x8]
 adrp	x8, 0x1a68ce000
 ldrsw	x8, [x8, #0x5c] ; _OBJC_IVAR_$_PLRoundProgressView._increaseRate
-mov	x9, #0x3f5b000000000000
+mov	x9, #0x3f5b000000000000  ;= 0.00164795
 movk	x9, #0x4e81, lsl #0x20
 movk	x9, #0xb4e8, lsl #0x10
 movk	x9, #0x1b4f
@@ -84106,7 +84106,7 @@ add	x8, x8, #0x110 ; ___block_descriptor_tmp.223
 str	x8, [sp, #0x28]
 stp	d13, d14, [sp, #0x30]
 stp	d15, d8, [sp, #0x40]
-ldp	d13, d8, [sp]
+ldp	d13, d8, [sp]  ;= 1.08977e-311, 1.08977e-311
 stp	d9, d8, [sp, #0x50]
 str	d13, [sp, #0x60]
 str	x19, [sp, #0x68]
@@ -84143,7 +84143,7 @@ bl	0x18775ff98
 mov	x0, x19
 bl	0x18775f904
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x368]
+ldr	d0, [x8, #0x368]  ;= 6.28319
 fadd	d4, d10, d0
 mov	v0.16b, v8.16b
 mov	v1.16b, v13.16b
@@ -84156,7 +84156,7 @@ ldr	x0, [x21, #0xe30]
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x390]
+ldr	d1, [x8, #0x390]  ;= 0.6
 fmov	d0, #1.00000000
 bl	0x18775d530
 mov	x1, x20
@@ -84171,10 +84171,10 @@ bl	0x18775f374
 ldp	fp, lr, [sp, #0xd0]
 ldp	x20, x19, [sp, #0xc0]
 ldp	x22, x21, [sp, #0xb0]
-ldp	d9, d8, [sp, #0xa0]
-ldp	d11, d10, [sp, #0x90]
-ldp	d13, d12, [sp, #0x80]
-ldp	d15, d14, [sp, #0x70]
+ldp	d9, d8, [sp, #0xa0]  ;= 1.08977e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x90]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x80]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x70]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xe0
 ret
 ___36-[PLProgressArcLayer drawInContext:]_block_invoke:
@@ -84223,8 +84223,8 @@ mov	x0, x19
 bl	0x18775f3f0
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
-ldp	d11, d10, [sp, #0x60]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08972e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x60]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xa0
 ret
 -[PLProgressArcLayer setRadius:]:
@@ -84435,7 +84435,7 @@ mov	x0, x21
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x50
 ret
 -[PLImagePickerCameraView didMoveToWindow]:
@@ -84706,14 +84706,14 @@ adrp	x8, 0x1a68d0000
 ldrb	w8, [x8, #0xec8] ; __displaySizeForPreviewForCameraMode:.linkedBefore7
 cmp	w8, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x398]
+ldr	d0, [x8, #0x398]  ;= 472
 fcsel	d9, d9, d0, eq
 0x18e85a1f0:  ; loc_18e85a1f0
 mov	v0.16b, v8.16b
 mov	v1.16b, v9.16b
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0x40
 ret
 ___63-[PLImagePickerCameraView _displaySizeForPreviewForCameraMode:]_block_invoke:
@@ -84852,7 +84852,7 @@ ldp	x24, x23, [sp], #0x40
 ret
 0x18e85a400:  ; loc_18e85a400
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x140]
+ldr	d0, [x8, #0x140]  ;= 600
 b	loc_18e85a3a4 ; ⤴ -0x64
 .long	0xfffffec8 ; (probably a jump-table)
 .long	0xffffff1c ; (probably a jump-table)
@@ -85555,7 +85555,7 @@ ldp	x22, x21, [sp, #0x60]
 ldp	x24, x23, [sp, #0x50]
 ldp	x26, x25, [sp, #0x40]
 ldp	x28, x27, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x90
 b	0x18775d530
 -[PLImagePickerCameraView cropOverlayWasToggled:]:
@@ -86024,8 +86024,8 @@ ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
 ldp	x26, x25, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 add	sp, sp, #0x80
 ret
 0x18e85b584:  ; loc_18e85b584
@@ -86324,7 +86324,7 @@ mov	x0, x20
 bl	0x18775d530
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xd98] ; sel_setFlashMode:
-mov	x2, #0xffffffffffffffff
+mov	x2, #0xffffffffffffffff  ;= nan
 bl	0x18775d530
 mov	x0, x19
 ldp	fp, lr, [sp, #0x60]
@@ -86332,7 +86332,7 @@ ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
 ldp	x24, x23, [sp, #0x30]
 ldp	x26, x25, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08975e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x70
 -[PLImagePickerCameraView photoTileViewControllerIsDisplayingLandscape:]:
 stp	x20, x19, [sp, #-0x20]!
@@ -86520,8 +86520,8 @@ mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
 ldp	x22, x21, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d13, d12, [sp], #0x60
 ret
 -[PLImagePickerCameraView videoViewCanBeginPlayback:]:
@@ -87261,8 +87261,8 @@ mov	v13.16b, v3.16b
 stp	d12, d14, [sp, #0x20]
 str	d9, [sp, #0x18]
 cbz	x20, loc_18e85c7e4 ; ⤵ 0x38
-ldp	d1, d0, [sp, #0x50]
-ldp	d3, d2, [sp, #0x40]
+ldp	d1, d0, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 bl	0x18775f40c
 mov	v14.16b, v0.16b
 mov	v0.16b, v10.16b
@@ -87274,14 +87274,14 @@ fsub	d0, d14, d0
 fmov	d1, #-13.00000000
 fadd	d0, d0, d1
 b	loc_18e85c820 ; ⤵ 0x40
-0x18e85c7e4:  ; loc_18e85c7e4
-ldp	d1, d0, [sp, #0x50]
-ldp	d3, d2, [sp, #0x40]
+0x18e85c7e4:  ; loc_18e85c7e4  ;= 1.08977e-311, 1.08977e-311
+ldp	d1, d0, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 bl	0x18775f41c
 fmov	d1, #13.00000000
 fadd	d10, d0, d1
-ldp	d1, d0, [sp, #0x30]
-ldp	d3, d2, [sp, #0x8]
+ldp	d1, d0, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x8]  ;= 1.08971e-311, 1.08977e-311
 bl	0x18775f41c
 fsub	d10, d10, d0
 mov	v0.16b, v15.16b
@@ -87295,19 +87295,19 @@ str	d0, [sp, #0x30]
 mov	v12.16b, v8.16b
 mov	v10.16b, v13.16b
 mov	v13.16b, v15.16b
-ldp	d15, d14, [sp, #0x50]
+ldp	d15, d14, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
 mov	v0.16b, v14.16b
 mov	v1.16b, v15.16b
-ldp	d9, d8, [sp, #0x40]
+ldp	d9, d8, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 mov	v2.16b, v8.16b
 mov	v3.16b, v9.16b
 bl	0x18775f410
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x3a0]
+ldr	d1, [x8, #0x3a0]  ;= -32
 str	d1, [sp, #0x38]
 fadd	d11, d0, d1
 mov	v0.16b, v13.16b
-ldr	d1, [sp, #0x28]
+ldr	d1, [sp, #0x28]  ;= 1.08977e-311
 mov	v2.16b, v12.16b
 mov	v3.16b, v10.16b
 bl	0x18775f408
@@ -87315,8 +87315,8 @@ fsub	d1, d11, d0
 ldr	x0, [x19, x26]
 adrp	x8, 0x1a68c8000
 ldr	x26, [x8, #0x188] ; sel_setFrame:
-ldr	d0, [sp, #0x30]
-ldp	d2, d3, [sp, #0x18]
+ldr	d0, [sp, #0x30]  ;= 1.08977e-311
+ldp	d2, d3, [sp, #0x18]  ;= 1.08977e-311, 1.08977e-311
 mov	x1, x26
 bl	0x18775d530
 adrp	x8, 0x1a68ce000
@@ -87373,19 +87373,19 @@ mov	v14.16b, v1.16b
 mov	v8.16b, v2.16b
 mov	v9.16b, v3.16b
 cbz	x20, loc_18e85c980 ; ⤵ 0x1c
-ldp	d1, d0, [sp, #0x50]
-ldp	d3, d2, [sp, #0x40]
+ldp	d1, d0, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 bl	0x18775f41c
 fmov	d1, #13.00000000
 fadd	d10, d0, d1
 b	loc_18e85c9c4 ; ⤵ 0x48
-0x18e85c980:  ; loc_18e85c980
-ldp	d1, d0, [sp, #0x50]
-ldp	d3, d2, [sp, #0x40]
+0x18e85c980:  ; loc_18e85c980  ;= 1.08977e-311, 1.08977e-311
+ldp	d1, d0, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 bl	0x18775f40c
 fmov	d1, #-13.00000000
 fadd	d10, d0, d1
-ldr	d0, [sp, #0x20]
+ldr	d0, [sp, #0x20]  ;= 1.08977e-311
 mov	v1.16b, v11.16b
 mov	v2.16b, v12.16b
 mov	v3.16b, v13.16b
@@ -87397,11 +87397,11 @@ mov	v2.16b, v8.16b
 mov	v3.16b, v9.16b
 bl	0x18775f40c
 fsub	d10, d10, d0
-0x18e85c9c4:  ; loc_18e85c9c4
-ldp	d1, d0, [sp, #0x50]
-ldp	d3, d2, [sp, #0x40]
+0x18e85c9c4:  ; loc_18e85c9c4  ;= 1.08977e-311, 1.08977e-311
+ldp	d1, d0, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d3, d2, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 bl	0x18775f410
-ldr	d1, [sp, #0x38]
+ldr	d1, [sp, #0x38]  ;= 1.08977e-311
 fadd	d11, d0, d1
 mov	v0.16b, v15.16b
 mov	v1.16b, v14.16b
@@ -87411,7 +87411,7 @@ bl	0x18775f408
 fsub	d1, d11, d0
 ldr	x0, [x19, x27]
 mov	v0.16b, v10.16b
-ldp	d3, d2, [sp, #0x28]
+ldp	d3, d2, [sp, #0x28]  ;= 1.08977e-311, 1.08977e-311
 mov	x1, x26
 bl	0x18775d530
 ldp	fp, lr, [sp, #0x100]
@@ -87420,10 +87420,10 @@ ldp	x22, x21, [sp, #0xe0]
 ldp	x24, x23, [sp, #0xd0]
 ldp	x26, x25, [sp, #0xc0]
 ldp	x28, x27, [sp, #0xb0]
-ldp	d9, d8, [sp, #0xa0]
-ldp	d11, d10, [sp, #0x90]
-ldp	d13, d12, [sp, #0x80]
-ldp	d15, d14, [sp, #0x70]
+ldp	d9, d8, [sp, #0xa0]  ;= 1.08977e-311, 1.08985e-311
+ldp	d11, d10, [sp, #0x90]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x80]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x70]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0x110
 ret
 -[PLCropOverlayPreviewBottomBar setBackgroundStyle:]:
@@ -87458,7 +87458,7 @@ ldr	x0, [x8, #0xe90] ; _OBJC_CLASS_$_UIView
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x9f0] ; sel_animateWithDuration:animations:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 add	x2, sp, #0x8
 bl	0x18775d530
 0x18e85cab8:  ; loc_18e85cab8
@@ -87505,7 +87505,7 @@ b	loc_18e85cb58 ; ⤵ 0x1c
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xc8]
+ldr	d0, [x8, #0xc8]  ;= 0.101961
 fmov	d1, #0.75000000
 bl	0x18775d530
 0x18e85cb58:  ; loc_18e85cb58
@@ -88218,7 +88218,7 @@ bl	0x18775d530
 0x18e85d5fc:  ; loc_18e85d5fc
 ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08971e-311, 1.08977e-311
 add	sp, sp, #0xa0
 ret
 -[PLMoviePlayerController _setPlayerItem:]:
@@ -89392,7 +89392,7 @@ bl	0x18775d7e8
 mov	sp, x22
 0x18e85e754:  ; loc_18e85e754
 adrp	x8, 0x18e899000
-ldr	s0, [x8, #0x3a8]
+ldr	s0, [x8, #0x3a8]  ;= 1.19209e-07
 fcmp	s9, s0
 b.hi	loc_18e85e784 ; ⤵ 0x24
 fabs	s1, s8
@@ -90148,7 +90148,7 @@ sub	x8, fp, #0x88
 bl	0x18775fd74
 ldur	x8, [fp, #-0x78]
 stur	x8, [fp, #-0x40]
-ldr	q0, [x20, #0x30]
+ldr	q0, [x20, #0x30]  ;= 1.08977e-311, 1.08977e-311
 stur	q0, [fp, #-0x50]
 b	loc_18e85f2d0 ; ⤵ 0x48
 0x18e85f28c:  ; loc_18e85f28c
@@ -90167,7 +90167,7 @@ mov	v0.16b, v8.16b
 bl	0x18775fd74
 ldr	x8, [sp, #0xa8]
 stur	x8, [fp, #-0x60]
-ldr	q0, [x20]
+ldr	q0, [x20]  ;= 1.08977e-311, 1.08977e-311
 stur	q0, [fp, #-0x70]
 0x18e85f2d0:  ; loc_18e85f2d0
 adrp	x8, 0x1a68ce000
@@ -90175,7 +90175,7 @@ ldrsw	x8, [x8, #0x100] ; _OBJC_IVAR_$_PLMoviePlayerController._pendingTime
 ldr	d0, [x19, x8]
 fabs	d1, d0
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x3b0]
+ldr	d2, [x8, #0x3b0]  ;= inf
 fcmp	d1, d2
 b.ne	loc_18e85f30c ; ⤵ 0x20
 adrp	x8, 0x1a34b7000
@@ -90208,7 +90208,7 @@ adrp	x8, 0x1a68cb000
 ldr	x1, [x8, #0xf90] ; sel_seekToTime:toleranceBefore:toleranceAfter:completionHandler:
 ldr	x8, [sp, #0x90]
 str	x8, [sp, #0x50]
-ldr	q0, [sp, #0x80]
+ldr	q0, [sp, #0x80]  ;= 1.08971e-311, 1.08971e-311
 str	q0, [sp, #0x40]
 ldur	x8, [fp, #-0x40]
 str	x8, [sp, #0x30]
@@ -90227,7 +90227,7 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x150]
 ldp	x20, x19, [sp, #0x140]
 ldp	x22, x21, [sp, #0x130]
-ldp	d9, d8, [sp, #0x120]
+ldp	d9, d8, [sp, #0x120]  ;= 1.08971e-311, 1.08972e-311
 add	sp, sp, #0x160
 ret
 0x18e85f3b4:  ; loc_18e85f3b4
@@ -90240,7 +90240,7 @@ mov	x3, #0
 ldp	fp, lr, [sp, #0x150]
 ldp	x20, x19, [sp, #0x140]
 ldp	x22, x21, [sp, #0x130]
-ldp	d9, d8, [sp, #0x120]
+ldp	d9, d8, [sp, #0x120]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x160
 b	0x18775d530
 ___49-[PLMoviePlayerController _updateFromPendingTime]_block_invoke:
@@ -90431,7 +90431,7 @@ csel	x8, x20, x8, ne
 and	x20, x8, #0xfffffffffffffffb
 b	loc_18e85f690 ; ⤵ 0xc
 0x18e85f688:  ; loc_18e85f688
-mov	x8, #0xfffffffffffffff5
+mov	x8, #0xfffffffffffffff5  ;= nan
 and	x20, x20, x8
 0x18e85f690:  ; loc_18e85f690
 adrp	x8, 0x1a68ce000
@@ -91519,7 +91519,7 @@ bl	0x18775d530
 adrp	x8, 0x1a68cc000
 ldr	x1, [x8, #0x98] ; sel_code
 bl	0x18775d530
-mov	x8, #0xffffffffffffcd82
+mov	x8, #0xffffffffffffcd82  ;= nan
 cmp	x0, x8
 b.ne	loc_18e86068c ; ⤵ 0x1c
 adrp	x8, 0x1a68c8000
@@ -91576,7 +91576,7 @@ ldr	x22, [x8, #0x98] ; sel_code
 mov	x0, x20
 mov	x1, x22
 bl	0x18775d530
-mov	x8, #0xffffffffffffd1d5
+mov	x8, #0xffffffffffffd1d5  ;= nan
 cmp	x0, x8
 b.eq	loc_18e860880 ; ⤵ 0x13c
 adrp	x8, 0x1a68cc000
@@ -92171,9 +92171,9 @@ ldp	x20, x19, [sp, #0x70]
 ldp	x22, x21, [sp, #0x60]
 ldp	x24, x23, [sp, #0x50]
 ldp	x26, x25, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08968e-311, 1.08984e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 add	sp, sp, #0x90
 ret
 -[PLProgressHUD dealloc]:
@@ -92347,7 +92347,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x3b8]
+ldr	d1, [x8, #0x3b8]  ;= 0.65
 movi	v0.16b, #0
 bl	0x18775d530
 mov	x2, x0
@@ -92442,7 +92442,7 @@ fadd	d1, d1, d2
 frintp	d1, d1
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 ldp	d11, d10, [sp], #0x40
 ret
 -[PLProgressHUD layoutSubviews]:
@@ -92531,9 +92531,9 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08971e-311, 1.08971e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0x70
 ret
 +[PLAVPlayerView layerClass]:
@@ -92709,7 +92709,7 @@ tbz	w3, #0, loc_18e861874 ; ⤵ 0x70
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x728] ; sel_sizeThatFits:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x3c0]
+ldr	d0, [x8, #0x3c0]  ;= 1.79769e+308
 mov	v1.16b, v0.16b
 mov	x0, x19
 bl	0x18775d530
@@ -92782,7 +92782,7 @@ mov	x0, #0
 0x18e861924:  ; loc_18e861924
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 ldp	d11, d10, [sp], #0x40
 ret
 +[PLLegibilityViewHelper imageForText:font:textAlignment:constrainedToSize:]:
@@ -92921,8 +92921,8 @@ ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08977e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xa0
 ret
 0x18e861b68:  ; loc_18e861b68
@@ -92937,7 +92937,7 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x160] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x78]
+ldr	d0, [x8, #0x78]  ;= 0.7
 fmov	d1, #1.00000000
 bl	0x18775d530
 mov	x20, x0
@@ -93061,9 +93061,9 @@ ldr	x0, [x26, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x22, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x3c8]
+ldr	d0, [x8, #0x3c8]  ;= 0.47
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x3d0]
+ldr	d1, [x8, #0x3d0]  ;= 0.53
 fmov	d8, #1.00000000
 mov	v2.16b, v1.16b
 mov	v3.16b, v8.16b
@@ -93081,9 +93081,9 @@ bl	0x18775d530
 mov	x21, x0
 ldr	x0, [x26, #0xe30]
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x3d8]
+ldr	d0, [x8, #0x3d8]  ;= 0.86
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x3e0] ; "333333\xe3?"
+ldr	d3, [x8, #0x3e0] ; "333333\xe3?"  ;= 0.6
 mov	v1.16b, v0.16b
 mov	v2.16b, v0.16b
 mov	x1, x22
@@ -93208,7 +93208,7 @@ ldp	x20, x19, [sp, #0x70]
 ldp	x22, x21, [sp, #0x60]
 ldp	x24, x23, [sp, #0x50]
 ldp	x26, x25, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x90
 ret
 0x18e861fd0:  ; loc_18e861fd0
@@ -93409,9 +93409,9 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x3d8]
+ldr	d0, [x8, #0x3d8]  ;= 0.86
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x3e0] ; "333333\xe3?"
+ldr	d3, [x8, #0x3e0] ; "333333\xe3?"  ;= 0.6
 mov	v1.16b, v0.16b
 mov	v2.16b, v0.16b
 bl	0x18775d530
@@ -93900,9 +93900,9 @@ mov	v3.16b, v13.16b
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 ldp	d15, d14, [sp], #0x70
 b	0x18775d530
 -[PLCropOverlayWallpaperBottomBar _layoutSubviewsPad]:
@@ -93996,9 +93996,9 @@ ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
 ldp	x24, x23, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 ldp	d15, d14, [sp], #0x80
 b	0x18775d530
 -[PLCropOverlayWallpaperBottomBar widthForToggleText]:
@@ -94068,7 +94068,7 @@ fcsel	d0, d8, d10, gt
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 ldp	d11, d10, [sp], #0x50
 ret
 -[PLCropOverlayWallpaperBottomBar setText:]:
@@ -94113,7 +94113,7 @@ mov	x0, x20
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08971e-311
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 -[PLCropOverlayWallpaperBottomBar _sizeForString:]:
@@ -94388,10 +94388,10 @@ ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
 ldp	x24, x23, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08971e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xb0
 b	0x18775d530
 0x18e86318c:  ; loc_18e86318c
@@ -94405,10 +94405,10 @@ mov	v0.16b, v8.16b
 mov	v1.16b, v9.16b
 mov	v2.16b, v15.16b
 mov	v3.16b, v10.16b
-ldp	d12, d11, [sp, #0x20]
+ldp	d12, d11, [sp, #0x20]  ;= 1.08977e-311, 1.08971e-311
 mov	v4.16b, v11.16b
 mov	v5.16b, v12.16b
-ldp	d14, d13, [sp, #0x10]
+ldp	d14, d13, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 mov	v6.16b, v13.16b
 mov	v7.16b, v14.16b
 bl	0x18775f400
@@ -94417,10 +94417,10 @@ ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
 ldp	x24, x23, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08971e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08971e-311, 1.08971e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08971e-311, 1.08971e-311
 add	sp, sp, #0xb0
 ret
 0x18e8631fc:  ; loc_18e8631fc
@@ -94446,10 +94446,10 @@ ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
 ldp	x24, x23, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08971e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08971e-311, 1.08971e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08977e-311, 1.08971e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xb0
 b	0x18775d530
 0x18e86326c:  ; loc_18e86326c
@@ -94467,10 +94467,10 @@ ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
 ldp	x24, x23, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xb0
 b	0x18775d530
 -[UITableView(PhotoLibraryAdditions) pl_scrollToTop:]:
@@ -95179,7 +95179,7 @@ mov	x0, #0
 bl	j__dispatch_time
 mov	x1, x0
 ldr	x2, [x20, #0x58]
-mov	x8, #0xcccccccccccccccc
+mov	x8, #0xcccccccccccccccc  ;= -9.25596e+61
 movk	x8, #0xcccd
 umulh	x8, x2, x8
 lsr	x3, x8, #0x3
@@ -96058,7 +96058,7 @@ strb	wzr, [x19, #0xb4]
 0x18e8649cc:  ; loc_18e8649cc
 mov	x20, x19
 ldr	x0, [x20, #0x50]!
-mov	x1, #0xffffffffffffffff
+mov	x1, #0xffffffffffffffff  ;= nan
 bl	j__dispatch_semaphore_wait
 ldur	x0, [x20, #-0x8]
 bl	j__dispatch_release
@@ -96188,7 +96188,7 @@ movi	v0.16b, #0
 cbz	x14, loc_18e864bb4 ; ⤵ 0x1c
 ucvtf	d0, x14
 adrp	x17, 0x18e899000
-ldr	d1, [x17, #0x3e8]
+ldr	d1, [x17, #0x3e8]  ;= 100
 fmul	d0, d0, d1
 ucvtf	d1, x13
 fdiv	d0, d0, d1
@@ -96402,7 +96402,7 @@ sub	x0, x1, #0x1
 ldr	x9, [x8, x0, lsl #0x3]
 cmp	x9, x2
 b.hs	loc_18e864ebc ; ⤵ 0x14
-mov	x0, #0xffffffffffffffff
+mov	x0, #0xffffffffffffffff  ;= nan
 ret
 0x18e864eb4:  ; loc_18e864eb4
 mov	x0, #0
@@ -96501,9 +96501,9 @@ bl	0x18775f434
 ldp	fp, lr, [sp, #0x60]
 ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08971e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x70
 ret
 -[UIView(PhotoLibraryAdditions) pl_drawBorderWithColor:width:]:
@@ -96607,7 +96607,7 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0xb0
 ret
 0x18e8651bc:  ; loc_18e8651bc
@@ -96632,7 +96632,7 @@ mov	x0, x19
 ldp	fp, lr, [sp, #0xa0]
 ldp	x20, x19, [sp, #0x90]
 ldp	x22, x21, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xb0
 b	0x18775d530
 ___61-[UIView(PhotoLibraryAdditions) pl_setHidden:delay:animated:]_block_invoke:
@@ -97004,10 +97004,10 @@ bl	0x18775d534
 ldp	fp, lr, [sp, #0x80]
 ldp	x20, x19, [sp, #0x70]
 ldp	x22, x21, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x90
 ret
 -[PLLabel shadowBlurRadius]:
@@ -97876,14 +97876,14 @@ mov	v2.16b, v11.16b
 mov	v8.16b, v9.16b
 mov	v3.16b, v8.16b
 bl	0x18775f41c
-ldr	d1, [sp]
+ldr	d1, [sp]  ;= 1.08975e-311
 fsub	d1, d1, d13
 fmov	d2, #0.50000000
 fmul	d1, d1, d2
 fadd	d0, d0, d1
 ldr	x21, [x19, x23]
-ldp	d2, d1, [sp, #0x20]
-ldr	d3, [sp, #0x18]
+ldp	d2, d1, [sp, #0x20]  ;= 1.08975e-311, 1.08977e-311
+ldr	d3, [sp, #0x18]  ;= 1.08975e-311
 mov	v4.16b, v15.16b
 mov	v5.16b, v10.16b
 mov	v6.16b, v11.16b
@@ -97902,7 +97902,7 @@ fadd	d0, d0, d2
 fmov	d1, #8.00000000
 fadd	d0, d0, d1
 ldr	x19, [x19, x24]
-ldp	d3, d1, [sp, #0x8]
+ldp	d3, d1, [sp, #0x8]  ;= 1.08977e-311, 1.08975e-311
 mov	v2.16b, v12.16b
 mov	v4.16b, v15.16b
 mov	v5.16b, v10.16b
@@ -97917,10 +97917,10 @@ ldp	fp, lr, [sp, #0xb0]
 ldp	x20, x19, [sp, #0xa0]
 ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
-ldp	d9, d8, [sp, #0x70]
-ldp	d11, d10, [sp, #0x60]
-ldp	d13, d12, [sp, #0x50]
-ldp	d15, d14, [sp, #0x40]
+ldp	d9, d8, [sp, #0x70]  ;= 1.08971e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x60]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0xc0
 ret
 -[PLAlbumStreamingOptionsViewController initWithAlbum:]:
@@ -98592,7 +98592,7 @@ mov	x0, x20
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08978e-311
 ldp	d11, d10, [sp], #0x50
 b	0x18775d530
 -[PLAlbumStreamingOptionsViewController viewWillAppear:]:
@@ -98970,7 +98970,7 @@ mov	v11.16b, v3.16b
 adrp	x8, 0x1a68c8000
 ldr	x20, [x8, #0x188] ; sel_setFrame:
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0xa0]
+ldr	d2, [x8, #0xa0]  ;= 320
 mov	x0, x19
 mov	x1, x20
 bl	0x18775d530
@@ -98995,8 +98995,8 @@ mov	v0.16b, v12.16b
 mov	v1.16b, v13.16b
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
-ldp	d9, d8, [sp, #0x20]
-ldp	d11, d10, [sp, #0x10]
+ldp	d9, d8, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x10]  ;= 1.08971e-311, 1.08971e-311
 ldp	d13, d12, [sp], #0x50
 ret
 -[PLAlbumStreamingOptionsViewController _appAllowsSupressionOfAlerts]:
@@ -99445,7 +99445,7 @@ strb	w9, [x19, x8]
 0x18e867c20:  ; loc_18e867c20
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x40
 ret
 -[PLAlbumStreamingOptionsViewController _keyboardWillHide:]:
@@ -99696,8 +99696,8 @@ ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
 ldp	x26, x25, [sp, #0x50]
-ldp	d9, d8, [sp, #0x40]
-ldp	d11, d10, [sp, #0x30]
+ldp	d9, d8, [sp, #0x40]  ;= 1.08977e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x30]  ;= 1.08977e-311, 1.08971e-311
 add	sp, sp, #0xa0
 ret
 ___104-[PLAlbumStreamingOptionsViewController _displayConfirmationWithMessage:destructiveTitle:actionHandler:]_block_invoke:
@@ -102733,7 +102733,7 @@ mov	x0, x19
 bl	0x18775d530
 cmp	x0, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x110]
+ldr	d0, [x8, #0x110]  ;= 48
 fcsel	d0, d0, d8, eq
 ldp	fp, lr, [sp, #0x20]
 ldp	x20, x19, [sp, #0x10]
@@ -102816,7 +102816,7 @@ mov	x20, #0
 mov	x0, x20
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x40
 ret
 -[PLAlbumStreamingOptionsViewController tableView:didSelectRowAtIndexPath:]:
@@ -103387,7 +103387,7 @@ mov	v15.16b, v3.16b
 mov	v0.16b, v9.16b
 str	d9, [sp, #0x18]
 mov	v1.16b, v11.16b
-ldr	d8, [sp]
+ldr	d8, [sp]  ;= 1.08977e-311
 mov	v2.16b, v8.16b
 mov	v3.16b, v10.16b
 bl	0x18775f41c
@@ -103404,7 +103404,7 @@ mov	v10.16b, v11.16b
 mov	v1.16b, v10.16b
 mov	v11.16b, v8.16b
 mov	v2.16b, v11.16b
-ldr	d9, [sp, #0x8]
+ldr	d9, [sp, #0x8]  ;= 1.08977e-311
 mov	v3.16b, v9.16b
 bl	0x18775f420
 mov	v8.16b, v0.16b
@@ -103421,13 +103421,13 @@ mov	v2.16b, v14.16b
 mov	v3.16b, v15.16b
 bl	0x18775f40c
 str	d0, [sp, #0x10]
-ldr	d8, [sp, #0x18]
+ldr	d8, [sp, #0x18]  ;= 1.08977e-311
 mov	v0.16b, v8.16b
 mov	v1.16b, v10.16b
 mov	v2.16b, v11.16b
 mov	v3.16b, v9.16b
 bl	0x18775f40c
-ldr	d1, [sp, #0x10]
+ldr	d1, [sp, #0x10]  ;= 1.08977e-311
 fsub	d0, d1, d0
 str	d0, [sp, #0x10]
 mov	v0.16b, v12.16b
@@ -103442,14 +103442,14 @@ mov	v2.16b, v11.16b
 mov	v3.16b, v9.16b
 bl	0x18775f410
 fsub	d2, d12, d0
-ldp	d0, d1, [sp, #0x20]
-ldr	d3, [sp, #0x10]
+ldp	d0, d1, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldr	d3, [sp, #0x10]  ;= 1.08977e-311
 ldp	fp, lr, [sp, #0x80]
 ldp	x20, x19, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08971e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x90
 ret
 -[PLContactPhotoOverlay _commonPLContactPhotoOverlayInitialization]:
@@ -103553,7 +103553,7 @@ ldp	x20, x19, [sp, #0x50]
 ldp	x22, x21, [sp, #0x40]
 ldp	x24, x23, [sp, #0x30]
 ldp	x26, x25, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x70
 b	0x18775d530
 -[PLContactPhotoOverlay initWithFrame:]:
@@ -103688,7 +103688,7 @@ mov	v2.16b, v10.16b
 mov	v3.16b, v11.16b
 bl	0x18775f420
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x3f0]
+ldr	d1, [x8, #0x3f0]  ;= 64
 fadd	d1, d0, d1
 ldr	x0, [x19, x21]
 adrp	x8, 0x1a68c8000
@@ -103716,7 +103716,7 @@ adrp	x8, 0x1a68ce000
 ldrsw	x8, [x8, #0x1fc] ; _OBJC_IVAR_$_PLContactPhotoOverlay.__avatarPreview
 ldr	x0, [x19, x8]
 adrp	x8, 0x18e899000
-ldr	d2, [x8, #0x130]
+ldr	d2, [x8, #0x130]  ;= 60
 mov	v0.16b, v12.16b
 mov	v3.16b, v2.16b
 mov	x1, x20
@@ -103728,10 +103728,10 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x80]
 ldp	x20, x19, [sp, #0x70]
 ldp	x22, x21, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08977e-311, 1.08971e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x30]  ;= 1.08978e-311, 1.08977e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
 add	sp, sp, #0x90
 ret
 -[PLContactPhotoOverlay drawRect:]:
@@ -103785,9 +103785,9 @@ ldr	x0, [x8, #0xe30] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x610] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x3f8]
+ldr	d0, [x8, #0x3f8]  ;= 0.043
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0x400] ; "\\\x8f\xc2\xf5(\\\xe7?"
+ldr	d3, [x8, #0x400] ; "\\\x8f\xc2\xf5(\\\xe7?"  ;= 0.73
 mov	v1.16b, v0.16b
 mov	v2.16b, v0.16b
 bl	0x18775d530
@@ -103800,7 +103800,7 @@ mov	v2.16b, v10.16b
 mov	v3.16b, v11.16b
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d11, d10, [sp], #0x40
 b	_UIRectFill
 -[PLContactPhotoOverlay inscribingBounds]:
@@ -103872,9 +103872,9 @@ mov	v0.16b, v13.16b
 mov	v2.16b, v12.16b
 mov	v3.16b, v12.16b
 ldp	fp, lr, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08977e-311, 1.08977e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08977e-311, 1.08977e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08977e-311, 1.08977e-311
 ldp	d15, d14, [sp], #0x50
 ret
 -[PLContactPhotoOverlay beginAvatarTrackingFromImageView:]:
@@ -104721,8 +104721,8 @@ mov	x23, x0
 adrp	x8, 0x1a68ce000
 ldrsw	x8, [x8, #0x238] ; _OBJC_IVAR_$_PLComposeRecipientViewController._keyboardFrame
 add	x8, x20, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.95224e-311, 2.02014e-311
+ldp	d2, d3, [x8, #0x10]  ;= 2.08804e-311, 1.96921e-311
 mov	v4.16b, v12.16b
 mov	v5.16b, v10.16b
 mov	v6.16b, v15.16b
@@ -104738,10 +104738,10 @@ cbz	x8, loc_18e86caa8 ; ⤵ 0x2c
 sub	x8, x8, #0x1
 ucvtf	d0, x8
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x408]
+ldr	d1, [x8, #0x408]  ;= 35
 fmul	d0, d0, d1
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x128]
+ldr	d1, [x8, #0x128]  ;= 44
 fadd	d0, d0, d1
 fcmp	d11, d0
 fcsel	d11, d11, d0, mi
@@ -104754,18 +104754,18 @@ tbnz	w8, #0x2, loc_18e86cad0 ; ⤵ 0x18
 movi	v12.16b, #0
 mov	v13.16b, v8.16b
 mov	v8.16b, v9.16b
-ldr	d9, [sp, #0x18]
+ldr	d9, [sp, #0x18]  ;= 1.08997e-311
 b	loc_18e86cb18 ; ⤵ 0x4c
 0x18e86cad0:  ; loc_18e86cad0
 cmp	w23, #0
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0x128]
+ldr	d0, [x8, #0x128]  ;= 44
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x410]
+ldr	d1, [x8, #0x410]  ;= 184
 fcsel	d10, d1, d0, ne
-ldr	d14, [sp, #0x18]
+ldr	d14, [sp, #0x18]  ;= 1.08997e-311
 mov	v0.16b, v14.16b
-ldr	d1, [sp]
+ldr	d1, [sp]  ;= 1.08997e-311
 mov	v2.16b, v9.16b
 mov	v3.16b, v11.16b
 bl	0x18775f408
@@ -104775,8 +104775,8 @@ fmin	d12, d0, d1
 mov	v13.16b, v8.16b
 mov	v8.16b, v9.16b
 mov	v9.16b, v14.16b
-0x18e86cb18:  ; loc_18e86cb18
-ldr	d14, [sp, #0x8]
+0x18e86cb18:  ; loc_18e86cb18  ;= 1.08997e-311
+ldr	d14, [sp, #0x8]  ;= 1.08997e-311
 mov	v0.16b, v9.16b
 mov	v1.16b, v12.16b
 mov	v2.16b, v8.16b
@@ -104798,7 +104798,7 @@ fadd	d0, d14, d0
 stp	d0, d3, [sp, #0x50]
 mov	v0.16b, v13.16b
 mov	v1.16b, v14.16b
-ldr	d2, [sp, #0x48]
+ldr	d2, [sp, #0x48]  ;= 1.08997e-311
 bl	0x18775f410
 mov	v10.16b, v0.16b
 0x18e86cb7c:  ; loc_18e86cb7c
@@ -104816,25 +104816,25 @@ str	x10, [sp, #0x98]
 adrp	x10, 0x1a34ba000
 add	x10, x10, #0x9d0 ; ___block_descriptor_tmp
 stp	x10, x20, [sp, #0xa0]
-ldr	d0, [sp, #0x30]
+ldr	d0, [sp, #0x30]  ;= 1.08997e-311
 str	d0, [sp, #0xb0]
-ldr	d0, [sp, #0x38]
+ldr	d0, [sp, #0x38]  ;= 1.08997e-311
 str	d0, [sp, #0xb8]
-ldr	d0, [sp, #0x40]
+ldr	d0, [sp, #0x40]  ;= 1.08997e-311
 stp	d0, d10, [sp, #0xc0]
 stp	d9, d12, [sp, #0xd0]
 stp	d8, d11, [sp, #0xe0]
-ldr	d0, [sp, #0x10]
+ldr	d0, [sp, #0x10]  ;= 1.08997e-311
 str	d0, [sp, #0xf0]
-ldr	d0, [sp, #0x50]
+ldr	d0, [sp, #0x50]  ;= 1.08997e-311
 str	d0, [sp, #0xf8]
-ldr	d0, [sp, #0x20]
+ldr	d0, [sp, #0x20]  ;= 1.08997e-311
 str	d0, [sp, #0x100]
-ldr	d0, [sp, #0x28]
+ldr	d0, [sp, #0x28]  ;= 1.08997e-311
 stp	d0, d13, [sp, #0x108]
-ldr	d0, [sp, #0x48]
+ldr	d0, [sp, #0x48]  ;= 1.08997e-311
 stp	d14, d0, [sp, #0x118]
-ldr	d0, [sp, #0x58]
+ldr	d0, [sp, #0x58]  ;= 1.08997e-311
 str	d0, [sp, #0x128]
 str	x8, [sp, #0x60]
 stp	w9, wzr, [sp, #0x68]
@@ -104857,8 +104857,8 @@ mov	x1, x21
 bl	0x18775d530
 adrp	x8, 0x1a68c8000
 ldr	x21, [x8, #0x188] ; sel_setFrame:
-ldp	d0, d1, [sp, #0x30]
-ldr	d2, [sp, #0x40]
+ldp	d0, d1, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
+ldr	d2, [sp, #0x40]  ;= 1.08997e-311
 mov	v3.16b, v10.16b
 mov	x1, x21
 bl	0x18775d530
@@ -104870,16 +104870,16 @@ mov	v3.16b, v11.16b
 mov	x1, x21
 bl	0x18775d530
 ldr	x0, [x20, x25]
-ldr	d0, [sp, #0x10]
-ldr	d1, [sp, #0x50]
-ldp	d2, d3, [sp, #0x20]
+ldr	d0, [sp, #0x10]  ;= 1.08997e-311
+ldr	d1, [sp, #0x50]  ;= 1.08997e-311
+ldp	d2, d3, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
 mov	x1, x21
 bl	0x18775d530
 ldr	x0, [x20, x26]
 mov	v0.16b, v13.16b
 mov	v1.16b, v14.16b
-ldr	d2, [sp, #0x48]
-ldr	d3, [sp, #0x58]
+ldr	d2, [sp, #0x48]  ;= 1.08997e-311
+ldr	d3, [sp, #0x58]  ;= 1.08997e-311
 mov	x1, x21
 bl	0x18775d530
 cbz	x19, loc_18e86ccf4 ; ⤵ 0x3c
@@ -104891,10 +104891,10 @@ ldp	x22, x21, [sp, #0x1a0]
 ldp	x24, x23, [sp, #0x190]
 ldp	x26, x25, [sp, #0x180]
 ldp	x28, x27, [sp, #0x170]
-ldp	d9, d8, [sp, #0x160]
-ldp	d11, d10, [sp, #0x150]
-ldp	d13, d12, [sp, #0x140]
-ldp	d15, d14, [sp, #0x130]
+ldp	d9, d8, [sp, #0x160]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x150]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x140]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x130]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x1d0
 br	x1
 0x18e86ccf4:  ; loc_18e86ccf4
@@ -104904,10 +104904,10 @@ ldp	x22, x21, [sp, #0x1a0]
 ldp	x24, x23, [sp, #0x190]
 ldp	x26, x25, [sp, #0x180]
 ldp	x28, x27, [sp, #0x170]
-ldp	d9, d8, [sp, #0x160]
-ldp	d11, d10, [sp, #0x150]
-ldp	d13, d12, [sp, #0x140]
-ldp	d15, d14, [sp, #0x130]
+ldp	d9, d8, [sp, #0x160]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x150]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x140]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x130]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x1d0
 ret
 ___74-[PLComposeRecipientViewController _updateViewsLayoutAnimated:completion:]_block_invoke:
@@ -105205,7 +105205,7 @@ bl	0x18775d530
 mov	x0, x20
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 ldp	d11, d10, [sp], #0x40
 ret
 -[PLComposeRecipientViewController _newShadowView]:
@@ -105264,7 +105264,7 @@ bl	0x18775d530
 mov	x0, x19
 ldp	fp, lr, [sp, #0x30]
 ldp	x20, x19, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 ldp	d11, d10, [sp], #0x40
 ret
 -[PLComposeRecipientViewController _searchResultsShowInPopover]:
@@ -106079,8 +106079,8 @@ mov	v4.16b, v0.16b
 mov	v5.16b, v1.16b
 mov	v6.16b, v2.16b
 mov	v7.16b, v3.16b
-ldp	d1, d0, [sp, #0x10]
-ldr	d2, [sp, #0x8]
+ldp	d1, d0, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
+ldr	d2, [sp, #0x8]  ;= 1.08997e-311
 mov	v3.16b, v15.16b
 mov	x0, x22
 mov	x1, x21
@@ -106094,10 +106094,10 @@ ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xa0
 ret
 0x18e86dedc:  ; loc_18e86dedc
@@ -106113,10 +106113,10 @@ ldp	fp, lr, [sp, #0x90]
 ldp	x20, x19, [sp, #0x80]
 ldp	x22, x21, [sp, #0x70]
 ldp	x24, x23, [sp, #0x60]
-ldp	d9, d8, [sp, #0x50]
-ldp	d11, d10, [sp, #0x40]
-ldp	d13, d12, [sp, #0x30]
-ldp	d15, d14, [sp, #0x20]
+ldp	d9, d8, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xa0
 b	0x18775d530
 -[PLComposeRecipientViewController composeRecipientView:textDidChange:]:
@@ -107936,9 +107936,9 @@ bl	0x18775d534
 adrp	x8, 0x1a68c8000
 ldr	x1, [x8, #0x868] ; sel_setPreferredContentSize:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xa0]
+ldr	d0, [x8, #0xa0]  ;= 320
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x48]
+ldr	d1, [x8, #0x48]  ;= 480
 mov	x0, x19
 bl	0x18775d530
 adrp	x8, 0x1a68c8000
@@ -108834,15 +108834,15 @@ ret
 adrp	x8, 0x1a68ce000
 ldrsw	x8, [x8, #0x27c] ; _OBJC_IVAR_$_PLPlacesMapKitSupport._mapRectWorld
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.95224e-311, 2.02014e-311
+ldp	d2, d3, [x8, #0x10]  ;= 2.08804e-311, 1.96921e-311
 ret
 -[PLPlacesMapKitSupport mapRectNull]:
 adrp	x8, 0x1a68ce000
 ldrsw	x8, [x8, #0x280] ; _OBJC_IVAR_$_PLPlacesMapKitSupport._mapRectNull
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.95224e-311, 2.02014e-311
+ldp	d2, d3, [x8, #0x10]  ;= 2.08804e-311, 1.96921e-311
 ret
 -[PLPlacesMapKitSupport mapRectAtCoordinate:radialDistance:]:
 adrp	x8, 0x1a68ce000
@@ -109037,15 +109037,15 @@ bl	0x18775f41c
 fmov	d1, #-10.00000000
 fadd	d0, d0, d1
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x418]
+ldr	d1, [x8, #0x418]  ;= -50
 fadd	d11, d0, d1
 mov	v0.16b, v15.16b
-ldr	d12, [sp, #0x20]
+ldr	d12, [sp, #0x20]  ;= 1.08997e-311
 mov	v1.16b, v12.16b
 mov	v2.16b, v13.16b
 mov	v10.16b, v8.16b
 mov	v8.16b, v9.16b
-ldr	d9, [sp, #0x38]
+ldr	d9, [sp, #0x38]  ;= 1.08997e-311
 mov	v3.16b, v9.16b
 bl	0x18775f41c
 fsub	d0, d11, d0
@@ -109061,7 +109061,7 @@ bl	0x18775f41c
 fmov	d1, #4.00000000
 mov	v15.16b, v0.16b
 mov	v13.16b, v11.16b
-ldr	d14, [sp, #0x28]
+ldr	d14, [sp, #0x28]  ;= 1.08997e-311
 b	loc_18e870aa4 ; ⤵ 0xc
 0x18e870a9c:  ; loc_18e870a9c
 fmov	d1, #4.00000000
@@ -109074,8 +109074,8 @@ mov	v3.16b, v8.16b
 bl	0x18775f41c
 fmov	d1, #-10.00000000
 fadd	d11, d0, d1
-ldp	d0, d2, [sp, #0x10]
-ldr	d1, [sp, #0x30]
+ldp	d0, d2, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
+ldr	d1, [sp, #0x30]  ;= 1.08997e-311
 mov	v3.16b, v14.16b
 bl	0x18775f424
 fsub	d10, d11, d0
@@ -109085,15 +109085,15 @@ bl	0x18775f40c
 fmov	d1, #10.00000000
 fadd	d0, d0, d1
 adrp	x8, 0x18e899000
-ldr	d1, [x8, #0x208]
+ldr	d1, [x8, #0x208]  ;= 50
 fadd	d10, d0, d1
 mov	v0.16b, v15.16b
-ldr	d11, [sp, #0x20]
+ldr	d11, [sp, #0x20]  ;= 1.08997e-311
 mov	v1.16b, v11.16b
 mov	v2.16b, v13.16b
 mov	v12.16b, v8.16b
 mov	v8.16b, v9.16b
-ldr	d9, [sp, #0x38]
+ldr	d9, [sp, #0x38]  ;= 1.08997e-311
 mov	v3.16b, v9.16b
 bl	0x18775f40c
 fsub	d0, d0, d10
@@ -109117,14 +109117,14 @@ mov	v3.16b, v8.16b
 bl	0x18775f40c
 fmov	d1, #10.00000000
 fadd	d10, d0, d1
-0x18e870b64:  ; loc_18e870b64
-ldr	d11, [sp, #0x38]
+0x18e870b64:  ; loc_18e870b64  ;= 1.08997e-311
+ldr	d11, [sp, #0x38]  ;= 1.08997e-311
 mov	x0, x22
 mov	x1, x24
 bl	0x18775d530
 mov	x1, x25
 bl	0x18775d530
-ldr	d12, [sp, #0x20]
+ldr	d12, [sp, #0x20]  ;= 1.08997e-311
 tbz	w23, #0, loc_18e870b8c ; ⤵ 0xc
 bl	0x18775f41c
 b	loc_18e870b90 ; ⤵ 0x8
@@ -109160,8 +109160,8 @@ bl	0x18775f40c
 fadd	d14, d0, d9
 0x18e870bf8:  ; loc_18e870bf8
 mov	v0.16b, v10.16b
-ldp	d3, d1, [sp, #0x28]
-ldr	d9, [sp, #0x18]
+ldp	d3, d1, [sp, #0x28]  ;= 1.08997e-311, 1.08997e-311
+ldr	d9, [sp, #0x18]  ;= 1.08997e-311
 mov	v2.16b, v9.16b
 bl	0x18775f40c
 fsub	d0, d0, d14
@@ -109195,7 +109195,7 @@ bl	0x18775f41c
 fadd	d14, d0, d9
 0x18e870c7c:  ; loc_18e870c7c
 fsub	d0, d14, d10
-ldr	d1, [sp, #0x18]
+ldr	d1, [sp, #0x18]  ;= 1.08997e-311
 fcmp	d1, d0
 fcsel	d9, d1, d0, mi
 mov	v0.16b, v15.16b
@@ -109206,7 +109206,7 @@ bl	0x18775f41c
 fmov	d1, #-5.00000000
 fadd	d11, d0, d1
 mov	v0.16b, v10.16b
-ldp	d3, d1, [sp, #0x28]
+ldp	d3, d1, [sp, #0x28]  ;= 1.08997e-311, 1.08997e-311
 mov	v2.16b, v9.16b
 bl	0x18775f40c
 fsub	d0, d11, d0
@@ -109242,14 +109242,14 @@ fcmp	d0, d8
 b.ne	loc_18e870d30 ; ⤵ 0xc
 fcmp	d1, d8
 b.eq	loc_18e870df4 ; ⤵ 0xc8
-0x18e870d30:  ; loc_18e870d30
-ldp	d1, d0, [sp, #0x8]
+0x18e870d30:  ; loc_18e870d30  ;= 1.08997e-311, 1.08997e-311
+ldp	d1, d0, [sp, #0x8]  ;= 1.08997e-311, 1.08997e-311
 mov	v2.16b, v8.16b
 mov	v3.16b, v8.16b
 bl	0x18775f424
 mov	v11.16b, v0.16b
 adrp	x24, 0x1a68d0000
-ldr	d0, [x24, #0xff0] ; _layoutSubviews.monogrammerDiameter
+ldr	d0, [x24, #0xff0] ; _layoutSubviews.monogrammerDiameter  ;= 0
 adrp	x25, 0x1a68d0000
 ldr	x23, [x25, #0xfe8] ; _layoutSubviews.monogrammer
 fcmp	d0, d11
@@ -109300,8 +109300,8 @@ mov	x0, x19
 mov	x2, x23
 bl	0x18775d530
 mov	w22, #0
-0x18e870e0c:  ; loc_18e870e0c
-ldp	d13, d11, [sp, #0x8]
+0x18e870e0c:  ; loc_18e870e0c  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d11, [sp, #0x8]  ;= 1.08997e-311, 1.08997e-311
 adrp	x8, 0x1a68c8000
 ldr	x23, [x8, #0x188] ; sel_setFrame:
 mov	v0.16b, v11.16b
@@ -109312,15 +109312,15 @@ mov	x0, x19
 mov	x1, x23
 bl	0x18775d530
 mov	v0.16b, v10.16b
-ldp	d3, d1, [sp, #0x28]
+ldp	d3, d1, [sp, #0x28]  ;= 1.08997e-311, 1.08997e-311
 mov	v2.16b, v9.16b
 mov	x0, x21
 mov	x1, x23
 bl	0x18775d530
 mov	v0.16b, v15.16b
 mov	v1.16b, v12.16b
-ldr	d2, [sp, #0x18]
-ldr	d3, [sp, #0x38]
+ldr	d2, [sp, #0x18]  ;= 1.08997e-311
+ldr	d3, [sp, #0x38]  ;= 1.08997e-311
 mov	x0, x20
 mov	x1, x23
 bl	0x18775d530
@@ -109353,10 +109353,10 @@ ldp	x20, x19, [sp, #0xc0]
 ldp	x22, x21, [sp, #0xb0]
 ldp	x24, x23, [sp, #0xa0]
 ldp	x26, x25, [sp, #0x90]
-ldp	d9, d8, [sp, #0x80]
-ldp	d11, d10, [sp, #0x70]
-ldp	d13, d12, [sp, #0x60]
-ldp	d15, d14, [sp, #0x50]
+ldp	d9, d8, [sp, #0x80]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x70]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x60]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xe0
 ret
 -[PLPersonTableViewCell setPersonIcon:]:
@@ -109835,7 +109835,7 @@ ldrsw	x8, [x8, #0x2c0] ; _OBJC_IVAR_$_PLPhotoTilePlaceholderView._lastViewPhaseC
 ldr	d1, [x19, x8]
 fsub	d1, d0, d1
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 fsub	d2, d0, d1
 fcmp	d1, d0
 adrp	x8, 0x1a68cc000
@@ -110086,7 +110086,7 @@ bl	0x18775f418
 fmov	d1, #-20.00000000
 fadd	d1, d0, d1
 adrp	x8, 0x18e899000
-ldr	d3, [x8, #0xf8]
+ldr	d3, [x8, #0xf8]  ;= 40
 movi	v0.16b, #0
 mov	v2.16b, v12.16b
 mov	v4.16b, v8.16b
@@ -110102,10 +110102,10 @@ bl	0x18775d530
 ldp	fp, lr, [sp, #0x70]
 ldp	x20, x19, [sp, #0x60]
 ldp	x22, x21, [sp, #0x50]
-ldp	d9, d8, [sp, #0x40]
-ldp	d11, d10, [sp, #0x30]
-ldp	d13, d12, [sp, #0x20]
-ldp	d15, d14, [sp, #0x10]
+ldp	d9, d8, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0x80
 ret
 _myUncaughtExceptionHandler:
@@ -111317,7 +111317,7 @@ stp	x8, x19, [sp, #0x40]
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xbf8] ; sel_animateWithDuration:delay:options:animations:completion:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 movi	v1.16b, #0
 add	x3, sp, #0x28
 b	loc_18e872bf0 ; ⤵ 0x68
@@ -111344,7 +111344,7 @@ stp	x8, x19, [sp, #0x18]
 adrp	x8, 0x1a68c9000
 ldr	x1, [x8, #0xbf8] ; sel_animateWithDuration:delay:options:animations:completion:
 adrp	x8, 0x18e899000
-ldr	d0, [x8, #0xb8] ; "333333\xd3?"
+ldr	d0, [x8, #0xb8] ; "333333\xd3?"  ;= 0.3
 movi	v1.16b, #0
 mov	x3, sp
 0x18e872bf0:  ; loc_18e872bf0
@@ -111355,10 +111355,10 @@ ldp	fp, lr, [sp, #0xc0]
 ldp	x20, x19, [sp, #0xb0]
 ldp	x22, x21, [sp, #0xa0]
 ldp	x24, x23, [sp, #0x90]
-ldp	d9, d8, [sp, #0x80]
-ldp	d11, d10, [sp, #0x70]
-ldp	d13, d12, [sp, #0x60]
-ldp	d15, d14, [sp, #0x50]
+ldp	d9, d8, [sp, #0x80]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x70]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x60]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xd0
 ret
 0x18e872c24:  ; loc_18e872c24
@@ -111369,10 +111369,10 @@ ldp	fp, lr, [sp, #0xc0]
 ldp	x20, x19, [sp, #0xb0]
 ldp	x22, x21, [sp, #0xa0]
 ldp	x24, x23, [sp, #0x90]
-ldp	d9, d8, [sp, #0x80]
-ldp	d11, d10, [sp, #0x70]
-ldp	d13, d12, [sp, #0x60]
-ldp	d15, d14, [sp, #0x50]
+ldp	d9, d8, [sp, #0x80]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x70]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x60]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xd0
 b	0x18775d530
 ___70-[PLInteractiveNavigationControllerView setFooterViewHidden:animated:]_block_invoke:
@@ -111505,15 +111505,15 @@ ldp	x20, x19, [sp, #0xa0]
 ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
 ldp	x26, x25, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xc0
 ret
-0x18e872e50:  ; loc_18e872e50
-ldp	d1, d0, [sp, #0x20]
-ldp	d3, d2, [sp, #0x10]
+0x18e872e50:  ; loc_18e872e50  ;= 1.08997e-311, 1.08997e-311
+ldp	d1, d0, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
+ldp	d3, d2, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 bl	0x18775f410
 mov	v10.16b, v0.16b
 mov	v0.16b, v12.16b
@@ -111533,8 +111533,8 @@ mov	v3.16b, v8.16b
 mov	x1, x23
 bl	0x18775d530
 mov	v11.16b, v15.16b
-ldp	d1, d0, [sp, #0x20]
-ldp	d3, d2, [sp, #0x10]
+ldp	d1, d0, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
+ldp	d3, d2, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 bl	0x18775f410
 mov	v12.16b, v0.16b
 mov	x0, x21
@@ -111546,8 +111546,8 @@ mov	x1, x24
 bl	0x18775d530
 bl	0x18775f410
 mov	v12.16b, v0.16b
-0x18e872ed4:  ; loc_18e872ed4
-ldr	d14, [sp]
+0x18e872ed4:  ; loc_18e872ed4  ;= 1.08997e-311
+ldr	d14, [sp]  ;= 1.08997e-311
 mov	v15.16b, v13.16b
 adrp	x8, 0x1a68cc000
 ldr	x1, [x8, #0xd98] ; sel_footerViewIsHidden
@@ -111563,7 +111563,7 @@ bl	0x18775d530
 mov	v8.16b, v0.16b
 mov	v9.16b, v2.16b
 mov	v10.16b, v3.16b
-ldr	d13, [sp, #0x8]
+ldr	d13, [sp, #0x8]  ;= 1.08997e-311
 mov	v0.16b, v13.16b
 mov	v1.16b, v14.16b
 mov	v2.16b, v15.16b
@@ -111588,7 +111588,7 @@ mov	x1, x24
 bl	0x18775d530
 mov	v8.16b, v0.16b
 mov	v9.16b, v3.16b
-ldr	d13, [sp, #0x8]
+ldr	d13, [sp, #0x8]  ;= 1.08997e-311
 mov	v0.16b, v13.16b
 mov	v1.16b, v14.16b
 mov	v2.16b, v15.16b
@@ -111612,7 +111612,7 @@ mov	v1.16b, v10.16b
 mov	v3.16b, v9.16b
 mov	x1, x23
 bl	0x18775d530
-ldr	d11, [sp, #0x28]
+ldr	d11, [sp, #0x28]  ;= 1.08997e-311
 0x18e872fd8:  ; loc_18e872fd8
 mov	v0.16b, v13.16b
 mov	v1.16b, v14.16b
@@ -111645,10 +111645,10 @@ ldp	x20, x19, [sp, #0xa0]
 ldp	x22, x21, [sp, #0x90]
 ldp	x24, x23, [sp, #0x80]
 ldp	x26, x25, [sp, #0x70]
-ldp	d9, d8, [sp, #0x60]
-ldp	d11, d10, [sp, #0x50]
-ldp	d13, d12, [sp, #0x40]
-ldp	d15, d14, [sp, #0x30]
+ldp	d9, d8, [sp, #0x60]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x50]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x40]  ;= 1.08997e-311, 1.08997e-311
+ldp	d15, d14, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
 add	sp, sp, #0xc0
 b	0x18775d530
 -[PLInteractiveNavigationControllerView layoutSubviews]:
@@ -111731,17 +111731,17 @@ mov	x0, x19
 mov	x1, x20
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 ldp	d15, d14, [sp], #0x60
 b	0x18775d530
 0x18e8731bc:  ; loc_18e8731bc
 ldp	fp, lr, [sp, #0x50]
 ldp	x20, x19, [sp, #0x40]
-ldp	d9, d8, [sp, #0x30]
-ldp	d11, d10, [sp, #0x20]
-ldp	d13, d12, [sp, #0x10]
+ldp	d9, d8, [sp, #0x30]  ;= 1.08997e-311, 1.08997e-311
+ldp	d11, d10, [sp, #0x20]  ;= 1.08997e-311, 1.08997e-311
+ldp	d13, d12, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 ldp	d15, d14, [sp], #0x60
 ret
 -[PLInteractiveNavigationControllerView transitionWillBegin]:
@@ -112415,7 +112415,7 @@ ldr	x0, [x19, x20]
 ldp	fp, lr, [sp, #0x40]
 ldp	x20, x19, [sp, #0x30]
 ldp	x22, x21, [sp, #0x20]
-ldp	d9, d8, [sp, #0x10]
+ldp	d9, d8, [sp, #0x10]  ;= 1.08997e-311, 1.08997e-311
 ldp	d11, d10, [sp], #0x50
 ret
 -[PLInteractiveNavigationControllerView topView]:

@@ -146,7 +146,7 @@ mov	x21, x0
 cbz	x21, loc_19c5578cc ; ⤵ 0x2cc
 adrp	x8, 0x1a745b000
 ldrsw	x8, [x8, #0x838] ; _OBJC_IVAR_$_CCUIControlCenterButton._roundCorners
-mov	x9, #0xffffffffffffffff
+mov	x9, #0xffffffffffffffff  ;= nan
 str	x9, [x21, x8]
 adrp	x8, 0x1a745b000
 ldrsw	x8, [x8, #0x83c] ; _OBJC_IVAR_$_CCUIControlCenterButton._buttonType
@@ -803,7 +803,7 @@ ldr	x1, [x8, #0x3c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c55e000
-ldr	d1, [x8, #0xb40]
+ldr	d1, [x8, #0xb40]  ;= 568
 fcmp	d0, d1
 fmov	d0, #10.00000000
 fmov	d1, #12.00000000
@@ -877,7 +877,7 @@ ldr	x1, [x8, #0x3c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c55e000
-ldr	d1, [x8, #0xb40]
+ldr	d1, [x8, #0xb40]  ;= 568
 fcmp	d0, d1
 fmov	d0, #10.00000000
 fmov	d1, #12.00000000
@@ -1016,7 +1016,7 @@ ldr	x1, [x8, #0x3c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c55e000
-ldr	d1, [x8, #0xb40]
+ldr	d1, [x8, #0xb40]  ;= 568
 fcmp	d0, d1
 fmov	d0, #8.00000000
 fmov	d1, #10.00000000
@@ -1852,12 +1852,12 @@ bl	_CCUICircleButtonSize
 mov	v8.16b, v0.16b
 b	loc_19c558f70 ; ⤵ 0x20
 adrp	x8, 0x19c55e000
-ldr	d8, [x8, #0xb50]
+ldr	d8, [x8, #0xb50]  ;= 47
 b	loc_19c558f70 ; ⤵ 0x14
 fmov	d8, #26.00000000
 b	loc_19c558f70 ; ⤵ 0xc
 adrp	x8, 0x19c55e000
-ldr	d8, [x8, #0xb48]
+ldr	d8, [x8, #0xb48]  ;= 44
 0x19c558f70:  ; loc_19c558f70
 adrp	x8, 0x1a745b000
 ldr	x1, [x8, #0x230] ; sel_setNaturalHeight:
@@ -1897,7 +1897,7 @@ bl	0x1974848e0
 adrp	x23, 0x19c55e000
 cmp	x0, #0x1
 b.ne	loc_19c55900c ; ⤵ 0xc
-ldr	d8, [x23, #0xb50]
+ldr	d8, [x23, #0xb50]  ;= 47
 b	loc_19c559094 ; ⤵ 0x8c
 0x19c55900c:  ; loc_19c55900c
 ldr	x0, [x22, #0x780]
@@ -1909,7 +1909,7 @@ mov	x20, x0
 mov	x1, x21
 bl	0x1974848e0
 cbz	x0, loc_19c559038 ; ⤵ 0xc
-ldr	d8, [x23, #0xb50]
+ldr	d8, [x23, #0xb50]  ;= 47
 b	loc_19c55908c ; ⤵ 0x58
 0x19c559038:  ; loc_19c559038
 adrp	x8, 0x1a745b000
@@ -1925,7 +1925,7 @@ ldr	x1, [x8, #0x3c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c55e000
-ldr	d1, [x8, #0xb58]
+ldr	d1, [x8, #0xb58]  ;= 667
 fcmp	d0, d1
 cset	w8, gt
 adrp	x9, 0x19c55e000
@@ -2542,7 +2542,7 @@ ldr	x8, [x19, #0x20]
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x84c] ; _OBJC_IVAR_$_CCUIControlCenterButton._alteredStateLabel
 ldr	x0, [x8, x9]
-ldr	d0, [x19, #0x28]
+ldr	d0, [x19, #0x28]  ;= 9.84179e-321
 adrp	x8, 0x1a745b000
 ldr	x20, [x8, #0xa0] ; sel_setAlpha:
 mov	x1, x20
@@ -2551,7 +2551,7 @@ ldr	x8, [x19, #0x20]
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x858] ; _OBJC_IVAR_$_CCUIControlCenterButton._alteredStateGlyphImageView
 ldr	x0, [x8, x9]
-ldr	d0, [x19, #0x28]
+ldr	d0, [x19, #0x28]  ;= 9.84179e-321
 mov	x1, x20
 ldp	fp, lr, [sp, #0x10]
 ldp	x20, x19, [sp], #0x20
@@ -2587,7 +2587,7 @@ ldr	x8, [x19, #0x20]
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x848] ; _OBJC_IVAR_$_CCUIControlCenterButton._label
 ldr	x0, [x8, x9]
-ldr	d0, [x19, #0x28]
+ldr	d0, [x19, #0x28]  ;= 9.84179e-321
 fmov	d8, #1.00000000
 fsub	d0, d8, d0
 adrp	x8, 0x1a745b000
@@ -2598,7 +2598,7 @@ ldr	x8, [x19, #0x20]
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x854] ; _OBJC_IVAR_$_CCUIControlCenterButton._glyphImageView
 ldr	x0, [x8, x9]
-ldr	d0, [x19, #0x28]
+ldr	d0, [x19, #0x28]  ;= 9.84179e-321
 fsub	d0, d8, d0
 mov	x1, x20
 ldp	fp, lr, [sp, #0x20]
@@ -2621,7 +2621,7 @@ ldr	x8, [x19, #0x20]
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x848] ; _OBJC_IVAR_$_CCUIControlCenterButton._label
 ldr	x0, [x8, x9]
-ldr	d0, [x19, #0x28]
+ldr	d0, [x19, #0x28]  ;= 9.84179e-321
 fmov	d8, #1.00000000
 fsub	d0, d8, d0
 adrp	x8, 0x1a745b000
@@ -2632,7 +2632,7 @@ ldr	x8, [x19, #0x20]
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x854] ; _OBJC_IVAR_$_CCUIControlCenterButton._glyphImageView
 ldr	x0, [x8, x9]
-ldr	d0, [x19, #0x28]
+ldr	d0, [x19, #0x28]  ;= 9.84179e-321
 fsub	d0, d8, d0
 mov	x1, x20
 ldp	fp, lr, [sp, #0x20]
@@ -2781,9 +2781,9 @@ b	loc_19c559d34 ; ⤵ 0x28
 adrp	x8, 0x1a745b000
 ldr	x1, [x8, #0x300] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x19c55e000
-ldr	d0, [x8, #0xb60]
+ldr	d0, [x8, #0xb60]  ;= 0.61
 adrp	x8, 0x19c55e000
-ldr	d1, [x8, #0xb68] ; "333333\xc3?"
+ldr	d1, [x8, #0xb68] ; "333333\xc3?"  ;= 0.15
 mov	x0, x22
 bl	0x1974848e0
 mov	fp, fp
@@ -3358,7 +3358,7 @@ ldr	x1, [x8, #0x3c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c55e000
-ldr	d1, [x8, #0xb40]
+ldr	d1, [x8, #0xb40]  ;= 568
 fcmp	d0, d1
 fmov	d0, #12.00000000
 fmov	d1, #13.50000000
@@ -3721,8 +3721,8 @@ ldrsw	x8, [x8, #0x870] ; _OBJC_IVAR_$_CCUIPunchOutMask._frame
 add	x8, x20, x8
 adrp	x9, 0x1a745b000
 ldr	x1, [x9, #0x3d8] ; sel_appendRect:
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08988e-311, 1.08971e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08988e-311, 1.08971e-311
 bl	0x1974848e0
 mov	fp, fp
 bl	0x197484908
@@ -4015,8 +4015,8 @@ ldr	x8, [x8, #0x768] ; _OBJC_CLASS_$_NSString
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x870] ; _OBJC_IVAR_$_CCUIPunchOutMask._frame
 add	x9, x0, x9
-ldp	d0, d1, [x9, #0x10]
-ldp	d2, d3, [x9]
+ldp	d0, d1, [x9, #0x10]  ;= 1.08988e-311, 1.08971e-311
+ldp	d2, d3, [x9]  ;= 1.08988e-311, 1.08971e-311
 adrp	x9, 0x1a745b000
 ldrsw	x9, [x9, #0x878] ; _OBJC_IVAR_$_CCUIPunchOutMask._cornerRadius
 ldr	d4, [x0, x9]
@@ -4045,8 +4045,8 @@ ret
 adrp	x8, 0x1a745b000
 ldrsw	x8, [x8, #0x870] ; _OBJC_IVAR_$_CCUIPunchOutMask._frame
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.08988e-311, 1.08971e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.08988e-311, 1.08971e-311
 ret
 -[CCUIPunchOutMask style]:
 adrp	x8, 0x1a745b000
@@ -4872,7 +4872,7 @@ mov	v9.16b, v3.16b
 mov	x0, x19
 bl	0x1974848e8
 adrp	x8, 0x19c55e000
-ldr	d0, [x8, #0xb90]
+ldr	d0, [x8, #0xb90]  ;= 88
 fsub	d1, d0, d8
 fmov	d2, #0.50000000
 fmul	d1, d1, d2
@@ -6953,7 +6953,7 @@ ldr	x0, [x22, #0x740] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a745b000
 ldr	x21, [x8, #0x628] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x19c55e000
-ldr	d0, [x8, #0xbb0] ; "\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xe9?@(#)PROGRAM:ControlCenterUIKit  PROJECT:ControlCenter-1\n"
+ldr	d0, [x8, #0xbb0] ; "\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xe9?@(#)PROGRAM:ControlCenterUIKit  PROJECT:ControlCenter-1\n"  ;= 0.4
 fmov	d3, #1.00000000
 mov	v1.16b, v0.16b
 mov	v2.16b, v0.16b
@@ -7020,7 +7020,7 @@ ldr	x0, [x22, #0x740] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a745b000
 ldr	x21, [x8, #0x628] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x19c55e000
-ldr	d0, [x8, #0xba8] ; "\x9a\x99\x99\x99\x99\x99\xe1?\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xe9?@(#)PROGRAM:ControlCenterUIKit  PROJECT:ControlCenter-1\n"
+ldr	d0, [x8, #0xba8] ; "\x9a\x99\x99\x99\x99\x99\xe1?\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xe9?@(#)PROGRAM:ControlCenterUIKit  PROJECT:ControlCenter-1\n"  ;= 0.55
 fmov	d3, #1.00000000
 mov	v1.16b, v0.16b
 mov	v2.16b, v0.16b
@@ -7743,7 +7743,7 @@ bl	0x1974848e0
 ldp	d1, d0, [sp, #0x10]
 ldr	d2, [sp, #0x8]
 adrp	x8, 0x19c55e000
-ldr	d3, [x8, #0xbb8] ; "\x9a\x99\x99\x99\x99\x99\xe9?@(#)PROGRAM:ControlCenterUIKit  PROJECT:ControlCenter-1\n"
+ldr	d3, [x8, #0xbb8] ; "\x9a\x99\x99\x99\x99\x99\xe9?@(#)PROGRAM:ControlCenterUIKit  PROJECT:ControlCenter-1\n"  ;= 0.8
 fmul	d2, d2, d3
 ldr	d3, [sp]
 adrp	x8, 0x1a745b000

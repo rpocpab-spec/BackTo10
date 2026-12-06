@@ -968,7 +968,7 @@ mov	x22, x0
 adrp	x8, 0x1a7458000
 ldr	x27, [x8, #0x178] ; sel_constraintEqualToAnchor:constant:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b0]
+ldr	d0, [x8, #0x6b0]  ;= 40
 mov	x0, x21
 mov	x1, x27
 str	x27, [sp, #0x70]
@@ -990,7 +990,7 @@ bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x28, [x8, #0x180] ; sel_setPriority:
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x708]
+ldr	s0, [x8, #0x708]  ;= 741
 str	x23, [sp, #0x28]
 mov	x0, x23
 mov	x1, x28
@@ -1033,7 +1033,7 @@ ldr	x27, [sp, #0x10]
 mov	x1, x27
 bl	0x1974848e0
 adrp	x8, 0x19c548000
-ldr	s8, [x8, #0x70c]
+ldr	s8, [x8, #0x70c]  ;= 250
 mov	v0.16b, v8.16b
 str	x23, [sp, #0x20]
 mov	x0, x23
@@ -1323,7 +1323,7 @@ ldr	x1, [x8, #0x1c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6b8]
+ldr	d1, [x8, #0x6b8]  ;= 568
 fcmp	d0, d1
 fmov	d0, #17.00000000
 fmov	d1, #24.00000000
@@ -1549,7 +1549,7 @@ mov	x1, x20
 bl	0x1974848e0
 ldr	x0, [x19, x23]
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x710]
+ldr	s0, [x8, #0x710]  ;= 739
 ldr	x27, [sp, #0x48]
 mov	x1, x27
 bl	0x1974848e0
@@ -1697,7 +1697,7 @@ mov	x24, x25
 bl	0x1974848e0
 ldr	x0, [x19, x23]
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x714]
+ldr	s0, [x8, #0x714]  ;= 740
 ldr	x25, [sp, #0x48]
 mov	x1, x25
 bl	0x1974848e0
@@ -2040,7 +2040,7 @@ mov	x21, x0
 mov	x1, x19
 bl	0x1974848e0
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x6c0]
+ldr	d8, [x8, #0x6c0]  ;= 34
 fcmp	d0, d8
 fcsel	d0, d8, d10, gt
 ldr	x0, [x28, #0xa58]
@@ -2099,7 +2099,7 @@ bl	0x1974848e8
 adrp	x8, 0x1a7458000
 ldr	x19, [x8, #0x268] ; sel__scaledValueForValue:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6c8]
+ldr	d0, [x8, #0x6c8]  ;= 50
 mov	x0, x22
 mov	x1, x19
 bl	0x1974848e0
@@ -2122,7 +2122,7 @@ ldr	x0, [x24, x8]
 mov	x1, x26
 bl	0x1974848e0
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6d0]
+ldr	d0, [x8, #0x6d0]  ;= 32
 mov	x0, x20
 mov	x1, x19
 bl	0x1974848e0
@@ -2228,7 +2228,7 @@ bl	0x1974848e0
 cmp	x0, #0x1
 b.ne	loc_19c520138 ; ⤵ 0x9c
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6f8] ; "\x9a\x99\x99\x99\x99\x99\xb9\xbf"
+ldr	d0, [x8, #0x6f8] ; "\x9a\x99\x99\x99\x99\x99\xb9\xbf"  ;= -0.1
 b	loc_19c520130 ; ⤵ 0x88
 0x19c5200ac:  ; loc_19c5200ac
 cbz	x0, loc_19c520128 ; ⤵ 0x7c
@@ -2238,7 +2238,7 @@ bl	0x1974848e0
 cmp	x0, #0x1
 b.ne	loc_19c520144 ; ⤵ 0x84
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6e0]
+ldr	d0, [x8, #0x6e0]  ;= -0.2
 b	loc_19c520130 ; ⤵ 0x64
 0x19c5200d0:  ; loc_19c5200d0
 adrp	x8, 0x1a745a000
@@ -2258,24 +2258,24 @@ ldr	x1, [x8, #0x1b8] ; sel_userInterfaceIdiom
 bl	0x1974848e0
 cbz	x0, loc_19c5202f0 ; ⤵ 0x1e4
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x700]
+ldr	d0, [x8, #0x700]  ;= -34
 ldr	x0, [sp, #0x40]
 mov	x1, x26
 bl	0x1974848e0
 b	loc_19c52034c ; ⤵ 0x228
 0x19c520128:  ; loc_19c520128
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6e8]
+ldr	d0, [x8, #0x6e8]  ;= -0.12
 0x19c520130:  ; loc_19c520130
 fmul	d0, d8, d0
 b	loc_19c520150 ; ⤵ 0x1c
 0x19c520138:  ; loc_19c520138
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6f0] ; ")\\\x8f\xc2\xf5(\xbc\xbf\x9a\x99\x99\x99\x99\x99\xb9\xbf"
+ldr	d0, [x8, #0x6f0] ; ")\\\x8f\xc2\xf5(\xbc\xbf\x9a\x99\x99\x99\x99\x99\xb9\xbf"  ;= -0.11
 b	loc_19c52014c ; ⤵ 0xc
 0x19c520144:  ; loc_19c520144
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6d8]
+ldr	d0, [x8, #0x6d8]  ;= -0.22
 0x19c52014c:  ; loc_19c52014c
 fmul	d0, d9, d0
 0x19c520150:  ; loc_19c520150
@@ -2296,7 +2296,7 @@ bl	0x1974848e0
 cmp	x0, #0x1
 b.ne	loc_19c5201f0 ; ⤵ 0x68
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6f8] ; "\x9a\x99\x99\x99\x99\x99\xb9\xbf"
+ldr	d0, [x8, #0x6f8] ; "\x9a\x99\x99\x99\x99\x99\xb9\xbf"  ;= -0.1
 fmul	d0, d8, d0
 b	loc_19c5201fc ; ⤵ 0x64
 0x19c52019c:  ; loc_19c52019c
@@ -2316,14 +2316,14 @@ ldr	x1, [x8, #0x1b8] ; sel_userInterfaceIdiom
 bl	0x1974848e0
 cbz	x0, loc_19c520220 ; ⤵ 0x4c
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x700]
+ldr	d0, [x8, #0x700]  ;= -34
 mov	x0, x24
 mov	x1, x26
 bl	0x1974848e0
 b	loc_19c52027c ; ⤵ 0x90
 0x19c5201f0:  ; loc_19c5201f0
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6f0] ; ")\\\x8f\xc2\xf5(\xbc\xbf\x9a\x99\x99\x99\x99\x99\xb9\xbf"
+ldr	d0, [x8, #0x6f0] ; ")\\\x8f\xc2\xf5(\xbc\xbf\x9a\x99\x99\x99\x99\x99\xb9\xbf"  ;= -0.11
 fmul	d0, d9, d0
 0x19c5201fc:  ; loc_19c5201fc
 fadd	d0, d0, d0
@@ -2348,7 +2348,7 @@ ldr	x1, [x8, #0x1c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6b8]
+ldr	d1, [x8, #0x6b8]  ;= 568
 fcmp	d0, d1
 cset	w8, gt
 adrp	x9, 0x19c548000
@@ -2403,7 +2403,7 @@ ldr	x1, [x8, #0x1c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6b8]
+ldr	d1, [x8, #0x6b8]  ;= 568
 fcmp	d0, d1
 cset	w8, gt
 adrp	x9, 0x19c548000
@@ -4620,7 +4620,7 @@ adrp	x9, 0x19c548000
 add	x9, x9, #0x870 ; _kCCUIPlatterCornerRadius
 ldr	x8, [x8]
 str	x8, [sp, #0x78]
-ldr	d0, [x9]
+ldr	d0, [x9]  ;= 13
 str	d0, [sp, #0x20]
 adrp	x8, 0x1a745a000
 ldr	w25, [x8, #0x30] ; _OBJC_IVAR_$_CCUIControlCenterContainerView._plattersToDarkeningViews
@@ -5165,7 +5165,7 @@ adrp	x8, 0x1a745a000
 ldrsw	x8, [x8, #0x40] ; _OBJC_IVAR_$_CCUIControlCenterContainerView._revealPercentage
 ldr	d8, [x19, x8]
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x730]
+ldr	d0, [x8, #0x730]  ;= 0.9
 fcmp	d8, d0
 b.le	loc_19c522c8c ; ⤵ 0x28
 adrp	x8, 0x1a7458000
@@ -5259,10 +5259,10 @@ cbnz	x22, loc_19c522d50 ; ⤴ -0x5c
 mov	x0, x20
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x738]
+ldr	d0, [x8, #0x738]  ;= 1.2
 fmul	d0, d8, d0
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6f8] ; "\x9a\x99\x99\x99\x99\x99\xb9\xbf"
+ldr	d1, [x8, #0x6f8] ; "\x9a\x99\x99\x99\x99\x99\xb9\xbf"  ;= -0.1
 fadd	d0, d0, d1
 fmaxnm	d0, d0, d9
 fminnm	d0, d0, d10
@@ -6019,9 +6019,9 @@ ldr	x0, [x8, #0xa18] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0x630] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x740]
+ldr	d1, [x8, #0x740]  ;= 0.3
 adrp	x8, 0x19c548000
-ldr	d2, [x8, #0x748]
+ldr	d2, [x8, #0x748]  ;= 0.19
 fmov	d0, #1.00000000
 mov	v3.16b, v0.16b
 b	0x1974848e0
@@ -6704,7 +6704,7 @@ bl	0x1974848e0
 cmp	x0, #0x1
 b.ne	loc_19c5242fc ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x750]
+ldr	d1, [x8, #0x750]  ;= 60
 b	loc_19c524338 ; ⤵ 0x40
 0x19c5242fc:  ; loc_19c5242fc
 mov	x0, x19
@@ -6778,7 +6778,7 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x758]
+ldr	d0, [x8, #0x758]  ;= 667
 fcmp	d9, d0
 b.le	loc_19c524420 ; ⤵ 0x10
 fmov	d2, #1.00000000
@@ -6827,7 +6827,7 @@ bl	0x1974848e8
 mov	x0, x19
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d9, d0
 movi	v2.16b, #0
 b.le	loc_19c524450 ; ⤴ -0x78
@@ -7429,7 +7429,7 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x758]
+ldr	d0, [x8, #0x758]  ;= 667
 fcmp	d9, d0
 b.le	loc_19c524dd8 ; ⤵ 0xc
 fmov	d8, #-1.00000000
@@ -7466,7 +7466,7 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x758]
+ldr	d0, [x8, #0x758]  ;= 667
 fcmp	d8, d0
 b.le	loc_19c524e64 ; ⤵ 0xc
 fmov	d8, #-5.00000000
@@ -7503,7 +7503,7 @@ bl	0x1974848e8
 mov	x0, x20
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d9, d0
 b.gt	loc_19c524f50 ; ⤵ 0x6c
 0x19c524ee8:  ; loc_19c524ee8
@@ -7528,7 +7528,7 @@ bl	0x1974848e8
 mov	x0, x20
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d8, d0
 b.le	loc_19c524f4c ; ⤵ 0xc
 fmov	d8, #-0.50000000
@@ -9859,9 +9859,9 @@ ldr	x0, [x8, #0xa18] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0x630] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x770]
+ldr	d1, [x8, #0x770]  ;= 0.301961
 adrp	x8, 0x19c548000
-ldr	d2, [x8, #0x778]
+ldr	d2, [x8, #0x778]  ;= 0.188235
 fmov	d0, #1.00000000
 mov	v3.16b, v0.16b
 b	0x1974848e0
@@ -10698,7 +10698,7 @@ bl	0x1974848f8
 mov	x21, x0
 ldr	d0, [x20, x22]
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x780] ; "/\xa3Xniu\xf8?"
+ldr	d1, [x8, #0x780] ; "/\xa3Xniu\xf8?"  ;= 1.52866
 fmul	d1, d0, d1
 adrp	x8, 0x1a58f6000
 ldr	x8, [x8, #0x128] ; __got.__NSConcreteStackBlock
@@ -10907,8 +10907,8 @@ b	0x1974848d4
 adrp	x8, 0x1a745a000
 ldrsw	x8, [x8, #0x94] ; _OBJC_IVAR_$_CCUIBackgroundDarkeningWithPlatterCutoutView._cutOutRect
 add	x8, x0, x8
-ldp	d0, d1, [x8]
-ldp	d2, d3, [x8, #0x10]
+ldp	d0, d1, [x8]  ;= 1.78248e-311, 1.8334e-311
+ldp	d2, d3, [x8, #0x10]  ;= 1.86736e-311, 8.8275e-312
 ret
 -[CCUIBackgroundDarkeningWithPlatterCutoutView platterContinuousCornerRadius]:
 adrp	x8, 0x1a745a000
@@ -15745,7 +15745,7 @@ bl	0x1974848e8
 cmp	x23, #0x1
 b.ne	loc_19c52ca14 ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x788]
+ldr	d8, [x8, #0x788]  ;= 303
 b	loc_19c52cbb4 ; ⤵ 0x1a4
 0x19c52ca14:  ; loc_19c52ca14
 adrp	x8, 0x1a7458000
@@ -15810,11 +15810,11 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x758]
+ldr	d0, [x8, #0x758]  ;= 667
 fcmp	d8, d0
 b.le	loc_19c52cb1c ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x790]
+ldr	d8, [x8, #0x790]  ;= 448
 b	loc_19c52cbb4 ; ⤵ 0x9c
 0x19c52cb1c:  ; loc_19c52cb1c
 ldr	x0, [x24, #0xa38]
@@ -15848,15 +15848,15 @@ bl	0x1974848e8
 mov	x0, x19
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d8, d0
 b.le	loc_19c52cbac ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x7a0]
+ldr	d8, [x8, #0x7a0]  ;= 408
 b	loc_19c52cbb4 ; ⤵ 0xc
 0x19c52cbac:  ; loc_19c52cbac
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x798]
+ldr	d8, [x8, #0x798]  ;= 357
 0x19c52cbb4:  ; loc_19c52cbb4
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x40]
@@ -16196,7 +16196,7 @@ bl	0x1974848e8
 mov	x0, x20
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d10, d0
 b.gt	loc_19c52d134 ; ⤵ 0x64
 0x19c52d0d4:  ; loc_19c52d0d4
@@ -16221,7 +16221,7 @@ bl	0x1974848e8
 mov	x0, x20
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d10, d0
 b.gt	loc_19c52d134 ; ⤵ 0x8
 0x19c52d130:  ; loc_19c52d130
@@ -17310,7 +17310,7 @@ mov	x1, x25
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x7a8]
+ldr	d1, [x8, #0x7a8]  ;= 1024
 fcmp	d0, d1
 b.le	loc_19c52e200 ; ⤵ 0x90
 ldr	x0, [x26, #0xa38]
@@ -17333,7 +17333,7 @@ mov	x1, x25
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x7b0]
+ldr	d1, [x8, #0x7b0]  ;= 1112
 fcmp	d0, d1
 b.le	loc_19c52e210 ; ⤵ 0x44
 mov	w20, #0
@@ -17380,7 +17380,7 @@ mov	x0, x19
 bl	0x1974848e8
 cmp	w20, #0
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7b8]
+ldr	d0, [x8, #0x7b8]  ;= 62
 fmov	d2, #29.00000000
 fcsel	d3, d0, d2, ne
 movi	v0.16b, #0
@@ -17550,7 +17550,7 @@ mov	x1, x23
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x7b0]
+ldr	d1, [x8, #0x7b0]  ;= 1112
 fcmp	d0, d1
 b.le	loc_19c52e510 ; ⤵ 0x24
 mov	x0, x26
@@ -17586,7 +17586,7 @@ mov	x1, x23
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x7a8]
+ldr	d1, [x8, #0x7a8]  ;= 1024
 fcmp	d0, d1
 b.le	loc_19c52e598 ; ⤵ 0x28
 mov	x0, x19
@@ -18526,7 +18526,7 @@ mov	x19, x0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xe78] ; sel_setBackgroundDarkening:
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x7c0]
+ldr	d8, [x8, #0x7c0]  ;= 0.6
 mov	v0.16b, v8.16b
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
@@ -18549,31 +18549,31 @@ bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xe98] ; sel_setBounceResistance:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7c8]
+ldr	d0, [x8, #0x7c8]  ;= 0.1
 mov	x0, x19
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xea0] ; sel_setMinVelocity:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7d0]
+ldr	d0, [x8, #0x7d0]  ;= 8.31
 mov	x0, x19
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xea8] ; sel_setMaxVelocity:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7d8]
+ldr	d0, [x8, #0x7d8]  ;= 20.4
 mov	x0, x19
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xeb0] ; sel_setAttachmentThreshold:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7e0]
+ldr	d0, [x8, #0x7e0]  ;= 0.78
 mov	x0, x19
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xeb8] ; sel_setAttachmentFrequencyAbove:
 adrp	x8, 0x19c548000
-ldr	d8, [x8, #0x7e8]
+ldr	d8, [x8, #0x7e8]  ;= 3.6
 mov	v0.16b, v8.16b
 mov	x0, x19
 bl	0x1974848e0
@@ -18585,13 +18585,13 @@ bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xec8] ; sel_setAttachmentVelocityDamping:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7f0]
+ldr	d0, [x8, #0x7f0]  ;= 0.05
 mov	x0, x19
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xed0] ; sel_setAttachmentMinDamping:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7f8]
+ldr	d0, [x8, #0x7f8]  ;= 0.89
 mov	x0, x19
 bl	0x1974848e0
 adrp	x8, 0x1a7458000
@@ -18602,7 +18602,7 @@ bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xee0] ; sel_setNoninteractiveDismissDuration:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x740]
+ldr	d0, [x8, #0x740]  ;= 0.3
 mov	x0, x19
 ldp	fp, lr, [sp, #0x20]
 ldp	x20, x19, [sp, #0x10]
@@ -18847,7 +18847,7 @@ mov	fp, fp
 bl	0x1974848f8
 str	x0, [sp, #0xb8]
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x800]
+ldr	d1, [x8, #0x800]  ;= 1.79769e+308
 movi	v0.16b, #0
 ldr	x21, [sp, #0x120]
 mov	x1, x21
@@ -21106,7 +21106,7 @@ ldr	x0, [x19, x23]
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xff0] ; sel_setContentHuggingPriority:forAxis:
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x808]
+ldr	s0, [x8, #0x808]  ;= 750
 orr	w2, wzr, #0x1
 bl	0x1974848e0
 ldr	x2, [x19, x23]
@@ -21162,7 +21162,7 @@ bl	0x1974848e0
 adrp	x21, 0x19c548000
 cmp	x0, #0x1
 b.ne	loc_19c531b2c ; ⤵ 0x10
-ldr	d8, [x21, #0x810]
+ldr	d8, [x21, #0x810]  ;= 16.5
 ldr	x22, [sp, #0x38]
 b	loc_19c531bb4 ; ⤵ 0x8c
 0x19c531b2c:  ; loc_19c531b2c
@@ -21191,9 +21191,9 @@ ldr	x1, [x8, #0x1c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6b8]
+ldr	d1, [x8, #0x6b8]  ;= 568
 fcmp	d0, d1
-ldr	d0, [x21, #0x810]
+ldr	d0, [x21, #0x810]  ;= 16.5
 fmov	d1, #13.00000000
 fcsel	d8, d0, d1, gt
 mov	x0, x26
@@ -22267,7 +22267,7 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d9, d0
 mov	v9.16b, v8.16b
 mov	v11.16b, v8.16b
@@ -22311,7 +22311,7 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d9, d0
 mov	v9.16b, v8.16b
 mov	v11.16b, v8.16b
@@ -22471,7 +22471,7 @@ ldr	x1, [x8, #0x1c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6b8]
+ldr	d1, [x8, #0x6b8]  ;= 568
 fcmp	d0, d1
 cset	w24, gt
 mov	x0, x23
@@ -22484,11 +22484,11 @@ ldrsw	x8, [x8, #0x160] ; _OBJC_IVAR_$_CCUISystemControlsPageViewController._hori
 ldr	x0, [x19, x8]
 cbz	w24, loc_19c532ed4 ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x828]
+ldr	d0, [x8, #0x828]  ;= 45
 b	loc_19c532edc ; ⤵ 0xc
 0x19c532ed4:  ; loc_19c532ed4
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x820]
+ldr	d0, [x8, #0x820]  ;= 36
 0x19c532edc:  ; loc_19c532edc
 mov	x1, x21
 bl	0x1974848e0
@@ -22549,11 +22549,11 @@ bl	0x1974848e8
 mov	x0, x23
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x758]
+ldr	d0, [x8, #0x758]  ;= 667
 fcmp	d8, d0
 b.le	loc_19c532fd8 ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x818]
+ldr	d0, [x8, #0x818]  ;= 37
 b	loc_19c533068 ; ⤵ 0x94
 0x19c532fd8:  ; loc_19c532fd8
 ldr	x0, [x25, #0xa38]
@@ -22587,7 +22587,7 @@ bl	0x1974848e8
 mov	x0, x21
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d8, d0
 b.le	loc_19c533064 ; ⤵ 0xc
 fmov	d0, #27.00000000
@@ -22746,7 +22746,7 @@ ldr	x0, [x8, #0x9e0] ; _OBJC_CLASS_$_UIView
 adrp	x8, 0x1a7459000
 ldr	x1, [x8, #0x78] ; sel_animateWithDuration:delay:options:animations:completion:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x830] ; "\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xc9?"
+ldr	d0, [x8, #0x830] ; "\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xc9?"  ;= 0.4
 movi	v1.16b, #0
 orr	w2, wzr, #0x4
 mov	x3, x21
@@ -22878,7 +22878,7 @@ ldr	x0, [x8, #0x9e0] ; _OBJC_CLASS_$_UIView
 adrp	x8, 0x1a7459000
 ldr	x1, [x8, #0x90] ; sel_animateWithDuration:animations:completion:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x838] ; "\x9a\x99\x99\x99\x99\x99\xc9?"
+ldr	d0, [x8, #0x838] ; "\x9a\x99\x99\x99\x99\x99\xc9?"  ;= 0.2
 mov	x2, x20
 mov	x3, x21
 bl	0x1974848e0
@@ -24849,7 +24849,7 @@ bl	0x1974848e8
 cmp	x23, #0x1
 b.ne	loc_19c53521c ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x840]
+ldr	d1, [x8, #0x840]  ;= 76
 b	loc_19c5352d8 ; ⤵ 0xc0
 0x19c53521c:  ; loc_19c53521c
 adrp	x8, 0x1a7458000
@@ -24863,7 +24863,7 @@ mov	x1, x22
 bl	0x1974848e0
 0x19c535240:  ; loc_19c535240
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x750]
+ldr	d1, [x8, #0x750]  ;= 60
 b	loc_19c5352d8 ; ⤵ 0x90
 0x19c53524c:  ; loc_19c53524c
 ldr	x0, [x24, #0xa38]
@@ -24897,12 +24897,12 @@ bl	0x1974848e8
 mov	x0, x19
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d9, d0
 b.gt	loc_19c535240 ; ⤴ -0x8c
 0x19c5352d0:  ; loc_19c5352d0
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x848]
+ldr	d1, [x8, #0x848]  ;= 52
 0x19c5352d8:  ; loc_19c5352d8
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x40]
@@ -24917,11 +24917,11 @@ ldr	x0, [x8, #0xa18] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0x630] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x850]
+ldr	d0, [x8, #0x850]  ;= 0.345098
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x858]
+ldr	d1, [x8, #0x858]  ;= 0.337255
 adrp	x8, 0x19c548000
-ldr	d2, [x8, #0x860]
+ldr	d2, [x8, #0x860]  ;= 0.839216
 fmov	d3, #1.00000000
 b	0x1974848e0
 -[CCUINightShiftContentView button]:
@@ -25507,9 +25507,9 @@ ldrsw	x8, [x8, #0x1a8] ; _OBJC_IVAR_$_CCUINightShiftSectionController._currentSt
 add	x8, x0, x8
 adrp	x9, 0x1a7459000
 ldr	x1, [x9, #0x118] ; sel__statusUpdateForBlueLightStatus:
-ldr	q0, [x8, #0x10]
+ldr	q0, [x8, #0x10]  ;= 1.86736e-311, 8.8275e-312
 str	q0, [sp, #0x10]
-ldr	q0, [x8]
+ldr	q0, [x8]  ;= 1.78248e-311, 1.8334e-311
 str	q0, [sp]
 mov	x2, sp
 bl	0x1974848e0
@@ -30269,7 +30269,7 @@ mov	x21, x0
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0xff0] ; sel_setContentHuggingPriority:forAxis:
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x70c]
+ldr	s0, [x8, #0x70c]  ;= 250
 orr	w2, wzr, #0x1
 bl	0x1974848e0
 mov	x0, x21
@@ -32417,7 +32417,7 @@ tbz	w0, #0, loc_19c53c3c4 ; ⤵ 0x28
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0x570] ; sel_colorWithWhite:alpha:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x868]
+ldr	d0, [x8, #0x868]  ;= 0.74
 fmov	d1, #1.00000000
 mov	x0, x20
 bl	0x1974848e0
@@ -32802,7 +32802,7 @@ ldr	x0, [x23, x8]
 adrp	x8, 0x1a7459000
 ldr	x1, [x8, #0x490] ; sel_setGrayscaleValue:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x7c0]
+ldr	d0, [x8, #0x7c0]  ;= 0.6
 bl	0x1974848e0
 mov	x0, x20
 bl	0x1974848e8
@@ -35236,7 +35236,7 @@ ldr	x2, [x8, #0x5a8] ; sel__updateFlashlightPowerState
 adrp	x8, 0x1a7459000
 ldr	x1, [x8, #0x5b0] ; sel_performSelector:withObject:afterDelay:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x838] ; "\x9a\x99\x99\x99\x99\x99\xc9?"
+ldr	d0, [x8, #0x838] ; "\x9a\x99\x99\x99\x99\x99\xc9?"  ;= 0.2
 mov	x0, x19
 mov	x3, #0
 bl	0x1974848e0
@@ -35394,7 +35394,7 @@ ldr	x1, [x8, #0x5c8] ; sel_flashlightLevel
 bl	0x1974848e0
 fabs	s0, s0
 adrp	x8, 0x19c548000
-ldr	s1, [x8, #0x878]
+ldr	s1, [x8, #0x878]  ;= 1.19209e-07
 fcmp	s0, s1
 cset	w2, pl
 adrp	x8, 0x1a7459000
@@ -36003,7 +36003,7 @@ ldr	x0, [x0, #0x20]
 adrp	x8, 0x1a7459000
 ldr	x1, [x8, #0x618] ; sel__setTorchLevel:
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x87c] ; "\xc3\xf5(?\xc3\xf5\xa8>"
+ldr	s0, [x8, #0x87c] ; "\xc3\xf5(?\xc3\xf5\xa8>"  ;= 0.66
 b	0x1974848e0
 ___copy_helper_block_.140:
 ldr	x0, [x1, #0x20]
@@ -36016,7 +36016,7 @@ ldr	x0, [x0, #0x20]
 adrp	x8, 0x1a7459000
 ldr	x1, [x8, #0x618] ; sel__setTorchLevel:
 adrp	x8, 0x19c548000
-ldr	s0, [x8, #0x880] ; "\xc3\xf5\xa8>"
+ldr	s0, [x8, #0x880] ; "\xc3\xf5\xa8>"  ;= 0.33
 b	0x1974848e0
 ___copy_helper_block_.148:
 ldr	x0, [x1, #0x20]
@@ -36794,7 +36794,7 @@ ldr	x1, [x8, #0x1c8] ; sel__referenceBounds
 bl	0x1974848e0
 bl	0x1974845f4
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x6b8]
+ldr	d1, [x8, #0x6b8]  ;= 568
 fcmp	d0, d1
 fmov	d0, #11.00000000
 fmov	d1, #13.00000000
@@ -37035,7 +37035,7 @@ bl	0x1974848e8
 adrp	x8, 0x1a7458000
 ldr	x26, [x8, #0x180] ; sel_setPriority:
 adrp	x8, 0x19c548000
-ldr	s8, [x8, #0x808]
+ldr	s8, [x8, #0x808]  ;= 750
 mov	v0.16b, v8.16b
 ldr	x23, [sp, #0x48]
 mov	x0, x23
@@ -37174,7 +37174,7 @@ bl	0x1974848e8
 mov	x0, x23
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	s8, [x8, #0x890]
+ldr	s8, [x8, #0x890]  ;= 751
 mov	v0.16b, v8.16b
 ldr	x23, [sp, #0x8]
 mov	x0, x23
@@ -37832,7 +37832,7 @@ mov	x0, x20
 bl	0x1974848e0
 cmp	w23, #0
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x888] ; "ffffff\xe6?"
+ldr	d0, [x8, #0x888] ; "ffffff\xe6?"  ;= 0.7
 fmov	d1, #1.00000000
 fcsel	d8, d0, d1, ne
 tbz	w23, #0, loc_19c541454 ; ⤵ 0xb0
@@ -38916,7 +38916,7 @@ adrp	x8, 0x1a7459000
 ldr	x0, [x8, #0xa18] ; _OBJC_CLASS_$_UIColor
 cmp	w20, #0
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x830] ; "\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xc9?"
+ldr	d0, [x8, #0x830] ; "\x9a\x99\x99\x99\x99\x99\xd9?\x9a\x99\x99\x99\x99\x99\xc9?"  ;= 0.4
 fcsel	d1, d8, d0, ne
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0x570] ; sel_colorWithWhite:alpha:
@@ -39201,11 +39201,11 @@ ldr	x0, [x8, #0xa18] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a7458000
 ldr	x1, [x8, #0x630] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x850]
+ldr	d0, [x8, #0x850]  ;= 0.345098
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x858]
+ldr	d1, [x8, #0x858]  ;= 0.337255
 adrp	x8, 0x19c548000
-ldr	d2, [x8, #0x860]
+ldr	d2, [x8, #0x860]  ;= 0.839216
 fmov	d3, #1.00000000
 b	0x1974848e0
 -[CCUIDoNotDisturbSetting _setDNDEnabled:]:
@@ -42911,7 +42911,7 @@ bl	0x1974848e8
 cmp	x23, #0x1
 b.ne	loc_19c545ee0 ; ⤵ 0x10
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x840]
+ldr	d1, [x8, #0x840]  ;= 76
 b	loc_19c545f9c ; ⤵ 0xc0
 0x19c545ee0:  ; loc_19c545ee0
 adrp	x8, 0x1a7458000
@@ -42925,7 +42925,7 @@ mov	x1, x22
 bl	0x1974848e0
 0x19c545f04:  ; loc_19c545f04
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x750]
+ldr	d1, [x8, #0x750]  ;= 60
 b	loc_19c545f9c ; ⤵ 0x90
 0x19c545f10:  ; loc_19c545f10
 ldr	x0, [x24, #0xa38]
@@ -42959,12 +42959,12 @@ bl	0x1974848e8
 mov	x0, x19
 bl	0x1974848e8
 adrp	x8, 0x19c548000
-ldr	d0, [x8, #0x6b8]
+ldr	d0, [x8, #0x6b8]  ;= 568
 fcmp	d9, d0
 b.gt	loc_19c545f04 ; ⤴ -0x8c
 0x19c545f94:  ; loc_19c545f94
 adrp	x8, 0x19c548000
-ldr	d1, [x8, #0x848]
+ldr	d1, [x8, #0x848]  ;= 52
 0x19c545f9c:  ; loc_19c545f9c
 mov	v0.16b, v8.16b
 ldp	fp, lr, [sp, #0x40]
@@ -43182,13 +43182,13 @@ ldrsw	x8, [x8, #0x2c8] ; _OBJC_IVAR_$_CCUIButtonLikeSectionSplitView._rightSecti
 ldr	x0, [x19, x8]
 adrp	x8, 0x1a7459000
 ldr	x20, [x8, #0x988] ; sel_setRoundCorners:
-mov	x2, #0xffffffffffffffff
+mov	x2, #0xffffffffffffffff  ;= nan
 mov	x1, x20
 bl	0x1974848e0
 adrp	x8, 0x1a745a000
 ldrsw	x8, [x8, #0x2c4] ; _OBJC_IVAR_$_CCUIButtonLikeSectionSplitView._leftSection
 ldr	x0, [x19, x8]
-mov	x2, #0xffffffffffffffff
+mov	x2, #0xffffffffffffffff  ;= nan
 b	loc_19c546320 ; ⤵ 0x34
 0x19c5462f0:  ; loc_19c5462f0
 adrp	x8, 0x1a745a000
@@ -44638,7 +44638,7 @@ bl	0x1974848e0
 adrp	x8, 0x1a7458000
 ldr	x22, [x8, #0xff0] ; sel_setContentHuggingPriority:forAxis:
 adrp	x8, 0x19c548000
-ldr	s8, [x8, #0x70c]
+ldr	s8, [x8, #0x70c]  ;= 250
 orr	w2, wzr, #0x1
 mov	v0.16b, v8.16b
 mov	x0, x19

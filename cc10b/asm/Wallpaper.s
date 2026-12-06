@@ -74,7 +74,7 @@ ret
 adrp	x8, 0x1a7078000
 ldrsw	x8, [x8, #0xcd8] ; _OBJC_IVAR_$_WallpaperMagicTableViewCell._buttonSize
 add	x8, x0, x8
-ldp	d2, d3, [x8]
+ldp	d2, d3, [x8]  ;= 1.08971e-311, 1.08971e-311
 fcmp	d0, d2
 fccmp	d1, d3, #0, eq
 b.eq	loc_196d80b4c ; ⤵ 0x18
@@ -1569,7 +1569,7 @@ b	j__objc_storeStrong
 adrp	x8, 0x1a7078000
 ldrsw	x8, [x8, #0xcd8] ; _OBJC_IVAR_$_WallpaperMagicTableViewCell._buttonSize
 add	x8, x0, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08971e-311, 1.08971e-311
 ret
 -[WallpaperMagicTableViewCell selectionTarget]:
 stp	fp, lr, [sp, #-0x10]!
@@ -3076,7 +3076,7 @@ stp	x20, x19, [sp, #-0x20]!
 stp	fp, lr, [sp, #0x10]
 add	fp, sp, #0x10
 adrp	x8, 0x196d8f000
-ldr	d1, [x8, #0xbc0]
+ldr	d1, [x8, #0xbc0]  ;= 447.5
 fcmp	d0, d1
 cset	w19, eq
 bl	0x18f5648a4
@@ -4206,7 +4206,7 @@ ldp	fp, lr, [sp], #0x10
 b	0x18f55e71c
 -[WallpaperAlbumViewControllerPadSpec _defaultItemSize]:
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbe0]
+ldr	d0, [x8, #0xbe0]  ;= 132
 mov	v1.16b, v0.16b
 ret
 -[WallpaperAlbumViewControllerPadSpec _minimumItemSpacing]:
@@ -4356,12 +4356,12 @@ mov	x0, x19
 bl	0x18f55e74c
 mov	x20, x0
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbe8]
+ldr	d0, [x8, #0xbe8]  ;= 634.5
 bl	_PUFloorToPixel
 fcmp	d0, d10
 b.hi	loc_196d84abc ; ⤵ 0x24
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbf0]
+ldr	d0, [x8, #0xbf0]  ;= 846.5
 bl	_PUFloorToPixel
 fcmp	d0, d10
 b.le	loc_196d84abc ; ⤵ 0x10
@@ -4370,7 +4370,7 @@ orr	w8, wzr, #0x4
 b	loc_196d84ae4 ; ⤵ 0x2c
 0x196d84abc:  ; loc_196d84abc
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbf0]
+ldr	d0, [x8, #0xbf0]  ;= 846.5
 bl	_PUFloorToPixel
 fcmp	d0, d10
 b.ls	loc_196d84adc ; ⤵ 0x10
@@ -4453,9 +4453,9 @@ cmn	x8, #0x1
 b.ne	loc_196d84c08 ; ⤵ 0x18
 0x196d84bf4:  ; loc_196d84bf4
 adrp	x8, 0x1a7079000
-ldr	d0, [x8, #0x7b0] ; _thumbnailSize.returnSize.0
+ldr	d0, [x8, #0x7b0] ; _thumbnailSize.returnSize.0  ;= 0
 adrp	x8, 0x1a7079000
-ldr	d1, [x8, #0x7b8] ; _thumbnailSize.returnSize.1
+ldr	d1, [x8, #0x7b8] ; _thumbnailSize.returnSize.1  ;= 0
 ret
 0x196d84c08:  ; loc_196d84c08
 stp	fp, lr, [sp, #-0x10]!
@@ -4523,15 +4523,15 @@ b	0x18f55e748
 0x196d84cf8:  ; loc_196d84cf8
 bl	0x18f564888
 adrp	x8, 0x1a7079000
-mov	x9, #0x4056000000000000
+mov	x9, #0x4056000000000000  ;= 88
 movk	x9, #0x8000, lsl #0x20
 str	x9, [x8, #0x7b0]
 adrp	x8, 0x1a7079000
 cbz	w0, loc_196d84d1c ; ⤵ 0xc
-mov	x9, #0x4064000000000000
+mov	x9, #0x4064000000000000  ;= 160
 b	loc_196d84d24 ; ⤵ 0xc
 0x196d84d1c:  ; loc_196d84d1c
-mov	x9, #0x4060000000000000
+mov	x9, #0x4060000000000000  ;= 128
 movk	x9, #0xe000, lsl #0x20
 0x196d84d24:  ; loc_196d84d24
 str	x9, [x8, #0x7b8]
@@ -4683,12 +4683,12 @@ bl	0x18f55e740
 mov	v9.16b, v0.16b
 mov	v10.16b, v1.16b
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbe8]
+ldr	d0, [x8, #0xbe8]  ;= 634.5
 bl	_PUFloorToPixel
 fcmp	d0, d8
 b.hi	loc_196d84f94 ; ⤵ 0x24
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbf0]
+ldr	d0, [x8, #0xbf0]  ;= 846.5
 bl	_PUFloorToPixel
 fcmp	d0, d8
 b.le	loc_196d84f94 ; ⤵ 0x10
@@ -4697,7 +4697,7 @@ orr	w8, wzr, #0x4
 b	loc_196d84fbc ; ⤵ 0x2c
 0x196d84f94:  ; loc_196d84f94
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xbf0]
+ldr	d0, [x8, #0xbf0]  ;= 846.5
 bl	_PUFloorToPixel
 fcmp	d0, d8
 b.ls	loc_196d84fb4 ; ⤵ 0x10
@@ -5728,9 +5728,9 @@ cmn	x8, #0x1
 b.ne	loc_196d85f08 ; ⤵ 0x18
 0x196d85ef4:  ; loc_196d85ef4
 adrp	x8, 0x1a7079000
-ldr	d0, [x8, #0x7c8] ; __wallpaperThumbnailSize.returnSize.0
+ldr	d0, [x8, #0x7c8] ; __wallpaperThumbnailSize.returnSize.0  ;= 0
 adrp	x8, 0x1a7079000
-ldr	d1, [x8, #0x7d0] ; __wallpaperThumbnailSize.returnSize.1
+ldr	d1, [x8, #0x7d0] ; __wallpaperThumbnailSize.returnSize.1  ;= 0
 ret
 0x196d85f08:  ; loc_196d85f08
 stp	fp, lr, [sp, #-0x10]!
@@ -6135,7 +6135,7 @@ ldr	x0, [x24, #0xb80] ; _OBJC_CLASS_$_UIColor
 adrp	x8, 0x1a7078000
 ldr	x1, [x8, #0x668] ; sel_colorWithRed:green:blue:alpha:
 adrp	x8, 0x196d8f000
-ldr	d0, [x8, #0xc38]
+ldr	d0, [x8, #0xc38]  ;= 0.3
 fmov	d3, #1.00000000
 mov	v1.16b, v0.16b
 mov	v2.16b, v0.16b
@@ -6591,10 +6591,10 @@ ldr	x1, [x8, #0x690] ; sel_frame
 mov	x0, x22
 bl	0x18f55e740
 adrp	x8, 0x196d8f000
-ldr	d4, [x8, #0xc40]
+ldr	d4, [x8, #0xc40]  ;= -400
 fadd	d1, d1, d4
 adrp	x8, 0x196d8f000
-ldr	d4, [x8, #0xc48]
+ldr	d4, [x8, #0xc48]  ;= 400
 fadd	d3, d3, d4
 adrp	x8, 0x1a7078000
 ldr	x1, [x8, #0x120] ; sel_setFrame:
@@ -8378,7 +8378,7 @@ adrp	x8, 0x1a7078000
 ldr	x1, [x8, #0x1d0] ; sel_count
 mov	x0, x20
 bl	0x18f55e740
-mov	x8, #0xaaaaaaaaaaaaaaaa
+mov	x8, #0xaaaaaaaaaaaaaaaa  ;= -3.72066e-103
 movk	x8, #0xaaab
 umulh	x8, x0, x8
 lsr	x2, x8, #0x1
@@ -9481,9 +9481,9 @@ cmn	x8, #0x1
 b.ne	loc_196d8966c ; ⤵ 0x18
 0x196d89658:  ; loc_196d89658
 adrp	x8, 0x1a7079000
-ldr	d0, [x8, #0x7e0] ; _thumbnailSize.returnSize.0
+ldr	d0, [x8, #0x7e0] ; _thumbnailSize.returnSize.0  ;= 0
 adrp	x8, 0x1a7079000
-ldr	d1, [x8, #0x7e8] ; _thumbnailSize.returnSize.1
+ldr	d1, [x8, #0x7e8] ; _thumbnailSize.returnSize.1  ;= 0
 ret
 0x196d8966c:  ; loc_196d8966c
 stp	fp, lr, [sp, #-0x10]!
@@ -9539,12 +9539,12 @@ adrp	x23, 0x1a7079000
 str	d1, [x23, #0x7e8]
 bl	0x18f5648a4
 cbz	w0, loc_196d8975c ; ⤵ 0x24
-ldr	d0, [x24, #0x7e0]
+ldr	d0, [x24, #0x7e0]  ;= 0
 adrp	x8, 0x196d8f000
-ldr	d1, [x8, #0xc50]
+ldr	d1, [x8, #0xc50]  ;= 0.66
 fmul	d0, d0, d1
 str	d0, [x24, #0x7e0]
-ldr	d0, [x23, #0x7e8]
+ldr	d0, [x23, #0x7e8]  ;= 0
 fmul	d0, d0, d1
 str	d0, [x23, #0x7e8]
 0x196d8975c:  ; loc_196d8975c
@@ -9563,15 +9563,15 @@ b	0x18f55e748
 0x196d8978c:  ; loc_196d8978c
 bl	0x18f564888
 adrp	x8, 0x1a7079000
-mov	x9, #0x4056000000000000
+mov	x9, #0x4056000000000000  ;= 88
 movk	x9, #0x8000, lsl #0x20
 str	x9, [x8, #0x7e0]
 adrp	x8, 0x1a7079000
 cbz	w0, loc_196d897b0 ; ⤵ 0xc
-mov	x9, #0x4064000000000000
+mov	x9, #0x4064000000000000  ;= 160
 b	loc_196d897b8 ; ⤵ 0xc
 0x196d897b0:  ; loc_196d897b0
-mov	x9, #0x4060000000000000
+mov	x9, #0x4060000000000000  ;= 128
 movk	x9, #0xe000, lsl #0x20
 0x196d897b8:  ; loc_196d897b8
 str	x9, [x8, #0x7e8]
@@ -9971,7 +9971,7 @@ b	j__objc_setProperty_nonatomic
 adrp	x8, 0x1a7078000
 ldrsw	x8, [x8, #0xda0] ; _OBJC_IVAR_$_WallpaperPreviewCell.__thumbnailSize
 add	x8, x0, x8
-ldp	d0, d1, [x8]
+ldp	d0, d1, [x8]  ;= 1.08971e-311, 1.08971e-311
 ret
 -[WallpaperPreviewCell _setThumbnailSize:]:
 adrp	x8, 0x1a7078000
