@@ -23,4 +23,14 @@ static inline void B10Log(NSString *format, ...) {
     NSString *text = [[NSString alloc] initWithFormat:format arguments:args];
     va_end(args);
     NSLog(@"[BackTo10] %@", text);
+    // дублируем в файл: его можно прислать, когда нужен разбор вылета
+    NSString *dir = @"/var/jb/var/mobile/Library/BackTo10";
+    [[NSFileManager defaultManager] createDirectoryAtPath:dir withIntermediateDirectories:YES attributes:nil error:nil];
+    NSString *path = [dir stringByAppendingPathComponent:@"log.txt"];
+    NSString *line = [NSString stringWithFormat:@"%@ [%@] %@\n", [NSDate date], NSBundle.mainBundle.bundleIdentifier, text];
+    NSFileHandle *handle = [NSFileHandle fileHandleForWritingAtPath:path];
+    if (!handle) { [line writeToFile:path atomically:NO encoding:NSUTF8StringEncoding error:nil]; return; }
+    [handle seekToEndOfFile];
+    [handle writeData:[line dataUsingEncoding:NSUTF8StringEncoding]];
+    [handle closeFile];
 }
