@@ -304,6 +304,15 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 %end
 %end
 
+// отступы между значками: standardPadding 6 из UIStatusBar 10.3.3
+%group SB10Spacing
+%hook STUIStatusBarRegionAxisStackingLayout
+- (CGFloat)interspace {
+    return 6;
+}
+%end
+%end
+
 void SB10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI", RTLD_NOW);
     if (NSClassFromString(@"STUIStatusBarIndicatorItem")) %init(SB10Indicators);
@@ -312,4 +321,5 @@ void SB10Install(void) {
     if (NSClassFromString(@"STUIStatusBarStyleAttributes")) %init(SB10Fonts);
     if (NSClassFromString(@"STUIStatusBarLockView")) %init(SB10Lock);
     if (NSClassFromString(@"STUIStatusBarStringView")) %init(SB10Network);
+    if (NSClassFromString(@"STUIStatusBarRegionAxisStackingLayout")) %init(SB10Spacing);
 }
