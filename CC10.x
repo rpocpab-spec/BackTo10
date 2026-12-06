@@ -89,7 +89,7 @@ static void B10GlyphNames(NSString *module, NSString **normal, NSString **select
     if ([module containsString:@"camera"]) { *normal = *selected = @"Camera"; }
     else if ([module containsString:@"flashlight"]) { *normal = @"Flashlight"; *selected = @"FlashlightOn"; }
     else if ([module containsString:@"calculator"]) { *normal = *selected = @"Calculator"; }
-    else if ([module containsString:@"timer"] || [module containsString:@"clock"]) { *normal = *selected = @"Clock"; }
+    else if ([module hasSuffix:@".timer"]) { *normal = *selected = @"Clock"; }
     else if ([module containsString:@"orientation"]) { *normal = @"OrientationUnlocked"; *selected = @"OrientationLocked"; }
 }
 
@@ -247,7 +247,7 @@ static CGRect B10Slot(NSString *module, CGFloat width) {
     if ([m containsString:@"connectivity"]) return CGRectMake(g.ix, g.r1, g.iw, g.r3 + kB10Wide - g.r1);
     if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"]) return CGRectMake(g.ix + 3 * (d + sp), g.r1, d, d);
     if ([m containsString:@"orientation"]) return CGRectMake(g.ix + 4 * (d + sp), g.r1, d, d);
-    if ([m containsString:@"display"] || [m containsString:@"brightness"]) return CGRectMake(g.ix, g.r2, g.iw, kB10Slider);
+    if ([m containsString:@"displaymodule"]) return CGRectMake(g.ix, g.r2, g.iw, kB10Slider);
     if ([m containsString:@"mirroring"] || [m containsString:@"airplay"]) return CGRectMake(g.ix + half + kB10Seam, g.r3, half, kB10Wide);
     // page 2: now playing and volume
     CGFloat player = kB10Panel - 2 * kB10Inset - kB10Slider - kB10Gap;
@@ -256,7 +256,7 @@ static CGRect B10Slot(NSString *module, CGFloat width) {
     CGFloat sp5 = (g.iw - 4 * d) / 3;
     NSInteger index = -1;
     if ([m containsString:@"flashlight"]) index = 0;
-    else if ([m containsString:@"timer"]) index = 1;
+    else if ([m hasSuffix:@".timer"]) index = 1;
     else if ([m containsString:@"calculator"]) index = 2;
     else if ([m containsString:@"camera"]) index = 3;
     if (index >= 0) return CGRectMake(g.ix + index * (d + sp5), g.r5, d, d);
@@ -573,7 +573,7 @@ static void B10Adjusting(UIView *slider, BOOL on) {
     for (UIView *v = slider; v; v = v.superview) {
         if ([v respondsToSelector:@selector(moduleIdentifier)]) {
             NSString *m = [[(CCUIContentModuleContainerView *)v moduleIdentifier] lowercaseString];
-            brightness = [m containsString:@"display"] || [m containsString:@"brightness"];
+            brightness = [m containsString:@"displaymodule"];
             break;
         }
     }
@@ -661,6 +661,10 @@ static id B10DiscoveryController(id owner) {
         if (value && [value isKindOfClass:wanted]) { found = value; break; }
     }
     free(ivars);
+    if (!found && wanted) {
+        found = [[wanted alloc] init];
+        if (found) objc_setAssociatedObject(owner, "b10.discovery", found, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    }
     return found;
 }
 
@@ -679,6 +683,7 @@ static id B10DiscoveryController(id owner) {
 void CC10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit", RTLD_NOW);
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUI.framework/ControlCenterUI", RTLD_NOW);
+    dlopen("/System/Library/PrivateFrameworks/SharingUI.framework/SharingUI", RTLD_NOW);
     %init(CC10Dimming);
     %init(CC10Glyphs);
     %init(CC10Buttons);
