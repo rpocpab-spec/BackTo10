@@ -315,8 +315,23 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 %group SB10Network
 %hook STUIStatusBarStringView
 - (void)setText:(NSString *)text {
-    %orig;
+    // 10.3.3 пишет процент заряда без пробела: «44%»
+    if ([text hasSuffix:@"%"] && [text rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet].location != NSNotFound) {
+        text = [[text componentsSeparatedByCharactersInSet:NSCharacterSet.whitespaceCharacterSet] componentsJoinedByString:@""];
+        text = [text stringByReplacingOccurrencesOfString:@"\u00a0" withString:@""];
+    }
+    %orig(text);
     SB10NetworkImage((UILabel *)self, text);
+}
+// текст оператора в 10.3.3 стоит на одной линии с точками сигнала; в iOS 17 он на ~1.5 pt ниже
+- (void)layoutSubviews {
+    %orig;
+    UILabel *label = (UILabel *)self;
+    NSString *text = label.text;
+    BOOL carrier = text.length > 1 && [text rangeOfCharacterFromSet:NSCharacterSet.decimalDigitCharacterSet].location == NSNotFound
+        && ![@[@"LTE", @"GPRS"] containsObject:text] && !objc_getAssociatedObject(self, kSB10NetText);
+    CGAffineTransform shift = carrier ? CGAffineTransformMakeTranslation(0, -1.5) : CGAffineTransformIdentity;
+    if (!CGAffineTransformEqualToTransform(label.transform, shift)) label.transform = shift;
 }
 - (void)applyStyleAttributes:(id)attributes {
     %orig;
