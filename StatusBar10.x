@@ -291,17 +291,9 @@ static UIFont *SB10Font(BOOL bold) {
 %end
 
 // ---------------------------------------------------------------- lock
-// 10.3.3 lock: body 8 x 6 pt, shackle 6 x 7 pt above it
+// 10.3.3 lock: padlock 8 x 12 pt
 static const void *kSB10LockColour = &kSB10LockColour;
 
-%group SB10Lock
-%hook STUIStatusBarLockView
-- (void)applyStyleAttributes:(id)attributes {
-    %orig;
-    UIColor *colour = [attributes respondsToSelector:@selector(imageTintColor)] ? ((id (*)(id, SEL))objc_msgSend)(attributes, @selector(imageTintColor)) : nil;
-    if (colour) objc_setAssociatedObject(self, kSB10LockColour, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    [(UIView *)self setNeedsLayout];
-}
 // 10.3.3 (_UIStatusBarLockItemPadlockView): the padlock is 8 x 12 pt, the body 8 x 6 at y 6, the shackle 6 x 7 at (1, 2)
 // so its legs overlap the body. Unlock: the shackle springs up by 2 pt (CASpringAnimation "position", mass 2, stiffness 300,
 // damping 400, duration 0.91, speed 1.1, timing 0.22368 0.002045 0.55342 0.95297, fill mode both).
