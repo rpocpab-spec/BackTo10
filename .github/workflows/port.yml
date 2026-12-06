@@ -12,7 +12,7 @@ jobs:
           git clone --depth 1 https://github.com/rpocpab-spec/OldWallpaper15 old
           rm -rf wp; mkdir -p wp
           cp old/Tweak.x wp/Wall.x
-          for f in Diag.x SpringBoard.x Preview.x Effects.x Safari.x OW.h; do cp old/$f wp/$f; done
+          for f in Diag.x SpringBoard.x Preview.x Effects.x Safari.x HideApps.x OW.h OWFeatures.h; do cp old/$f wp/$f; done
           sed -i -e 's#com.local.oldwallpaper15#com.local.backto10#g' -e 's#OldWallpaper15#BackTo10#g' wp/*
           R=wp/report.txt
           : > $R
