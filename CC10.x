@@ -34,12 +34,18 @@ static void B10ApplyDimming(UIView *root) {
     NSMutableArray *found = [NSMutableArray array];
     B10CollectMaterials(root, found);
     for (UIView *material in found) {
-        if (material.tag == B10_DIM_TAG) continue;
+        if (material.tag == B10_DIM_TAG) {
+            // iOS 17 возвращает слои размытия при анимации появления: прячем их снова
+            for (CALayer *layer in material.layer.sublayers) layer.hidden = YES;
+            for (UIView *sub in material.subviews) sub.hidden = YES;
+            continue;
+        }
         // only the full screen backdrop, not the module platters
         if (material.bounds.size.width < root.bounds.size.width - 1.0) continue;
         if (material.bounds.size.height < root.bounds.size.height - 1.0) continue;
         material.tag = B10_DIM_TAG;
         for (CALayer *layer in material.layer.sublayers) layer.hidden = YES;
+        for (UIView *sub in material.subviews) sub.hidden = YES;
         material.backgroundColor = [UIColor colorWithWhite:0.0 alpha:B10_CC_DIM];
         B10Log(@"CC backdrop %@ -> darkening %.2f (sublayers %lu)", NSStringFromClass([material class]), B10_CC_DIM, (unsigned long)material.layer.sublayers.count);
     }
@@ -49,9 +55,6 @@ static void B10ApplyDimming(UIView *root) {
 %hook CCUIModularControlCenterOverlayViewController
 - (void)viewDidLayoutSubviews {
     %orig;
-    // iOS 10: фон затемняется, а не размывается: убираем материал-размытие iOS 17
-    id material = [self respondsToSelector:@selector(overlayBackgroundView)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(overlayBackgroundView)) : nil;
-    if ([material isKindOfClass:UIView.class]) ((UIView *)material).hidden = YES;
     B10ApplyDimming(self.view);
 }
 %end
@@ -683,6 +686,28 @@ static id B10DiscoveryController(id owner) {
 %end
 %end
 
+// в Пункте управления статус-бара и стрелки сверху быть не должно
+%group CC10NoStatus
+%hook CCUIHeaderPocketView
+- (void)setStatusBarAlpha:(CGFloat)alpha {
+    %orig(0.0);
+}
+- (void)setChevronAlpha:(CGFloat)alpha {
+    %orig(0.0);
+}
+%end
+%hook CCUIModularControlCenterOverlayViewController
+- (void)setOverlayStatusBarHidden:(BOOL)hidden {
+    %orig(YES);
+}
+- (void)viewDidLayoutSubviews {
+    %orig;
+    id bar = [self respondsToSelector:@selector(overlayLeadingStatusBar)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(overlayLeadingStatusBar)) : nil;
+    if ([bar isKindOfClass:UIView.class]) ((UIView *)bar).alpha = 0;
+}
+%end
+%end
+
 void CC10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit", RTLD_NOW);
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUI.framework/ControlCenterUI", RTLD_NOW);
@@ -692,6 +717,7 @@ void CC10Install(void) {
     %init(CC10Buttons);
     %init(CC10Layout);
     %init(CC10Slider);
+    if (NSClassFromString(@"CCUIHeaderPocketView")) %init(CC10NoStatus);
     dlopen("/System/Library/ControlCenter/Bundles/ConnectivityModule.bundle/ConnectivityModule", RTLD_NOW);
     if (NSClassFromString(@"CCUIConnectivityModuleViewController")) %init(CC10Connectivity);
     if (NSClassFromString(@"CCUIConnectivityAirDropViewController")) %init(CC10AirDrop);
