@@ -418,11 +418,20 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 // (indicators signal battery fonts lock network spacing). Нужен, чтобы находить причину вылета без пересборки.
 static BOOL SB10Off(NSString *name) {
     NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/off.txt" encoding:NSUTF8StringEncoding error:nil];
+    // no file: list is nil and a message to nil returns location 0, which is not NSNotFound; that switched every group off
+    if (!list.length || !name.length) return NO;
     return [list rangeOfString:name].location != NSNotFound;
 }
 
 void SB10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI", RTLD_NOW);
+    {
+        NSString *bundle = NSBundle.mainBundle.bundleIdentifier ?: @"";
+        if ([bundle isEqualToString:@"com.apple.springboard"] || [bundle isEqualToString:@"com.apple.Preferences"]) {
+            BOOL art = [[NSFileManager defaultManager] fileExistsAtPath:[kSB10Dir stringByAppendingPathComponent:@"Black_BatteryDrainingBG@2x_0.png"]];
+            B10Log(@"status bar: install, art %d, STUI %d, battery %d, static %d", art, NSClassFromString(@"STUIStatusBar") != nil, NSClassFromString(@"STUIStatusBarBatteryView") != nil, NSClassFromString(@"STUIStatusBarStaticBatteryView") != nil);
+        }
+    }
     if (NSClassFromString(@"STUIStatusBarIndicatorItem") && !SB10Off(@"indicators")) %init(SB10Indicators);
     if (NSClassFromString(@"STUIStatusBarCellularSignalView") && !SB10Off(@"signal")) %init(SB10Signal);
     if (NSClassFromString(@"STUIStatusBarBatteryView") && !SB10Off(@"battery")) %init(SB10Battery);
