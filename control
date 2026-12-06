@@ -1,0 +1,9 @@
+Package: com.local.backto10
+Name: BackTo10
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: iOS 17.4.1 как iOS 10.3.3: Пункт управления, обои и окно предпросмотра обоев
+Maintainer: local
+Author: local
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 17.0), firmware (<< 18.0)
