@@ -311,6 +311,25 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
     return 6;
 }
 %end
+
+// edgePadding 6 из 10.3.3
+%hook STUIStatusBarVisualProvider_LegacyPhone
+- (UIEdgeInsets)edgeInsets {
+    UIEdgeInsets e = %orig;
+    e.left = 6;
+    e.right = 6;
+    return e;
+}
+%end
+
+%hook STUIStatusBarVisualProvider_iOS
+- (CGFloat)itemSpacing {
+    return 6;
+}
+- (CGFloat)leadingItemSpacing {
+    return 6;
+}
+%end
 %end
 
 void SB10Install(void) {
