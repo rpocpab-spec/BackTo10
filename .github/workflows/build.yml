@@ -17,6 +17,15 @@ jobs:
           cp cc10/car/PrivateFrameworks_ControlCenterUI.framework/*.png layout/Library/BackTo10/Control/
           cp cc10/car/PrivateFrameworks_ControlCenterUIKit.framework/*.png layout/Library/BackTo10/Control/
           cp -R cc10/wall/Library/Wallpaper/. layout/Library/BackTo10/Wallpaper/
+          # Stills in the layout of the picker: NN.ext and NN~thumb.jpg, numbered by the iOS 10 file order
+          S=layout/Library/BackTo10/Stills; mkdir -p "$S"; n=0
+          for f in $(ls cc10/wall/Library/Wallpaper/iPhone | grep -v thumbnail | grep -- '-375w-667h@2x~iphone' | sort); do
+            n=$((n+1)); p=$(printf '%02d' $n); base=${f%%-375w*}; ext=${f##*.}
+            cp "cc10/wall/Library/Wallpaper/iPhone/$f" "$S/$p.$ext"
+            th=$(ls cc10/wall/Library/Wallpaper/iPhone | grep "^$base.thumbnail" | head -1)
+            [ -n "$th" ] && cp "cc10/wall/Library/Wallpaper/iPhone/$th" "$S/$p~thumb.jpg" || true
+          done
+          ls "$S" | head -80
           du -sh layout
       - name: Build
         run: |
