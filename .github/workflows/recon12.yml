@@ -1,0 +1,57 @@
+name: recon12
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  strings10:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+
+      - name: Strings with addresses
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/str10"
+          mkdir -p "$OUT"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          ipsw dyld macho --help > "$OUT/macho-help.txt" 2>&1
+          for img in UIKit PhotoLibrary; do
+            for sub in Frameworks PrivateFrameworks; do
+              P=/System/Library/$sub/$img.framework/$img
+              ipsw dyld macho "$D" "$P" --strings > "$OUT/$img.raw" 2> "$OUT/$img.err"
+              [ -s "$OUT/$img.raw" ] && break
+            done
+            gzip -9 -c "$OUT/$img.raw" > "$OUT/$img.strings.gz"
+            rm -f "$OUT/$img.raw"
+          done
+          ls -la "$OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add str10
+          git commit -m "recon12: iOS 10.3.3 UIKit and PhotoLibrary strings [skip ci]" || true
+          git pull --rebase || true
+          git push || true
