@@ -249,8 +249,30 @@ static UIFont *SB10Font(BOOL bold) {
 
 // ---------------------------------------------------------------- lock
 // 10.3.3 lock: body 8 x 6 pt, shackle 6 x 7 pt above it
+static const void *kSB10LockColour = &kSB10LockColour;
+
 %group SB10Lock
 %hook STUIStatusBarLockView
+- (void)applyStyleAttributes:(id)attributes {
+    %orig;
+    UIColor *colour = [attributes respondsToSelector:@selector(imageTintColor)] ? ((id (*)(id, SEL))objc_msgSend)(attributes, @selector(imageTintColor)) : nil;
+    if (colour) objc_setAssociatedObject(self, kSB10LockColour, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [(UIView *)self setNeedsLayout];
+}
+// открытие: дужка поднимается и сдвигается вбок, как в 10.3.3
+- (void)animateUnlockWithCompletionBlock:(id)block {
+    %orig;
+    UIImageView *shackle = (UIImageView *)[(UIView *)self viewWithTag:kSB10ClipTag];
+    if (!shackle) return;
+    [UIView animateWithDuration:0.25 animations:^{
+        shackle.transform = CGAffineTransformMakeTranslation(0, -2);
+    }];
+}
+- (void)resetLock {
+    %orig;
+    UIView *shackle = [(UIView *)self viewWithTag:kSB10ClipTag];
+    shackle.transform = CGAffineTransformIdentity;
+}
 - (CGSize)intrinsicContentSize {
     return CGSizeMake(8, 13);
 }
@@ -260,7 +282,7 @@ static UIFont *SB10Font(BOOL bold) {
     UIImage *body = SB10Art(@"Black_LockBody");
     UIImage *shackle = SB10Art(@"Black_LockShackle");
     if (!body || !shackle) return;
-    UIColor *colour = view.tintColor;
+    UIColor *colour = objc_getAssociatedObject(self, kSB10LockColour) ?: UIColor.whiteColor;
     UIImageView *bodyView = SB10ImageView(view, kSB10Tag);
     bodyView.image = body;
     bodyView.tintColor = colour;
@@ -340,5 +362,5 @@ void SB10Install(void) {
     if (NSClassFromString(@"STUIStatusBarStyleAttributes")) %init(SB10Fonts);
     if (NSClassFromString(@"STUIStatusBarLockView")) %init(SB10Lock);
     if (NSClassFromString(@"STUIStatusBarStringView")) %init(SB10Network);
-    // SB10Spacing выключен: подозрение на вылет в безопасный режим при открытии шторки
+    if (NSClassFromString(@"STUIStatusBarRegionAxisStackingLayout")) %init(SB10Spacing);
 }
