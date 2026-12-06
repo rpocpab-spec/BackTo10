@@ -696,16 +696,7 @@ static id B10DiscoveryController(id owner) {
     %orig(0.0);
 }
 %end
-%hook CCUIModularControlCenterOverlayViewController
-- (void)setOverlayStatusBarHidden:(BOOL)hidden {
-    %orig(YES);
-}
-- (void)viewDidLayoutSubviews {
-    %orig;
-    id bar = [self respondsToSelector:@selector(overlayLeadingStatusBar)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(overlayLeadingStatusBar)) : nil;
-    if ([bar isKindOfClass:UIView.class]) ((UIView *)bar).alpha = 0;
-}
-%end
+// сам UIStatusBar оверлея не трогаем: его принудительное скрытие подозревается в обращении к освобождённому виду при разблокировке
 %end
 
 void CC10Install(void) {
