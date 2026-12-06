@@ -1,0 +1,2 @@
+/System/Library/ControlCenter/Bundles/ConnectivityModule.bundle/ConnectivityModule
+/System/Library/PrivateFrameworks/SharingUI.framework/SharingUI
