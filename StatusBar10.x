@@ -302,32 +302,47 @@ static const void *kSB10LockColour = &kSB10LockColour;
     if (colour) objc_setAssociatedObject(self, kSB10LockColour, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     [(UIView *)self setNeedsLayout];
 }
-// открытие: дужка поднимается и сдвигается вбок, как в 10.3.3
+// 10.3.3 (_UIStatusBarLockItemPadlockView): the padlock is 8 x 12 pt, the body 8 x 6 at y 6, the shackle 6 x 7 at (1, 2)
+// so its legs overlap the body. Unlock: the shackle springs up by 2 pt (CASpringAnimation "position", mass 2, stiffness 300,
+// damping 400, duration 0.91, speed 1.1, timing 0.22368 0.002045 0.55342 0.95297, fill mode both).
+static CGRect const kSB10ShackleFrame = {{1, 2}, {6, 7}};
+
+static void SB10ShackleUnlock(UIView *shackle) {
+    CALayer *layer = shackle.layer;
+    CGPoint from = layer.position;
+    CASpringAnimation *spring = [CASpringAnimation animationWithKeyPath:@"position"];
+    spring.fromValue = [NSValue valueWithCGPoint:from];
+    spring.toValue = [NSValue valueWithCGPoint:CGPointMake(from.x, from.y - 2)];
+    spring.mass = 2;
+    spring.stiffness = 300;
+    spring.damping = 400;
+    spring.duration = 0.91;
+    spring.speed = 1.1;
+    spring.timingFunction = [CAMediaTimingFunction functionWithControlPoints:0.22368 :0.002045 :0.55342 :0.95297];
+    spring.fillMode = kCAFillModeBoth;
+    spring.removedOnCompletion = NO;
+    [layer addAnimation:spring forKey:@"sb10unlock"];
+}
+
+%group SB10Lock
+%hook STUIStatusBarLockView
+- (void)applyStyleAttributes:(id)attributes {
+    %orig;
+    UIColor *colour = [attributes respondsToSelector:@selector(imageTintColor)] ? ((id (*)(id, SEL))objc_msgSend)(attributes, @selector(imageTintColor)) : nil;
+    if (colour) objc_setAssociatedObject(self, kSB10LockColour, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [(UIView *)self setNeedsLayout];
+}
 - (void)animateUnlockWithCompletionBlock:(id)block {
     %orig;
-    UIImageView *shackle = (UIImageView *)[(UIView *)self viewWithTag:kSB10ClipTag];
-    if (!shackle) return;
-    [UIView animateWithDuration:0.25 animations:^{
-        shackle.transform = CGAffineTransformMakeTranslation(0, -2);
-    } completion:^(BOOL finished) {
-        // the lock must not stay open when the view is reused for the next lock
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            shackle.transform = CGAffineTransformIdentity;
-        });
-    }];
-}
-- (void)didMoveToWindow {
-    %orig;
-    UIView *view = (UIView *)self;
-    if (view.window) [view viewWithTag:kSB10ClipTag].transform = CGAffineTransformIdentity;
+    UIView *shackle = [(UIView *)self viewWithTag:kSB10ClipTag];
+    if (shackle) SB10ShackleUnlock(shackle);
 }
 - (void)resetLock {
     %orig;
-    UIView *shackle = [(UIView *)self viewWithTag:kSB10ClipTag];
-    shackle.transform = CGAffineTransformIdentity;
+    [[(UIView *)self viewWithTag:kSB10ClipTag].layer removeAnimationForKey:@"sb10unlock"];
 }
 - (CGSize)intrinsicContentSize {
-    return CGSizeMake(8, 13);
+    return CGSizeMake(8, 12);
 }
 - (void)layoutSubviews {
     %orig;
@@ -339,11 +354,12 @@ static const void *kSB10LockColour = &kSB10LockColour;
     UIImageView *bodyView = SB10ImageView(view, kSB10Tag);
     bodyView.image = body;
     bodyView.tintColor = colour;
-    bodyView.frame = CGRectMake(0, 7, body.size.width, body.size.height);
+    bodyView.frame = CGRectMake(0, 6, 8, 6);
     UIImageView *shackleView = SB10ImageView(view, kSB10ClipTag);
     shackleView.image = shackle;
     shackleView.tintColor = colour;
-    shackleView.frame = CGRectMake((body.size.width - shackle.size.width) / 2, 0, shackle.size.width, shackle.size.height);
+    // while the spring runs the layer must not be moved
+    if (![shackleView.layer animationForKey:@"sb10unlock"]) shackleView.frame = kSB10ShackleFrame;
     SB10HideOthers(view);
 }
 %end
