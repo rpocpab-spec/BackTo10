@@ -1,0 +1,124 @@
+Magic         = 64-bit MachO
+Type          = DYLIB
+CPU           = AARCH64, ARM64
+Commands      = 54 (Size: 6712)
+Flags         = NoUndefs, DyldLink, TwoLevel, AppExtensionSafe, DylibInCache
+000: LC_SEGMENT_64 sz=0x00092000 off=0x00000000-0x00092000 addr=0x18e80a000-0x18e89c000 r-x/r-x   __TEXT            
+	sz=0x00067a0c off=0x0e80c210-0x0e873c1c addr=0x18e80c210-0x18e873c1c               __TEXT.__text            PureInstructions|SomeInstructions 
+	sz=0x00000f60 off=0x0e873c1c-0x0e874b7c addr=0x18e873c1c-0x18e874b7c               __TEXT.__stubs           PureInstructions|SomeInstructions (SymbolStubs)
+	sz=0x00000f78 off=0x0e874b7c-0x0e875af4 addr=0x18e874b7c-0x18e875af4               __TEXT.__stub_helper     PureInstructions|SomeInstructions 
+	sz=0x00007c62 off=0x0e875af4-0x0e87d756 addr=0x18e875af4-0x18e87d756               __TEXT.__cstring          (CstringLiterals)
+	sz=0x00016a03 off=0x0e87d756-0x0e894159 addr=0x18e87d756-0x18e894159               __TEXT.__objc_methname    (CstringLiterals)
+	sz=0x00000b97 off=0x0e894159-0x0e894cf0 addr=0x18e894159-0x18e894cf0               __TEXT.__objc_classname   (CstringLiterals)
+	sz=0x0000430e off=0x0e894cf0-0x0e898ffe addr=0x18e894cf0-0x18e898ffe               __TEXT.__objc_methtype    (CstringLiterals)
+	sz=0x00000448 off=0x0e899000-0x0e899448 addr=0x18e899000-0x18e899448               __TEXT.__const            
+	sz=0x000005b4 off=0x0e899448-0x0e8999fc addr=0x18e899448-0x18e8999fc               __TEXT.__gcc_except_tab   
+	sz=0x00000abf off=0x0e8999fc-0x0e89a4bb addr=0x18e8999fc-0x18e89a4bb               __TEXT.__oslogstring      (CstringLiterals)
+	sz=0x00001b44 off=0x0e89a4bc-0x0e89c000 addr=0x18e89a4bc-0x18e89c000               __TEXT.__unwind_info      
+001: LC_SEGMENT_64 sz=0x00009028 off=0x248c8000-0x248d1028 addr=0x1a68c8000-0x1a68d1028 rw-/rw-   __DATA            
+	sz=0x00004dd8 off=0x248c8000-0x248ccdd8 addr=0x1a68c8000-0x1a68ccdd8               __DATA.__objc_selrefs    NoDeadStrip (LiteralPointers)
+	sz=0x00000008 off=0x248ccdd8-0x248ccde0 addr=0x1a68ccdd8-0x1a68ccde0               __DATA.__objc_protorefs   
+	sz=0x000006a8 off=0x248ccde0-0x248cd488 addr=0x1a68ccde0-0x1a68cd488               __DATA.__objc_classrefs  NoDeadStrip 
+	sz=0x00000260 off=0x248cd488-0x248cd6e8 addr=0x1a68cd488-0x1a68cd6e8               __DATA.__objc_superrefs  NoDeadStrip 
+	sz=0x00000c48 off=0x248cd6e8-0x248ce330 addr=0x1a68cd6e8-0x1a68ce330               __DATA.__objc_ivar        
+	sz=0x00001860 off=0x248ce330-0x248cfb90 addr=0x1a68ce330-0x1a68cfb90               __DATA.__objc_data        
+	sz=0x00001130 off=0x248cfb90-0x248d0cc0 addr=0x1a68cfb90-0x1a68d0cc0               __DATA.__data             
+	sz=0x00000358 off=0x00000000-0x00000358 addr=0x1a68d0cc0-0x1a68d1018               __DATA.__bss              (Zerofill)
+	sz=0x00000010 off=0x00000000-0x00000010 addr=0x1a68d1018-0x1a68d1028               __DATA.__common           (Zerofill)
+002: LC_SEGMENT_64 sz=0x00023bb0 off=0x214b7000-0x214dabb0 addr=0x1a34b7000-0x1a34dabb0 rw-/rw-   __DATA_CONST      
+	sz=0x00000750 off=0x214b7000-0x214b7750 addr=0x1a34b7000-0x1a34b7750         __DATA_CONST.__got              (NonLazySymbolPointers)
+	sz=0x00000a40 off=0x214b7750-0x214b8190 addr=0x1a34b7750-0x1a34b8190         __DATA_CONST.__la_symbol_ptr    (LazySymbolPointers)
+	sz=0x00002de0 off=0x214b8190-0x214baf70 addr=0x1a34b8190-0x1a34baf70         __DATA_CONST.__const            
+	sz=0x00003380 off=0x214baf70-0x214be2f0 addr=0x1a34baf70-0x1a34be2f0         __DATA_CONST.__cfstring         
+	sz=0x00000290 off=0x214be2f0-0x214be580 addr=0x1a34be2f0-0x1a34be580         __DATA_CONST.__objc_classlist   
+	sz=0x00000060 off=0x214be580-0x214be5e0 addr=0x1a34be580-0x1a34be5e0         __DATA_CONST.__objc_catlist    NoDeadStrip 
+	sz=0x00000148 off=0x214be5e0-0x214be728 addr=0x1a34be5e0-0x1a34be728         __DATA_CONST.__objc_protolist   
+	sz=0x00000008 off=0x214be728-0x214be730 addr=0x1a34be728-0x1a34be730         __DATA_CONST.__objc_imageinfo   
+	sz=0x0001c480 off=0x214be730-0x214dabb0 addr=0x1a34be730-0x1a34dabb0         __DATA_CONST.__objc_const       
+003: LC_SEGMENT_64 sz=0x00000150 off=0x259c5358-0x259c54a8 addr=0x1a79c5358-0x1a79c54a8 rw-/rw-   __DATA_DIRTY      
+	sz=0x00000140 off=0x259c5358-0x259c5498 addr=0x1a79c5358-0x1a79c5498         __DATA_DIRTY.__objc_data        
+	sz=0x00000010 off=0x00000000-0x00000010 addr=0x1a79c5498-0x1a79c54a8         __DATA_DIRTY.__bss              (Zerofill)
+004: LC_SEGMENT_64 sz=0x04930000 off=0x25ef0000-0x2a820000 addr=0x1a9ef0000-0x1ae820000 r--/r--   __LINKEDIT        
+005: LC_ID_DYLIB                 /System/Library/PrivateFrameworks/PhotoLibrary.framework/PhotoLibrary (1)
+006: LC_DYLD_INFO_ONLY           
+		Rebase info:     0 bytes at offset:  0x00000000 -> 0x00000000
+		Bind info:   15392 bytes at offset:  0x26BF11C0 -> 0x26BF4DE0
+		Weak info:       0 bytes at offset:  0x00000000 -> 0x00000000
+		Lazy info:   10312 bytes at offset:  0x2706B9B8 -> 0x2706E200
+		Export info: 17992 bytes at offset:  0x263E2BE8 -> 0x263E7230
+007: LC_SYMTAB                   Symbol offset=0x2811F118, Num Syms: 4256, String offset=0x298A9100-0x2A7EDE82
+008: LC_DYSYMTAB                 
+	             Local Syms: 2867 at 0
+	          External Syms: 645 at 2867
+	         Undefined Syms: 744 at 3512
+	                    TOC: No
+	                 Modtab: No
+	External symtab Entries: None
+	Indirect symtab Entries: 890 at 0x297bd580
+	 External Reloc Entries: None
+	    Local Reloc Entries: None
+009: LC_UUID                     2C605CDC-EB8C-3EAC-80AE-93FD961E2A85
+010: LC_VERSION_MIN_IPHONEOS     Version=10.3, SDK=10.3
+011: LC_SOURCE_VERSION           3172.0.100.0.0
+012: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/IOSurface.framework/IOSurface (1)
+013: LC_LOAD_DYLIB               /System/Library/Frameworks/CoreVideo.framework/CoreVideo (1.5)
+014: LC_LOAD_DYLIB               /System/Library/Frameworks/VideoToolbox.framework/VideoToolbox (1)
+015: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/ACTFramework.framework/ACTFramework (1)
+016: LC_LOAD_DYLIB               /usr/lib/liblockdown.dylib (1)
+017: LC_LOAD_DYLIB               /System/Library/Frameworks/AddressBookUI.framework/AddressBookUI (33)
+018: LC_LOAD_DYLIB               /System/Library/Frameworks/ContactsUI.framework/ContactsUI (33)
+019: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/iPhotoMigrationSupport.framework/iPhotoMigrationSupport (1)
+020: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/PhotosFormats.framework/PhotosFormats (1)
+021: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/AppleJPEG.framework/AppleJPEG (1)
+022: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/DCIMServices.framework/DCIMServices (1)
+023: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/CameraKit.framework/CameraKit (1)
+024: LC_LOAD_DYLIB               /System/Library/Frameworks/OpenGLES.framework/OpenGLES (1)
+025: LC_LOAD_DYLIB               /usr/lib/libMobileGestalt.dylib (1)
+026: LC_LOAD_DYLIB               /System/Library/Frameworks/Photos.framework/Photos (1)
+027: LC_REEXPORT_DYLIB           /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/PhotoLibraryServices (1)
+028: LC_LOAD_DYLIB               /System/Library/Frameworks/UIKit.framework/UIKit (3600.8.1)
+029: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/MediaStream.framework/MediaStream (1)
+030: LC_LOAD_DYLIB               /System/Library/Frameworks/Foundation.framework/Foundation (1349.71)
+031: LC_LOAD_DYLIB               /System/Library/Frameworks/AddressBook.framework/AddressBook (30)
+032: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/AppSupport.framework/AppSupport (29)
+033: LC_LOAD_DYLIB               /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (1070.22)
+034: LC_LOAD_DYLIB               /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (1349.7)
+035: LC_LOAD_DYLIB               /usr/lib/libobjc.A.dylib (228)
+036: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/Celestial.framework/Celestial (1)
+037: LC_LOAD_DYLIB               /System/Library/Frameworks/AudioToolbox.framework/AudioToolbox (492)
+038: LC_LOAD_DYLIB               /System/Library/Frameworks/QuartzCore.framework/QuartzCore (1.11)
+039: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/SpringBoardServices.framework/SpringBoardServices (1)
+040: LC_LOAD_DYLIB               /System/Library/Frameworks/MediaPlayer.framework/MediaPlayer (1)
+041: LC_LOAD_DYLIB               /System/Library/Frameworks/MobileCoreServices.framework/MobileCoreServices (775.2.37)
+042: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/ImageCapture.framework/ImageCapture (1)
+043: LC_LOAD_DYLIB               /System/Library/Frameworks/MediaToolbox.framework/MediaToolbox (1)
+044: LC_LOAD_DYLIB               /System/Library/Frameworks/CoreMedia.framework/CoreMedia (1)
+045: LC_LOAD_DYLIB               /System/Library/Frameworks/AVFoundation.framework/AVFoundation (2)
+046: LC_LOAD_DYLIB               /System/Library/PrivateFrameworks/AssetsLibraryServices.framework/AssetsLibraryServices (1)
+047: LC_LOAD_DYLIB               /System/Library/Frameworks/ImageIO.framework/ImageIO (0)
+048: LC_LOAD_DYLIB               /System/Library/Frameworks/CoreImage.framework/CoreImage (5)
+049: LC_LOAD_DYLIB               /System/Library/Frameworks/CoreMotion.framework/CoreMotion (2101)
+050: LC_LOAD_DYLIB               /usr/lib/libSystem.B.dylib (1238.60.2)
+051: LC_LOAD_DYLIB               /System/Library/Frameworks/Contacts.framework/Contacts (0)
+052: LC_FUNCTION_STARTS          offset=0x0295b1450 size=0xee0
+053: LC_DATA_IN_CODE             offset=0x297155a0-0x29715630 size=  144 entries=18
+	offset: 0x0000aea4 length: 28 kind: KindJumpTable32
+	offset: 0x000122c8 length: 24 kind: KindJumpTable32
+	offset: 0x000298b0 length: 16 kind: KindJumpTable32
+	offset: 0x00029bec length: 16 kind: KindJumpTable32
+	offset: 0x0002c1e0 length: 16 kind: KindJumpTable32
+	offset: 0x0002d088 length: 36 kind: KindJumpTable32
+	offset: 0x0002d340 length: 20 kind: KindJumpTable32
+	offset: 0x0002ff88 length: 32 kind: KindJumpTable32
+	offset: 0x00030784 length: 28 kind: KindJumpTable32
+	offset: 0x00030dc8 length: 24 kind: KindJumpTable32
+	offset: 0x00031dd8 length: 28 kind: KindJumpTable32
+	offset: 0x00031e78 length: 28 kind: KindJumpTable32
+	offset: 0x00031f44 length: 28 kind: KindJumpTable32
+	offset: 0x00046fe4 length: 28 kind: KindJumpTable32
+	offset: 0x00047a7c length: 28 kind: KindJumpTable32
+	offset: 0x0005040c length: 24 kind: KindJumpTable32
+	offset: 0x00055b8c length: 32 kind: KindJumpTable32
+	offset: 0x0005fc44 length: 20 kind: KindJumpTable32
+
+
