@@ -84,11 +84,10 @@ jobs:
           for path in $P/ControlCenterUI.framework/ControlCenterUI $P/ControlCenterUIKit.framework/ControlCenterUIKit $P/PhotoLibrary.framework/PhotoLibrary /System/Library/PreferenceBundles/Wallpaper.bundle/Wallpaper; do
             name=${path##*/}
             start=$(date +%s)
-            perl -e 'alarm shift; exec @ARGV' 1500 ipsw dyld disass "$D" --image "$path" --force 2> "$name.err" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 > "$OUT/asm/$name.s"
+            perl -e 'alarm shift; exec @ARGV' 1500 ipsw dyld disass "$D" --image "$path" --cache "$PWD/dsc.a2s" --force 2> "$name.err" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 > "$OUT/asm/$name.s"
             echo "disass $name: $(wc -l < "$OUT/asm/$name.s") lines, $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
             tail -3 "$name.err" >> "$GITHUB_STEP_SUMMARY"
           done
-          gzip -f "$OUT"/asm/*.s
           { echo '### cc10b'; echo '~~~'; du -sh "$OUT"/*; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit data
