@@ -1,0 +1,945 @@
+FILE old/Appearance.x 440 lines
+FILE old/CC13.x 3231 lines
+FILE old/Camera.x 73 lines
+FILE old/Diag.x 131 lines
+FILE old/Effects.x 672 lines
+FILE old/HideApps.x 889 lines
+FILE old/Names.x 100 lines
+FILE old/Notifications.x 825 lines
+FILE old/Phone.x 1863 lines
+FILE old/Player.x 1565 lines
+FILE old/Preview.x 298 lines
+FILE old/Safari.x 131 lines
+FILE old/Search.x 1125 lines
+FILE old/Shade.x 963 lines
+FILE old/SpringBoard.x 1339 lines
+FILE old/StatusIcons.x 141 lines
+FILE old/Tweak.x 1358 lines
+FILE old/OW.h 30 lines
+FILE old/OWFeatures.h 31 lines
+--- scripts
+ls: cannot access 'old/layout': No such file or directory
+old/scripts:
+carpng.m
+wallpapers.sh
+#!/bin/bash
+# Берёт стандартные обои из официальной прошивки iOS 13.7 для iPhone SE (2-го поколения)
+# и кладёт их в пакет. Только для личного использования, в репозитории картинки не хранятся.
+set -eu
+ROOT="$PWD"
+OUT="$ROOT/layout/Library/OldWallpaper15"
+WORK=$(mktemp -d)
+cd "$WORK"
+mkdir mnt
+
+# новый Homebrew требует явно доверять формулам из стороннего репозитория
+brew tap blacktop/tap
+brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+brew install blacktop/tap/ipsw
+URL=$(ipsw download ipsw --device iPhone12,8 --version 13.7 --urls | grep -Eo 'https://[^ "]+\.ipsw' | head -1)
+echo "$URL"
+case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*) ;; *) echo "not an Apple URL"; exit 1;; esac
+curl -sSfL -o fw.ipsw "$URL"
+DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1" "$4}' | sort -rn | head -1 | cut -d' ' -f2)
+unzip -q fw.ipsw "$DMG" && rm fw.ipsw
+hdiutil attach -readonly -nobrowse -mountpoint "$WORK/mnt" "$DMG"
+W="$WORK/mnt/Library/Wallpaper"
+mkdir -p "$OUT/Stills" "$OUT/Live"
+
+# первый файл по шаблону; пропуск файла считается ошибкой
+pick() {
+    local f
+    f=$(find "$1" -type f -name "$2" ! -name "$3" | sort | head -1)
+    [ -n "$f" ] || { echo "missing $2 in $1" >&2; exit 1; }
+    echo "$f"
+}
+put() { cp "$1" "$2.${1##*.}"; }
+folder() {
+    local d
+    d=$(find "$W/$1/iPhone" -maxdepth 1 -type d -name "$2.*" | head -1)
+    [ -n "$d" ] || { echo "missing wallpaper $2" >&2; exit 1; }
+    echo "$d"
+}
+
+# порядок как на экране Stills в iOS 13
+n=0
+for id in 1210 1230 1220 1240 500 395 365 370 375 380 385 390 1370 1375 1380 1405 1410 1415 400 335 340 345 350 355 360 305 310 315; do
+    d=$(folder Stills "$id")
+    n=$((n + 1))
+    p="$OUT/Stills/$(printf '%02d' "$n")"
+    if [ -n "$(find "$d" -name '*_Dark-375w*')" ]; then
+        f=$(pick "$d" '*_Light-375w*' '*thumbnail*'); put "$f" "$p"
+        f=$(pick "$d" '*_Dark-375w*' '*thumbnail*'); put "$f" "$p~dark"
+        f=$(pick "$d" '*_Light.thumbnail*' '*.plist'); put "$f" "$p~thumb"
+        f=$(pick "$d" '*_Dark.thumbnail*' '*.plist'); put "$f" "$p~darkthumb"
+    else
+        f=$(pick "$d" '*-375w-667h*' '*thumbnail*'); put "$f" "$p"
+        f=$(pick "$d" '*.thumbnail*' '*.plist'); put "$f" "$p~thumb"
+    fi
+done
+
+n=0
+for id in 1100 1105 1110; do
+    d=$(folder Live "$id")
+    n=$((n + 1))
+    p="$OUT/Live/$(printf '%02d' "$n")"
+    f=$(pick "$d" '*.jpg' '*thumbnail*'); put "$f" "$p"
+    f=$(pick "$d" '*.m4v' '*thumbnail*'); put "$f" "$p"
+    f=$(pick "$d" '*.thumbnail*' '*.plist'); put "$f" "$p~thumb"
+done
+
+# миниатюры светлой и тёмной темы с экрана «Экран и яркость» iOS 13
+mkdir -p "$OUT/Appearance"
+CAR="$WORK/mnt/System/Library/PrivateFrameworks/Settings/DisplayAndBrightnessSettings.framework/Assets.car"
+[ -f "$CAR" ] || { echo "missing appearance assets" >&2; exit 1; }
+clang -fobjc-arc -framework AppKit "$ROOT/scripts/carpng.m" -o "$WORK/carpng"
+"$WORK/carpng" "$CAR" "$OUT/Appearance"
+# значки плеера iOS 13
+mkdir -p "$OUT/Player"
+GLYPHS="$WORK/mnt/System/Library/CoreServices/CoreGlyphs.bundle/Assets.car"
+[ -f "$GLYPHS" ] || { echo "missing symbol assets" >&2; exit 1; }
+"$WORK/carpng" "$GLYPHS" "$OUT/Player" glyphs
+# значки Пункта управления iOS 13
+mkdir -p "$OUT/Control"
+BUNDLES="$WORK/mnt/System/Library/ControlCenter/Bundles"
+"$WORK/carpng" "$BUNDLES/ConnectivityModule.bundle/Assets.car" "$OUT/Control" named AirplaneGlyph
+"$WORK/carpng" "$BUNDLES/FlashlightModule.bundle/Assets.car" "$OUT/Control" named FlashlightOn FlashlightOff
+# значок камеры лежит в наборе модуля под именем AppIcon
+"$WORK/carpng" "$BUNDLES/CameraModule.bundle/Assets.car" "$OUT/Control" named AppIcon
+mv "$OUT/Control/AppIcon@2x.png" "$OUT/Control/CameraGlyph@2x.png"
+# значок AirPlay в углу маленького плеера пункта управления: Core Animation-пакет из MediaControls (для CC12)
+cp -R "$WORK/mnt/System/Library/PrivateFrameworks/MediaControls.framework/AudioRoutingCorner.ca" "$OUT/Control/"
+test -f "$OUT/Control/AudioRoutingCorner.ca/main.caml"
+# молния справа от батареи при зарядке на iPhone с кнопкой «Домой» (для CC12)
+"$WORK/carpng" "$WORK/mnt/System/Library/PrivateFrameworks/UIKitCore.framework/Artwork.bundle/Assets.car" "$OUT/Control" named Black_lightning
+# крестик развёрнутого уведомления из PlatterKit
+"$WORK/carpng" "$WORK/mnt/System/Library/PrivateFrameworks/PlatterKit.framework/Assets.car" "$OUT/Control" named x
+mv "$OUT/Control/x@2x.png" "$OUT/Control/DismissX@2x.png"
+# значки устройств из списка AirPlay iOS 13 (MediaPlayer.framework), для CC12 и плеера на экране блокировки
+mkdir -p "$OUT/Routes"
+for name in iphone airpods speaker genericBluetooth headphones appleTV homePod; do
+    "$WORK/carpng" "$WORK/mnt/System/Library/Frameworks/MediaPlayer.framework/Assets.car" "$OUT/Routes" named "$name" || echo "no route icon $name" >&2
+done
+test -f "$OUT/Routes/iphone@2x.png"
+# значки главного списка настроек: пока только перечень имён в сводку сборки
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    for car in PrivateFrameworks/PreferencesUI.framework PrivateFrameworks/Preferences.framework; do
+        d="$WORK/mnt/System/Library/$car"
+        { echo "### names $car"; echo '~~~'; ls "$d" | grep -v lproj; [ -f "$d/Assets.car" ] && xcrun assetutil --info "$d/Assets.car" | grep '"Name"' | sort -u; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY" || true
+    done
+    { echo "### names Preferences.app"; echo '~~~'; ls "$WORK/mnt/Applications/Preferences.app" | grep -v lproj; xcrun assetutil --info "$WORK/mnt/Applications/Preferences.app/Assets.car" | grep '"Name"' | sort -u; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY" || true
+fi
+# значки разделов настроек iOS 13
+mkdir -p "$OUT/Settings"
+cp "$WORK/mnt/System/Library/PrivateFrameworks/Preferences.framework/iconCache@2x.artwork" "$OUT/Settings/"
+# плитка «Dynamic» в выборе обоев, вариант для экрана 4,7 дюйма
+mkdir -p "$OUT/Dynamic"
+cp "$WORK/mnt/System/Library/ProceduralWallpaper/ProceduralWallpapers.bundle/NewBokeh-Dark-Mixed_thumb-667h.png" "$OUT/Dynamic/tile.png"
+# динамические обои iOS 13: картинки кружков (файлов с цветами вариантов в прошивке нет)
+mkdir -p "$OUT/Bokeh"
+find "$WORK/mnt/System/Library" -type f -name 'bokehCircle*.png' -exec cp {} "$OUT/Bokeh/" \;
+for f in bokehCircle{,_2,_4,_6,_12,_15,_20}.png; do
+    [ -f "$OUT/Bokeh/$f" ] || { echo "missing $f" >&2; exit 1; }
+done
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    { echo "### bokeh files"; echo '~~~'; ls -l "$OUT/Bokeh"; sips -g pixelWidth -g pixelHeight "$OUT/Bokeh"/*.png
+      echo '~~~'; } >> "$GITHUB_STEP_SUMMARY" || true
+fi
+# в сводку сборки: чтобы посмотреть картинки, не скачивая пакет
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    for f in "$OUT"/Control/*.png "$OUT"/Dynamic/*.png; do
+        { echo "### tile $(basename "$f")"; echo '~~~'; sips -Z 200 "$f" --out "$WORK/small.png" >/dev/null; base64 -i "$WORK/small.png"; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+    done
+fi
+
+hdiutil detach "$WORK/mnt" || true
+rm -f "$WORK/$DMG"
+
+# значок камеры экрана блокировки и значок «Карт» берутся из самой iOS 13.4.1
+URL=$(ipsw download ipsw --device iPhone12,8 --version 13.4.1 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+echo "$URL"
+case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL"; exit 1;; esac
+curl -sSfL --retry 3 -o fw.ipsw "$URL"
+DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1" "$4}' | sort -rn | head -1 | cut -d' ' -f2)
+unzip -q fw.ipsw "$DMG" && rm fw.ipsw
+hdiutil attach -readonly -nobrowse -mountpoint "$WORK/mnt" "$DMG"
+# значки вкладок «Телефона» iOS 13.4.1
+mkdir -p "$OUT/Phone"
+"$WORK/carpng" "$WORK/mnt/Applications/MobilePhone.app/Assets.car" "$OUT/Phone" named tabbar_keypad
+test -f "$OUT/Phone/tabbar_keypad@2x.png"
+# остальные значки вкладок «Телефона» 13.4.1: Избранное, Недавние, Контакты — из общего набора UIKit, Голосовая почта — своя
+"$WORK/carpng" "$WORK/mnt/Applications/MobilePhone.app/Assets.car" "$OUT/Phone" named tabbar_voicemail || echo "no tabbar_voicemail" >&2
+for name in UITabBarFavoritesTemplate UITabBarHistoryTemplate UITabBarRecentsTemplate UITabBarContactsTemplate; do
+    "$WORK/carpng" "$WORK/mnt/System/Library/PrivateFrameworks/UIKitCore.framework/Artwork.bundle/Assets.car" "$OUT/Phone" named "$name" || echo "no $name" >&2
+done
+mkdir -p "$OUT/Home"
+"$WORK/carpng" "$WORK/mnt/System/Library/PrivateFrameworks/CoverSheet.framework/Assets.car" "$OUT/Home" named SBCameraPageIndicator
+# крестик удаления значка из режима редактирования iOS 13.4.1
+"$WORK/carpng" "$WORK/mnt/System/Library/PrivateFrameworks/SpringBoardHome.framework/Assets.car" "$OUT/Home" named IconCloseBoxX
+test -f "$OUT/Home/IconCloseBoxX@2x.png"
+# значки статус-бара iOS 13.4.1: набор системных символов и картинки геопозиции и VPN
+mkdir -p "$OUT/Status"
+for glyphs in CoreGlyphs CoreGlyphsPrivate; do
+    from="$WORK/mnt/System/Library/CoreServices/$glyphs.bundle"
+    [ -f "$from/Assets.car" ] || { echo "no $glyphs" >&2; continue; }
+    mkdir -p "$OUT/Status/$glyphs.bundle"
+    cp "$from/Assets.car" "$from/Info.plist" "$OUT/Status/$glyphs.bundle/"
+done
+test -f "$OUT/Status/CoreGlyphs.bundle/Assets.car"
+# галочка списка устройств — рисунок из самой iOS 13.4.1: по имени iOS 17 подставляет свой
+"$WORK/carpng" "$OUT/Status/CoreGlyphs.bundle/Assets.car" "$OUT/Player" check
+test -f "$OUT/Player/checkmark.png"
+# значок AirPlay карточки плеера — анимированный пакет из iOS 13.4.1 с состоянием «playpause»
+# (-[MediaControlsRoutingButtonView _updateGlyphState]): он же рисует ⏯, пока открыт список
+MC="$WORK/mnt/System/Library/PrivateFrameworks/MediaControls.framework"
+ditto "$MC/AudioRoutingControl-Dark.ca" "$OUT/Player/AudioRoutingControl-Dark.ca"
+test -f "$OUT/Player/AudioRoutingControl-Dark.ca/main.caml"
+grep -q playpause "$OUT/Player/AudioRoutingControl-Dark.ca/main.caml"
+du -sh "$OUT"/Status/*
+"$WORK/carpng" "$WORK/mnt/System/Library/PrivateFrameworks/UIKitCore.framework/Artwork.bundle/Assets.car" "$OUT/Status" named Black_Location Black_Geofence Black_VPN
+test -f "$OUT/Status/Black_Location@2x.png"
+# «Карты» — удаляемое приложение, поэтому может лежать не в /Applications
+MAPS=$(find "$WORK/mnt/Applications" "$WORK/mnt/private/var" -type d -name Maps.app 2>/dev/null | head -1)
+[ -n "$MAPS" ] || { echo "missing Maps.app" >&2; exit 1; }
+echo "$MAPS"; ls "$MAPS" | grep -iE 'icon|Assets' || true
+if [ -f "$MAPS/AppIcon60x60@2x.png" ]; then
+    cp "$MAPS/AppIcon60x60@2x.png" "$OUT/Home/Maps@2x.png"
+else
+    "$WORK/carpng" "$MAPS/Assets.car" "$OUT/Home" named AppIcon
+    mv "$OUT/Home/AppIcon@2x.png" "$OUT/Home/Maps@2x.png"
+fi
+# значки всех системных приложений iOS 13.4.1 (по идентификатору приложения): картинка 60x60@2x лежит рядом с
+# приложением или в его Assets.car под именем значка; «Календарь» и «Часы» рисуются в самом твике
+mkdir -p "$OUT/Home/Icons"
+find "$WORK/mnt/Applications" "$WORK/mnt/private/var/staged_system_apps" -maxdepth 2 -type d -name '*.app' 2>/dev/null | while IFS= read -r APP; do
+    ID=$(plutil -extract CFBundleIdentifier raw -o - "$APP/Info.plist" 2>/dev/null) || continue
+    case "$ID" in com.apple.mobilecal|com.apple.mobiletimer) continue;; com.apple.*) ;; *) continue;; esac
+    NAME=$(plutil -extract CFBundleIcons.CFBundlePrimaryIcon.CFBundleIconName raw -o - "$APP/Info.plist" 2>/dev/null) || NAME=AppIcon
+    DEST="$OUT/Home/Icons/$ID@2x.png"
+    LOOSE=$(find "$APP" -maxdepth 1 -type f -name '*60x60@2x*.png' 2>/dev/null | head -1)
+    if [ -n "$LOOSE" ]; then
+        cp "$LOOSE" "$DEST"
+    elif [ -f "$APP/Assets.car" ]; then
+        TMP=$(mktemp -d)
+        if "$WORK/carpng" "$APP/Assets.car" "$TMP" named "$NAME" && [ -f "$TMP/$NAME@2x.png" ]; then
+            mv "$TMP/$NAME@2x.png" "$DEST"
+        else
+            echo "no icon $NAME in $APP" >&2
+        fi
+        rm -rf "$TMP"
+    else
+        echo "no icon files in $APP" >&2
+    fi
+done || true
+echo "app icons: $(ls "$OUT/Home/Icons" | wc -l)"
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    { echo "### app icons"; echo '~~~'; ls "$OUT/Home/Icons"; echo '~~~'; } >> "${GITHUB_STEP_SUMMARY:-}" || true
+fi
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+    for f in "$OUT"/Home/*.png; do
+        { echo "### home $(basename "$f")"; echo '~~~'; sips -g pixelWidth -g pixelHeight "$f"; sips -s format png "$f" --out "$WORK/small.png" >/dev/null; base64 -i "$WORK/small.png"; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY" || true
+    done
+fi
+
+hdiutil detach "$WORK/mnt" || true
+rm -rf "$WORK" || true
+ls -l "$OUT/Stills" "$OUT/Live" "$OUT/Appearance" "$OUT/Player" "$OUT/Control" "$OUT/Dynamic" "$OUT/Home"
+--- ctors
+== old/Appearance.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.Preferences"]) return;
+    if (!OWFeatureOn(@"settings")) return;
+    dlopen("/System/Library/PrivateFrameworks/Settings/PreferencesUI.framework/PreferencesUI", RTLD_NOW);
+    dlopen("/System/Library/PrivateFrameworks/PreferencesUI.framework/PreferencesUI", RTLD_NOW);
+    if (NSClassFromString(@"PSUIPrefsListController")) {
+        %init(OWRoot);
+    }
+    // страница подгружается настройками позже, поэтому загружаем её библиотеку заранее
+    if (!dlopen("/System/Library/PrivateFrameworks/Settings/DisplayAndBrightnessSettings.framework/DisplayAndBrightnessSettings", RTLD_NOW)) return;
+    %init(OWDisplay);
+}
+== old/CC13.x
+%ctor {
+    if (!OWFeatureOn(@"cc13")) return;
+    if ([[NSBundle mainBundle].bundleIdentifier isEqualToString:@"com.apple.springboard"]) {
+        // Control Center sliders use the fluid interaction too; hooking it there made them jerky.
+        dlopen("/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit", RTLD_NOW);
+        dlopen("/System/Library/PrivateFrameworks/ControlCenterUI.framework/ControlCenterUI", RTLD_NOW);
+        dlopen("/System/Library/PrivateFrameworks/MediaControls.framework/MediaControls", RTLD_NOW);
+        dlopen("/System/Library/PrivateFrameworks/FocusUI.framework/FocusUI", RTLD_NOW);
+        dlopen("/System/Library/PrivateFrameworks/DoNotDisturb.framework/DoNotDisturb", RTLD_NOW);
+        %init(CC13Sliders);
+        %init(CC13Player);
+        %init(CC13Grid);
+        %init(CC13Modules);
+        %init(CC13Camera);
+        dlopen("/System/Library/ControlCenter/Bundles/FlashlightModule.bundle/FlashlightModule", RTLD_NOW);
+        if (NSClassFromString(@"CCUIFlashlightBackgroundViewController")) {
+            %init(CC13Torch);
+        }
+        dlopen("/System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI", RTLD_NOW);
+        %init(CC13Battery);
+        [[NSNotificationCenter defaultCenter]
+            addObserverForName:@"kMRMediaRemoteNowPlayingApplicationIsPlayingDidChangeNotification"
+                        object:nil queue:[NSOperationQueue mainQueue]
+                    usingBlock:^(NSNotification *note) { CCQueryPlaying(); }];
+    } else {
+        // слайдеры без растяжения — только в приложениях, где они были у CC13 (раньше это делал фильтр пакета)
+        NSString *bundle = NSBundle.mainBundle.bundleIdentifier ?: @"";
+        NSString *proc = NSProcessInfo.processInfo.processName ?: @"";
+        if ([@[@"com.apple.Music", @"com.apple.podcasts", @"com.apple.MediaRemoteUI"] containsObject:bundle]
+            || [proc hasPrefix:@"MediaRemoteUI"])
+            %init(CC13Fluid);
+    }
+}
+== old/Camera.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.camera"]) return;
+    notify_register_check(kOWCameraState, &sCameraToken);
+    if (sCameraToken != NOTIFY_TOKEN_INVALID) notify_set_state(sCameraToken, 1);
+    dlopen("/System/Library/PrivateFrameworks/CameraUI.framework/CameraUI", RTLD_NOW);
+    Class viewfinder = NSClassFromString(@"CAMViewfinderViewController");
+    if (![viewfinder instancesRespondToSelector:NSSelectorFromString(@"_controlTypesForGraphConfiguration:")]) return;
+    if (!OWFeatureOn(@"camera")) return;
+    OWCameraMark(2);
+    %init(OWCamera);
+}
+== old/Diag.x
+%ctor {
+    if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.Preferences"]) %init(OWSettings);
+}
+== old/Effects.x
+== old/HideApps.x
+%ctor {
+    NSString *bundle = NSBundle.mainBundle.bundleIdentifier;
+    if ([bundle isEqualToString:@"com.apple.springboard"]) {
+        OWGuardStart();
+        OWHideLoad();
+        %init(OWHideHome);
+        OWPinSync();
+        dlopen("/System/Library/PrivateFrameworks/PaperBoardUI.framework/PaperBoardUI", RTLD_NOW);
+        %init(OWWallServerHook);
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWWallHeard,
+            CFSTR("com.local.oldwallpaper15/wallsync"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+        for (NSString *name in @[@"apps", @"hidden", @"launch", @"pinned", @"spotlaunch", @"wallpicker", @"respring"])
+            CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWHideHeard,
+                (__bridge CFStringRef)[@"com.local.oldwallpaper15/" stringByAppendingString:name], NULL,
+                CFNotificationSuspensionBehaviorDeliverImmediately);
+    } else if ([bundle isEqualToString:@"com.apple.Preferences"]) {
+        dlopen("/System/Library/PrivateFrameworks/Settings/PreferencesUI.framework/PreferencesUI", RTLD_NOW);
+        dlopen("/System/Library/PrivateFrameworks/PreferencesUI.framework/PreferencesUI", RTLD_NOW);
+        if (NSClassFromString(@"PSUIPrefsListController")) {
+            %init(OWHideSettings);
+        }
+    }
+}
+== old/Names.x
+%ctor {
+    if (!OWFeatureOn(@"search")) return;
+    NSString *bundle = NSBundle.mainBundle.bundleIdentifier;
+    if ([bundle isEqualToString:@"com.apple.springboard"]) {
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWNamesHeard,
+            kOWNamesAsk, NULL, CFNotificationSuspensionBehaviorCoalesce);
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 10 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+            OWNamesExport();
+        });
+    } else if ([bundle isEqualToString:@"com.apple.Spotlight"]) {
+        dlopen("/System/Library/PrivateFrameworks/SpringBoardHome.framework/SpringBoardHome", RTLD_NOW);
+        if (NSClassFromString(@"SBLeafIcon")) {
+            %init(OWNamesSearch);
+        }
+    }
+}
+== old/Notifications.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+    if (!OWFeatureOn(@"notifications")) return;
+    sCards = [NSHashTable weakObjectsHashTable];
+    sHints = [NSHashTable weakObjectsHashTable];
+    sCells = [NSHashTable weakObjectsHashTable];
+    dlopen("/System/Library/PrivateFrameworks/PlatterKit.framework/PlatterKit", RTLD_NOW);
+    %init(OWNotifications);
+    %init(OWRemoval);
+    Class edge = NSClassFromString(@"PLViewControllerEdgeAnimator");
+    SEL make = NSSelectorFromString(@"_newPropertyAnimator");
+    if ([edge instancesRespondToSelector:make])
+        MSHookMessageEx(edge, make, (IMP)OWEdgeAnimator, (IMP *)&sOldEdgeAnimator);
+    %init(OWHintGroup);
+    // после блокировки и разблокировки заново решаем, показывать ли надпись
+    notify_register_dispatch("com.apple.springboard.lockstate", &sLockToken, dispatch_get_main_queue(), ^(int t) {
+        dispatch_async(dispatch_get_main_queue(), ^{ OWHints(); });
+    });
+    notify_register_dispatch("com.apple.springboard.hasBlankedScreen", &sBlankToken, dispatch_get_main_queue(), ^(int t) {
+        if (OWBlanked()) {
+            OWLockedNow();
+            sBlanks++;
+        }
+        OWHints();
+    });
+    // «now» со временем превращается в «5m ago»
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [NSTimer scheduledTimerWithTimeInterval:30 repeats:YES block:^(NSTimer *timer) {
+            for (OW13Card *card in sCards.allObjects) if (card.window) [card refresh];
+        }];
+    });
+}
+== old/Phone.x
+%ctor {
+    if (!OWFeatureOn(@"phone")) return;
+    NSString *bundle = NSBundle.mainBundle.bundleIdentifier;
+    if ([bundle isEqualToString:@"com.apple.InCallService"]) {
+        OWSnapshotStart();
+        OWCallStart();
+        notify_register_check(kOWPhoneState, &sPhoneToken);
+        sPhoneFlags = 0;
+        OWInitCardGroups();
+        return;
+    }
+    // «Контакты» во время звонка открывает не само приложение, а служба показа ContactsUI (список, «Списки», карточка):
+    // без твика в ней остаётся оформление iOS 17.4.1
+    if ([bundle containsString:@"ContactsViewService"] || [NSProcessInfo.processInfo.processName isEqualToString:@"ContactsViewService"]) {
+        notify_register_check(kOWPhoneState, &sPhoneToken);
+        sPhoneFlags = 0;
+        OWInitCardGroups();
+        return;
+    }
+    BOOL contacts = [bundle isEqualToString:@"com.apple.MobileAddressBook"];
+    if (![bundle isEqualToString:@"com.apple.mobilephone"] && !contacts) return;
+    notify_register_check(kOWPhoneState, &sPhoneToken);
+    sPhoneFlags = 0;
+    OWPhoneMark(OWPhoneLoaded);
+    OWSnapshotStart();
+    %init(OWPhone);
+    if (!contacts && NSClassFromString(@"DialerController")) %init(OWPhoneKeypadIcon);
+    if (!contacts) %init(OWPhoneTabIcons);
+    if (!contacts) OWRecentsStart();
+    if (!contacts) %init(OWPhoneRecentsBar);
+    if (!contacts) %init(OWPhoneRecentsItems);
+    if (!contacts && NSClassFromString(@"MPRecentsTableViewController")) %init(OWRecentsNavFix);
+    OWInitCardGroups();
+}
+== old/Player.x
+%ctor {
+    // в Spotlight твик нужен только для поиска, в «Камере» и «Телефоне» — только для их файлов
+    if ([@[@"com.apple.Spotlight", @"com.apple.camera", @"com.apple.mobilephone", @"com.apple.InCallService"] containsObject:NSBundle.mainBundle.bundleIdentifier ?: @""]) return;
+    if (!OWFeatureOn(@"player")) return;
+    notify_register_check("com.local.oldwallpaper15.player", &sPlayerToken);
+    notify_register_check(kOWPickerSeen, &sPickerSeen);
+    if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) {
+        static int ask;
+        notify_register_dispatch(kOWPickerAsk, &ask, dispatch_get_main_queue(), ^(int token) { OWShowPicker(); });
+        %init(OWPickerHome);
+    }
+    if (NSClassFromString(@"CSAdjunctItemView")) %init(OWPlatter);
+    if (!NSClassFromString(@"MRULockscreenViewController")) return;
+    %init(OWPlayer);
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) OWPlayerMark(1, 0);
+}
+== old/Preview.x
+== old/Safari.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.mobilesafari"]) return;
+    if (!OWFeatureOn(@"safari")) return;
+    static OWSafariDump *target;
+    target = [OWSafariDump new];
+    [NSNotificationCenter.defaultCenter addObserverForName:UIWindowDidBecomeVisibleNotification object:nil
+        queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
+        UIWindow *window = note.object;
+        if (![window isKindOfClass:UIWindow.class]) return;
+        for (UIGestureRecognizer *gesture in window.gestureRecognizers)
+            if ([gesture.delegate isKindOfClass:OWSafariDump.class]) return;
+        UILongPressGestureRecognizer *held = [[UILongPressGestureRecognizer alloc] initWithTarget:target action:@selector(held:)];
+        held.numberOfTouchesRequired = 3;
+        held.minimumPressDuration = 1.0;
+        held.cancelsTouchesInView = NO;
+        held.delegate = target;
+        [window addGestureRecognizer:held];
+    }];
+    %init(OWSafariBackground);
+}
+== old/Search.x
+%ctor {
+    if (!OWFeatureOn(@"search")) return;
+    if ([NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) {
+        %init(OWSearchSpringBoard);
+        // в iOS 17 строка «Siri Suggestions» рисуется в самом SpringBoard
+        dlopen("/System/Library/PrivateFrameworks/SearchUI.framework/SearchUI", RTLD_NOW);
+        OWPinLog([NSString stringWithFormat:@"springboard: rowView=%d iconView=%d calImage=%d cardSection=%d",
+            NSClassFromString(@"SearchUIAppIconsRowView") != nil, NSClassFromString(@"SearchUIHomeScreenAppIconView") != nil,
+            NSClassFromString(@"SearchUICalendarIconImage") != nil, NSClassFromString(@"SearchUIAppIconCardSectionView") != nil]);
+        OWInitPins();
+        OWInitCalendar();
+        return;
+    }
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.Spotlight"]) return;
+    notify_register_check(kOWSearchState, &sSearchToken);
+    if ([NSUserDefaults.standardUserDefaults boolForKey:kOWSearchBroken]) {
+        // раньше это отключало поиск навсегда; теперь системный поиск остаётся на один запуск
+        [NSUserDefaults.standardUserDefaults setBool:NO forKey:kOWSearchBroken];
+        [NSUserDefaults.standardUserDefaults setInteger:0 forKey:kOWSearchPending];
+        [NSUserDefaults.standardUserDefaults synchronize];
+        OWSearchMark(OWSearchLoaded | OWSearchGaveUp);
+        return;
+    }
+    OWSearchMark(OWSearchLoaded);
+    if ([NSUserDefaults.standardUserDefaults integerForKey:kOWSearchPending] >= 2) {
+        OWSearchStep(@"gaveUpAfterCrashes");
+        [NSUserDefaults.standardUserDefaults setInteger:0 forKey:kOWSearchPending];
+        [NSUserDefaults.standardUserDefaults synchronize];
+        OWSearchMark(OWSearchGaveUp);
+        return;
+    }
+    OWSearchStep(@"launch");
+    OWSearchWrite(@"search: loaded, not opened yet");
+    for (NSString *name in @[@"SpotlightUIShared", @"SpotlightUI", @"SpotlightUIInternal"]) {
+        NSString *path = [NSString stringWithFormat:@"/System/Library/PrivateFrameworks/%@.framework/%@", name, name];
+        dlopen(path.fileSystemRepresentation, RTLD_NOW);
+    }
+    if (!NSClassFromString(@"SPUIUnifiedFieldViewController") || !NSClassFromString(@"SPUISearchHeader")
+        || !NSClassFromString(@"SPUINavigationController") || !NSClassFromString(@"SPUISearchViewController")
+        || !NSClassFromString(@"SPUITextField")) return;
+    OWSearchMark(OWSearchFieldClass | OWSearchHooked);
+    %init(OWSearch);
+    dlopen("/System/Library/PrivateFrameworks/SearchUI.framework/SearchUI", RTLD_NOW);
+    if (NSClassFromString(@"SearchUITableHeaderViewShared")) %init(OWSearchHeaders);
+    if (NSClassFromString(@"SPUITextField")) %init(OWSearchFieldMetrics);
+    if (NSClassFromString(@"SearchUICollectionViewLayout")) %init(OWSearchInset);
+    if (NSClassFromString(@"SearchUICollectionViewCell")) %init(OWSearchPlatter);
+    if (NSClassFromString(@"SearchUIBackgroundColorView")) %init(OWSearchPlateColor);
+    if (NSClassFromString(@"SearchUIAppIconUtilities")) %init(OWSearchIcons);
+    OWInitPins();
+    OWInitCalendar();
+}
+== old/Shade.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+    if (!OWFeatureOn(@"shade")) return;
+    dlopen("/System/Library/PrivateFrameworks/DoNotDisturb.framework/DoNotDisturb", RTLD_NOW);
+    %init(OWShade);
+    for (NSString *name in @[@"com.apple.springboard.lockstate", @"com.apple.springboard.hasBlankedScreen"])
+        CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWQuietScreen,
+            (__bridge CFStringRef)name, NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+}
+== old/SpringBoard.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+    %init(OWSpringBoard);
+    if (OWFeatureOn(@"home")) dispatch_async(dispatch_get_main_queue(), ^{
+        %init(OWPullDown);
+        if (NSClassFromString(@"SBSearchBackdropView")) %init(OWSearchMaterial);
+    });
+    // после загрузки всех твиков: этот перехват должен оказаться поверх чужого
+    if (OWFeatureOn(@"home")) dispatch_async(dispatch_get_main_queue(), ^{ %init(OWListInset); });
+    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWChanged,
+        CFSTR("com.local.oldwallpaper15/wallpaper"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWReportRequested,
+        CFSTR("com.local.oldwallpaper15/report"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(), NULL, OWIconsRequested,
+        CFSTR("com.local.oldwallpaper15/icons"), NULL, CFNotificationSuspensionBehaviorDeliverImmediately);
+    // В режиме энергосбережения перспектива выключается
+    [NSNotificationCenter.defaultCenter addObserverForName:NSProcessInfoPowerStateDidChangeNotification object:nil
+        queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *note) {
+            [NSNotificationCenter.defaultCenter postNotificationName:kOWUpdate object:nil];
+        }];
+    dispatch_async(dispatch_get_main_queue(), ^{
+        OWReload();
+        // следим за сменой светлого и тёмного оформления
+        NSTimer *styleTimer = [NSTimer scheduledTimerWithTimeInterval:3 repeats:YES block:^(NSTimer *timer) {
+            if (OWSystemDark() == sOWNight) return;
+            sOWNight = OWSystemDark();
+            OWChanged(NULL, NULL, NULL, NULL, NULL);
+        }];
+        styleTimer.tolerance = 1.5;
+    });
+}
+== old/StatusIcons.x
+%ctor {
+    if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+    if (!OWFeatureOn(@"status")) return;
+    %init(OWStatus);
+    dlopen("/System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI", RTLD_NOW);
+    if (NSClassFromString(@"STUIStatusBarIndicatorQuietModeItem")) %init(OWStatusSystem);
+}
+== old/Tweak.x
+--- Stills/Live use in Tweak.x
+12:static NSString *const kStillsDir = @"/var/jb/Library/OldWallpaper15/Stills";
+14:static NSString *const kLiveDir = @"/var/jb/Library/OldWallpaper15/Live";
+17:static NSString *const kSharedDir = @"/var/mobile/Library/OldWallpaper15";
+21:    return [kSharedDir stringByAppendingPathComponent:location == 1 ? @"Lock.jpg" : @"Home.jpg"];
+29:    if (OWDarkNow()) image = [UIImage imageWithContentsOfFile:[kSharedDir
+64:    UIImageView *v = OWFill(OWSibling(path, @"thumb") ?: path, frame);
+65:    NSString *dark = OWSibling(path, @"darkthumb") ?: OWSibling(path, @"dark");
+262:    NSString *name = preset[@"thumbnailImageName"] ?: preset[@"kSBUIMagicWallpaperThumbnailNameKey"];
+705:    BOOL ok = jpg && [NSFileManager.defaultManager createDirectoryAtPath:kSharedDir withIntermediateDirectories:YES
+716:        NSString *dark = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"LockDark.jpg" : @"HomeDark.jpg"];
+723:            NSString *path = [kSharedDir stringByAppendingPathComponent:pair[0]];
+727:        NSString *video = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"Lock.live" : @"Home.live"];
+731:        NSString *source = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"Lock.livesource" : @"Home.livesource"];
+734:        NSString *mark = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"Lock.bokeh" : @"Home.bokeh"];
+737:        NSString *tilt = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"Lock.perspective" : @"Home.perspective"];
+749:// Миниатюры «Dynamic / Stills / Live»: поля по 15 pt, три в ряд с шагом 8, пропорции экрана
+782:// ---------- Сетка: Dynamic / Stills / Live ----------
+803:    self.title = @[L(@"Dynamic", @"Динамические"), L(@"Stills", @"Снимки"), @"Live"][self.kind];
+808:    if (self.kind != 0) [found addObjectsFromArray:OWFiles(self.kind == 1 ? kStillsDir : kLiveDir)];
+1017:    // без пустой полосы над «Dynamic / Stills / Live»
+1106:    NSArray *names = @[L(@"Dynamic", @"Динамические"), L(@"Stills", @"Снимки"), @"Live"];
+1112:        NSString *first = i ? OWFiles(i == 1 ? kStillsDir : kLiveDir).firstObject : nil;
+1116:            if (i == 1 && OWDarkNow()) shown = OWSibling(first, @"darkthumb") ?: OWSibling(first, @"dark");
+1117:            tile = [UIImage imageWithContentsOfFile:shown ?: (OWSibling(first, @"thumb") ?: first)];
+1221:        toggle.on = [NSFileManager.defaultManager fileExistsAtPath:[kSharedDir stringByAppendingPathComponent:@"Dim"]];
+1243:        NSString *marker = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"Lock.bokeh" : @"Home.bokeh"];
+1254:        if (OWDarkNow() && [NSFileManager.defaultManager fileExistsAtPath:[kSharedDir stringByAppendingPathComponent:@"Dim"]]) {
+1275:    NSString *base = [kSharedDir stringByAppendingPathComponent:loc == 1 ? @"Lock" : @"Home"];
+1309:    NSString *path = [kSharedDir stringByAppendingPathComponent:@"Dim"];
+1310:    [NSFileManager.defaultManager createDirectoryAtPath:kSharedDir withIntermediateDirectories:YES attributes:nil error:nil];
+1335:        [NSFileManager.defaultManager removeItemAtPath:[kSharedDir stringByAppendingPathComponent:name] error:nil];
+1341:    NSString *path = [kSharedDir stringByAppendingPathComponent:@"status.txt"];
+1342:    [NSFileManager.defaultManager createDirectoryAtPath:kSharedDir withIntermediateDirectories:YES attributes:nil error:nil];
+--- externs and globals
+old/Diag.x:49:CFAbsoluteTime gOWNativeUntil = 0;
+old/Notifications.x:13:extern NSString *const OWQuietText;
+old/Shade.x:11:NSString *const OWQuietText = @"Calls and notifications will be silenced while your iPhone is locked.";
+--- OW functions defined (non-static) per file
+old/Appearance.x:17:static UIImage *OWThemeImage(BOOL dark) {
+old/Appearance.x:27:static void OWFindOptions(UIView *view, NSMutableArray *found) {
+old/Appearance.x:36:static void OWDressOptions(UIView *option) {
+old/Appearance.x:61:static BOOL OWUnwanted(id specifier) {
+old/Appearance.x:77:static BOOL OWIsGroup(id specifier) {
+old/Appearance.x:82:static void OWFilter(id specifiers) {
+old/Appearance.x:137:static UIFont *OWTimeFont(void) {
+old/Appearance.x:151:static void OWShiftOption(UIView *view) {
+old/Appearance.x:159:static void OWStyleOption(DBSDeviceAppearanceOptionView *view) {
+old/Appearance.x:207:static UIImage *OWSunImage(UIImage *current) {
+old/Appearance.x:255:static NSString *OWRootName(id specifier) {
+old/Appearance.x:261:static BOOL OWRootAbsent(id specifier) {
+old/Appearance.x:272:static void OWRootRename(id specifier) {
+old/Appearance.x:290:static UIImage *OWOldIcon(NSString *key) {
+old/Appearance.x:325:static NSString *OWIconKey(NSString *name) {
+old/Appearance.x:355:static UIImage *OWCellIcon(UITableViewCell *cell) {
+old/Camera.x:14:static void OWCameraMark(uint64_t flags) {
+old/Camera.x:21:NSString *OWCameraReport(void) {
+old/Diag.x:14:static UINavigationBarAppearance *OWShared(void) {
+old/Diag.x:24:static void OWPin(UINavigationBar *bar, UINavigationItem *item, BOOL root) {
+old/Diag.x:42:static BOOL OWIsPage(UIViewController *vc) {
+old/Diag.x:51:static BOOL OWEmbed(UIViewController *vc) {
+old/Effects.x:17:static int OWByLight(const void *a, const void *b) {
+old/Effects.x:22:static NSArray *OWColor(OWPixel p) { return @[@(p.r), @(p.g), @(p.b)]; }
+old/Effects.x:24:NSDictionary *OWBubbleSpec(UIImage *thumb, NSString *variant) {
+old/Effects.x:94:void OWSetPerspective(UIView *view, BOOL on, BOOL home) {
+old/Effects.x:141:static double OWRand(void) { return arc4random() / 4294967296.0; }
+old/Effects.x:146:static double OWFiltered(OWFilter *f, double value) {
+old/Effects.x:302:static SKAction *OWPause(NSTimeInterval time) { return [SKAction waitForDuration:time withRange:0.3]; }
+old/Effects.x:411:static UIColor *OWUIColor(NSArray *c, CGFloat alpha) {
+old/Effects.x:418:static NSDictionary *OWBokehData(NSDictionary *spec) {
+old/Effects.x:450:static BOOL OWWallpaperCovered(void) {
+old/Effects.x:567:BOOL OWMoviesBusy(void) {
+old/Effects.x:574:static AVPlayerItem *OWSilentItem(NSURL *url) {
+old/Effects.x:592:static void OWKeepMusic(void) {
+old/HideApps.x:10:static NSString *OWHidePath(NSString *name) { return [kOWHideDir stringByAppendingPathComponent:name]; }
+old/HideApps.x:12:static NSString *OWHideIconFile(NSString *identifier) {
+old/HideApps.x:17:static void OWHidePost(CFStringRef name) {
+old/HideApps.x:21:static id OWHideAsk(id target, NSString *name) {
+old/HideApps.x:27:static BOOL OWHideIs(id target, NSString *name) {
+old/HideApps.x:37:static void OWHideLoad(void) {
+old/HideApps.x:42:static id OWHideModel(void) {
+old/HideApps.x:47:static NSArray *OWHideLeafIcons(id model) {
+old/HideApps.x:54:static void OWHideExport(void) {
+old/HideApps.x:90:static void OWHideApply(void) {
+old/HideApps.x:111:static void OWPinSync(void) {
+old/HideApps.x:120:static void OWHideLaunch(NSString *wanted) {
+old/HideApps.x:144:static id OWFindCoverSheet(UIViewController *vc, Class cls, int depth) {
+old/HideApps.x:154:static void OWFindLongPress(UIView *view, NSMutableArray *out, int depth) {
+old/HideApps.x:162:static void OWWallPickerActivate(void) {
+old/HideApps.x:183:static void OWWallPickerOpen(void) {
+old/HideApps.x:208:static BOOL OWHideOpenGallery(UIWindowScene *scene) {
+old/HideApps.x:295:static UIImage *OWHideSmall(UIImage *image) {
+old/HideApps.x:391:static BOOL OWHideRussian(void) { return [NSLocale.preferredLanguages.firstObject hasPrefix:@"ru"]; }
+old/HideApps.x:392:static NSString *OWHideText(NSString *en, NSString *ru) { return OWHideRussian() ? ru : en; }
+old/HideApps.x:394:static id OWHideProperty(id specifier, NSString *key) {
+old/HideApps.x:406:static void OWWallStep(NSString *step) {
+old/HideApps.x:431:static NSString *OWWallRun(void) {
+old/HideApps.x:631:static NSArray *OWFeatureList(void) {
+old/HideApps.x:649:static void OWGuardStart(void) {
+old/HideApps.x:803:static void OWHideInsert(NSMutableArray *list) {
+old/Names.x:12:static NSString *OWNamesFile(void) { return [kOWNamesDir stringByAppendingPathComponent:@"Names.plist"]; }
+old/Names.x:16:static id OWNamesGet(id target, NSString *name) {
+old/Names.x:24:static void OWNamesExport(void) {
+old/Names.x:54:static NSString *OWNamesFor(NSString *identifier) {
+old/Notifications.x:70:static id OWGet(id target, NSString *name) {
+old/Notifications.x:77:static id OWRequest(UIView *view) {
+old/Notifications.x:83:static NSString *OWAppName(UIView *view) {
+old/Notifications.x:91:static NSString *OWAge(NSDate *date) {
+old/Notifications.x:106:static NSAttributedString *OWText(NSString *text, UIFont *font, UIColor *color) {
+old/Notifications.x:115:static NSString *OWRecipe(BOOL dark) { return dark ? @"plattersDark" : @"platters"; }
+old/Notifications.x:117:static UIView *OWPlatterMaterial(BOOL dark) {
+old/Notifications.x:319:static void OWPlace(UILabel *label, CGFloat baseline, CGFloat width, NSInteger lines) {
+old/Notifications.x:390:static void OWClampOne(UIView *view) {
+old/Notifications.x:393:static void OWClamp(UIView *view, NSInteger depth) {
+old/Notifications.x:399:static void OWDress(NCNotificationShortLookView *look) {
+old/Notifications.x:462:static void OWCellStyle(UIView *cell) {
+old/Notifications.x:557:static void OWCellGone(UIView *cell) {
+old/Notifications.x:568:static void OWCellsCheck(void) {
+old/Notifications.x:573:void OWRemoveStart(NSString *identifier) {
+old/Notifications.x:585:static BOOL OWViewLeaving(void) {
+old/Notifications.x:589:static void OWRemoving(id controller) {
+old/Notifications.x:600:static void *OWEdgeAnimator(id self, SEL _cmd) {
+old/Notifications.x:662:BOOL OWUILocked(void) {
+old/Notifications.x:682:static BOOL OWBlanked(void) {
+old/Notifications.x:689:static void OWLockedNow(void) {
+old/Notifications.x:694:BOOL OWReallyLocked(void) {
+old/Notifications.x:700:static void OWHint(UIView *hint) {
+old/Notifications.x:709:static void OWHints(void) {
+old/Notifications.x:752:static void OWCountViews(UIView *view, NSCountedSet *classes) {
+old/Notifications.x:759:NSString *OWNotificationsReport(void) {
+old/Phone.x:26:static void OWCallMark(uint64_t flag) {
+old/Phone.x:36:static void OWCardArm(void) {
+old/Phone.x:48:static void OWPhoneMark(uint64_t flag) {
+old/Phone.x:65:NSString *OWPhoneReport(void) {
+old/Phone.x:131:static long long OWRoundStyle(long long style) {
+old/Phone.x:189:static BOOL OWModernGroup(id group) {
+old/Phone.x:197:static NSArray *OWFilterGroups(NSArray *groups) {
+old/Phone.x:210:static BOOL OWPosterName(UIViewController *controller, int depth) {
+old/Phone.x:222:static BOOL OWPosterController(UIViewController *controller) {
+old/Phone.x:229:static void OWSectionLines(UITableView *table) {
+old/Phone.x:268:static void OWKillHeaderBackdrop(UIView *view, UIView *except, int depth) {
+old/Phone.x:287:static CGFloat OWContentBottom(UIView *root, UIView *view, int depth) {
+old/Phone.x:301:static void OWFlatAvatar(UIView *view, int depth) {
+old/Phone.x:336:static void OWCardFit(UITableView *tv) {
+old/Phone.x:479:static void OWInstallGroups(UIViewController *owner) {
+old/Phone.x:550:static UIImage *OWCallGlyph(long long type) {
+old/Phone.x:598:static UIImage *OWTabImage(NSString *name) {
+old/Phone.x:604:static void OWApplyTabIcons(UITabBarController *controller) {
+old/Phone.x:651:static void OWRecentsStart(void) {
+old/Phone.x:676:static NSString *OWColorText(UIColor *color, UITraitCollection *traits) {
+old/Phone.x:682:static void OWSnapshotView(UIView *view, NSInteger depth, NSMutableString *out) {
+old/Phone.x:720:static void OWSnapshotStart(void) {
+old/Phone.x:744:static UIImage *OWCallWallpaper(void) {
+old/Phone.x:766:static void OWCallHideGradients(UIView *root, UIView *keep, CGSize size, int depth) {
+old/Phone.x:780:static void OWCallBackdropView(UIView *root) {
+old/Phone.x:804:static void OWCallBackdrop(UIViewController *controller) {
+old/Phone.x:834:static void OWResolveBarActions(void) {
+old/Phone.x:885:static void OWCallStart(void) {
+old/Phone.x:919:static BOOL OWIsRecents(UIViewController *controller) {
+old/Phone.x:945:static void OWCollectActions(UIMenuElement *element, NSMutableArray *out) {
+old/Phone.x:950:static BOOL OWIsDoneItem(UIBarButtonItem *item) {
+old/Phone.x:961:static void OWFixBar(UINavigationItem *item) {
+old/Phone.x:1017:static void OWRecentsBar(UIViewController *controller) {
+old/Phone.x:1057:static id OWAsk(id target, NSString *name) {
+old/Phone.x:1062:static void OWRecentsItems(UIViewController *controller, BOOL editing) {
+old/Phone.x:1171:static BOOL OWIsFadeStrip(UIView *sub, UIView *root) {
+old/Phone.x:1175:static BOOL OWHideHeaderPart(UIView *view, int depth) {
+old/Phone.x:1189:static BOOL OWWhiteColor(UIColor *color) {
+old/Phone.x:1199:static void OWFixHeaderText(UIView *view, int depth) {
+old/Phone.x:1214:static BOOL OWInContactHeader(UIView *view) {
+old/Phone.x:1279:static void OWShrinkHeaderViews(UIView *view, NSMutableArray *avatars, UILabel **name, int depth) {
+old/Phone.x:1335:static BOOL OWPresentOldPhotoPicker(id header) {
+old/Phone.x:1400:static BOOL OWHidePlatter(UIView *button, UIView *view, int depth) {
+old/Phone.x:1413:static void OWTintBarLabels(UIView *view, int depth) {
+old/Phone.x:1434:static void OWCardSettle(UIView *view, int depth) {
+old/Phone.x:1450:static void OWCardBar(UIViewController *me) {
+old/Phone.x:1465:static void OWCardFlag(UIViewController *me, BOOL on) {
+old/Phone.x:1473:static void OWCardShowBackViews(UIView *view, CGFloat limit, int depth) {
+old/Phone.x:1486:static void OWCardShowBack(UIViewController *me) {
+old/Phone.x:1499:static void OWCardBack(UIViewController *me) {
+old/Phone.x:1562:static BOOL OWIsCardController(UIViewController *controller) {
+old/Phone.x:1667:static BOOL OWInCard(UIView *view) {
+old/Phone.x:1676:static void OWHideWideHairlines(UIView *view, UITableView *table, int depth) {
+old/Phone.x:1687:static void OWCardTable(UITableView *table) {
+old/Phone.x:1744:static BOOL OWHasPosterText(UIView *view, int depth) {
+old/Phone.x:1804:static void OWInitCardGroups(void) {
+old/Player.x:18:static void OWPlayerMark(uint64_t flags, CGFloat height) {
+old/Player.x:24:NSString *OWPlayerReport(void) {
+old/Player.x:45:static void *OWRemote(const char *name) {
+old/Player.x:55:static void OWCommand(int command) {
+old/Player.x:60:static UIImage *OWSymbol(NSString *name, CGFloat size) {
+old/Player.x:66:static UIImage *OWGlyph(NSString *name, CGFloat width, CGFloat height, NSString *spare) {
+old/Player.x:82:static NSString *OWClockText(double seconds) {
+old/Player.x:308:static id OWGetObject(id target, NSString *name) {
+old/Player.x:315:static UIImage *OWFindArtwork(UIView *view) {
+old/Player.x:416:static NSString *OWRouteText(id route, NSString *name) {
+old/Player.x:423:static BOOL OWRouteFlag(id route, NSString *name) {
+old/Player.x:428:static UIImage *OWRouteIcon(id route) {
+old/Player.x:450:static UIImage *OWCheckmark(void) {
+old/Player.x:682:static CABasicAnimation *OWSlideMove(CGFloat from, CGFloat to) {
+old/Player.x:694:static void OWSlideIn(UIView *view, UIView *host, CGRect window, CGFloat from) {
+old/Player.x:1284:static UIViewPropertyAnimator *OWPickerSpring(void) {
+old/Player.x:1439:static void OWShowPicker(void) {
+old/Player.x:1477:static BOOL OWSuggesting(UIView *view) {
+old/Player.x:1483:static void OWDressPlayer(UIViewController *controller) {
+old/Player.x:1534:static void OWRound(UIView *view) {
+old/Preview.x:14:static NSDictionary *OWIconState(void) {
+old/Preview.x:20:static NSDictionary *OWExported(void) {
+old/Preview.x:24:static UIImage *OWExportedImage(NSString *identifier) {
+old/Preview.x:31:NSString *OWItemIdentifier(id item) {
+old/Preview.x:52:NSString *OWIconSummary(void) {
+old/Preview.x:73:static NSString *OWAppName(NSString *identifier) {
+old/Preview.x:81:static UILabel *OWText(NSString *text, CGFloat size, UIFontWeight weight, CGRect frame) {
+old/Preview.x:91:static UIView *OWCalendarIcon(CGRect frame) {
+old/Preview.x:109:static UIView *OWAppIcon(NSString *identifier, CGRect frame) {
+old/Preview.x:128:static UIView *OWFolderIcon(NSDictionary *folder, CGRect frame) {
+old/Preview.x:152:static void OWPlaceItem(UIView *page, id item, NSInteger slot, CGRect frame, BOOL named) {
+old/Preview.x:182:static UIView *OWPageIn(UIView *box) {
+old/Preview.x:192:UIView *OWHomeOverlay(CGSize size) {
+old/Preview.x:259:static void OWSymbol(UIView *page, NSString *name, CGRect frame) {
+old/Preview.x:268:UIView *OWStatusOverlay(CGSize size, BOOL home) {
+old/Preview.x:293:void OWBarStyle(UIViewController *controller) {
+old/Safari.x:11:static UIImage *OWSafariWallpaper(BOOL dark) {
+old/Safari.x:24:static BOOL OWSafariDark(UIView *view) {
+old/Safari.x:30:static BOOL OWSafariScreenName(NSString *name) {
+old/Safari.x:37:static void OWSafariHide(UIView *root, UIView *keep, CGSize size, int depth) {
+old/Safari.x:49:static void OWSafariBackdrop(UIView *root) {
+old/Safari.x:81:static void OWSafariWalk(UIView *view, NSInteger depth, NSMutableString *out) {
+old/Search.x:36:static void OWSearchStep(NSString *step) {
+old/Search.x:49:static void OWSearchArm(void) {
+old/Search.x:63:static void OWSearchMark(uint64_t flag) {
+old/Search.x:70:NSString *OWSearchSummary(void) {
+old/Search.x:90:static id OWSearchGet(id target, NSString *name) {
+old/Search.x:96:static NSString *OWSearchBrief(id object) {
+old/Search.x:115:static UIView *OWSearchFindClass(UIView *view, NSString *name) {
+old/Search.x:124:static void OWSearchDump(UIView *view, NSInteger depth, NSMutableString *out) {
+old/Search.x:136:static void OWSearchWrite(NSString *text) {
+old/Search.x:141:static UIView *OWSearchView(id target, NSString *name) {
+old/Search.x:147:static void OWSearchReport(UIViewController *controller) {
+old/Search.x:163:static BOOL OWSearchLandscape(id header) {
+old/Search.x:174:static void OWSearchStyle(UIView *header) {
+old/Search.x:182:static void OWSearchRound(UIView *view) {
+old/Search.x:187:static void OWSearchMove(UIViewController *controller) {
+old/Search.x:360:static id OWHeaderGet(id target, NSString *name) {
+old/Search.x:366:static UIFont *OWHeaderFont(void) {
+old/Search.x:372:static void OWHeaderInsets(id label, CGFloat top, CGFloat bottom) {
+old/Search.x:384:static BOOL OWHeaderFontWalk(UIView *view, UIFont *font, int depth) {
+old/Search.x:398:static void OWHeaderRestyle(UIView *header) {
+old/Search.x:463:static BOOL OWFieldPlain(void) {
+old/Search.x:475:static UIImage *OWFieldMicImage(void) {
+old/Search.x:481:static CGRect OWFieldUIKitClear(id field, CGRect bounds) {
+old/Search.x:541:static UICollectionViewLayoutAttributes *OWInsetAttributes(UICollectionViewLayoutAttributes *attributes, UICollectionView *view) {
+old/Search.x:561:static UICollectionViewLayoutAttributes *OWFullWidthHeader(UICollectionViewLayoutAttributes *attributes, UICollectionView *view) {
+old/Search.x:603:static BOOL OWSearchSystemDark(UIView *plate) {
+old/Search.x:611:static void OWSearchPlateTheme(UIView *plate) {
+old/Search.x:697:static void OWPinLog(NSString *line) {
+old/Search.x:713:static NSArray *OWPinsList(void) {
+old/Search.x:726:static BOOL OWPinsQueryEmpty(UIView *view) {
+old/Search.x:740:static id OWPinResult(NSString *bundle) {
+old/Search.x:749:static id OWPinModel(NSString *bundle) {
+old/Search.x:758:static void OWPinLaunch(NSString *bundle) {
+old/Search.x:771:void OWPinLogPublic(NSString *line) {
+old/Search.x:791:static CGFloat OWPinStep(UIView *row) {
+old/Search.x:799:static void OWPinsApply(UIView *row, NSArray *pins) {
+old/Search.x:850:static void OWCalendarWalk(CALayer *layer, int depth) {
+old/Search.x:872:static void OWCalendarDescribeLayer(CALayer *layer, int depth, NSMutableString *out) {
+old/Search.x:881:static void OWCalendarDescribeView(UIView *view, int depth, NSMutableString *out) {
+old/Search.x:890:static void OWCalendarFix(UIView *view) {
+old/Search.x:933:static void OWPinSwap(id model, UIView *view) {
+old/Search.x:1066:static void OWInitCalendar(void) {
+old/Search.x:1070:static void OWInitPins(void) {
+old/Shade.x:35:static id OWAsk(id target, NSString *name) {
+old/Shade.x:42:static UILabel *OWLabel(NSString *text, CGFloat size, UIColor *color) {
+old/Shade.x:51:static UIVisualEffectView *OWMaterial(UIBlurEffectStyle style, CGFloat radius) {
+old/Shade.x:237:static UIView *OWFindView(UIView *view, Class wanted) {
+old/Shade.x:298:BOOL OWIsQuiet(id request) {
+old/Shade.x:303:static void OWSend(id target, NSString *name, id argument) {
+old/Shade.x:309:static BOOL OWHolds(id section, id request) {
+old/Shade.x:315:static void OWQuietOff(void) {
+old/Shade.x:328:static id OWAction(NSString *identifier, NSString *title) {
+old/Shade.x:335:static id OWQuietRequest(void) {
+old/Shade.x:367:static void OWQuietSync(BOOL refresh) {
+old/Shade.x:397:static void OWQuietRun(id action) {
+old/Shade.x:409:static void OWQuietState(BOOL quiet) {
+old/Shade.x:415:static BOOL OWActive(id state) {
+old/Shade.x:424:static void OWQuietWake(void) {
+old/Shade.x:452:static void OWQuietCleared(id requests) {
+old/Shade.x:464:static NSArray *OWWithoutQuiet(NSArray *requests) {
+old/Shade.x:476:static BOOL OWHasExtension(NSString *bundle, NSString *category) {
+old/Shade.x:496:static BOOL OWSystemExpands(id request) {
+old/Shade.x:506:static NSUInteger OWOlderCount(void) {
+old/Shade.x:517:static BOOL OWLeaving(UIView *view) {
+old/Shade.x:523:static CGFloat OWBottom(UIView *view, UIView *list) {
+old/Shade.x:538:void OWOlderHold(NSTimeInterval seconds) {
+old/Shade.x:542:BOOL OWOwnOlder(void) {
+old/Shade.x:546:static UIScrollView *OWPages(UIView *sheet) {
+old/Shade.x:551:static CGFloat OWPull(UIView *list) {
+old/Shade.x:559:static void OWOlderUpdate(void) {
+old/Shade.x:644:static NSString *OWChain(UIView *view) {
+old/Shade.x:654:static void OWOlderWatch(void) {
+old/Shade.x:673:static void OWOlderSoon(void) {
+old/Shade.x:683:NSString *OWShadeReport(void) {
+old/Shade.x:699:static void OWViewWindowWatch(void) {
+old/Shade.x:709:static void OWShowAbove(void (^show)(UIWindow *)) {
+old/Shade.x:729:static void OWExpand(UIAction *system, UIWindow *window, void (^show)(UIWindow *)) {
+old/Shade.x:746:static void OWViewAfterUnlock(NCNotificationGroupList *list, id request, UIAction *system, SEL ask) {
+old/SpringBoard.x:35:static BOOL OWSystemDark(void) { return UIScreen.mainScreen.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark; }
+old/SpringBoard.x:160:static CGFloat OWAngle(UIView *view) {
+old/SpringBoard.x:168:CGFloat OWSheetTurn(void) {
+old/SpringBoard.x:172:static void OWPlace(UIView *host, const void *key, NSInteger role) {
+old/SpringBoard.x:193:static void OWRefreshDate(UIView *view, NSInteger depth) {
+old/SpringBoard.x:204:static BOOL OWSideNow(UIView *sheet) {
+old/SpringBoard.x:215:static void OWAim(UIView *sheet) {
+old/SpringBoard.x:236:static void OWList(id sheet, NSString *action) {
+old/SpringBoard.x:248:static void OWWatchTurns(void) {
+old/SpringBoard.x:261:static BOOL OWIsCapture(UIView *view) {
+old/SpringBoard.x:272:static void OWCoverCaptures(UIView *view, NSInteger depth) {
+old/SpringBoard.x:303:static void OWCoverEffect(UIView *effect) {
+old/SpringBoard.x:326:static id OWSend(id target, NSString *name) {
+old/SpringBoard.x:331:static id OWSendObject(id target, NSString *name, id argument) {
+old/SpringBoard.x:339:static void OWCollect(id items, NSMutableArray *out, BOOL folders) {
+old/SpringBoard.x:362:static NSInteger OWExportIcons(NSDictionary *state) {
+old/SpringBoard.x:411:static void OWCopyIcons(BOOL force) {
+old/SpringBoard.x:426:static void OWDumpView(UIView *view, NSInteger depth, NSMutableString *out) {
+old/SpringBoard.x:439:static void OWWriteReport(void) {
+old/SpringBoard.x:475:static NSString *OWReadText(NSString *name) {
+old/SpringBoard.x:481:static void OWPublishCall(UIImage *image, NSString *key) {
+old/SpringBoard.x:505:static void OWPublishStyle(BOOL dark) {
+old/SpringBoard.x:512:static void OWWatchStyle(void) {
+old/SpringBoard.x:525:static void OWReload(void) {
+old/SpringBoard.x:578:static void OWWindowLaidOut(UIWindow *window) {
+old/SpringBoard.x:585:static void OWShow(BOOL lock) {
+old/SpringBoard.x:608:static void OWResetIdle(void) {
+old/SpringBoard.x:689:static void OWAddPress(UIView *view) {
+old/SpringBoard.x:707:static UIFont *OWGraded(UIFont *font) {
+old/SpringBoard.x:716:static UIImage *OWCalendarIcon(UIImage *mask) {
+old/SpringBoard.x:774:UIImage *OWCalendarIconPublic(UIImage *mask) {
+old/SpringBoard.x:781:static UIImage *OWOldIcon(id icon, id image) {
+old/SpringBoard.x:1092:static void OWCoverPage(UIView *effect) {
+old/SpringBoard.x:1182:static NSBundle *OWSearchMaterialBundle(void) {
+old/SpringBoard.x:1226:static void OWPatchPresenter(id presenter) {
+old/SpringBoard.x:1248:static NSString *OWPullReport(void) {
+old/SpringBoard.x:1254:static void OWPullClamp(UIView *root) {
+old/StatusIcons.x:13:static UIImage *OWStatusArt(NSString *name) {
+old/StatusIcons.x:20:static UIImage *OWStatusGlyph(NSString *name) {
+old/StatusIcons.x:38:static NSString *OWStatusName(id item, NSString *method, id update) {
+old/StatusIcons.x:45:static id OWStatusImage(id item, id update, id original) {
+old/StatusIcons.x:56:static id OWStatusIdentifier(NSString *kind, NSString *method) {
+old/StatusIcons.x:62:static NSUInteger OWStatusIndex(NSArray *placements, id identifier) {
+old/StatusIcons.x:70:static id OWMoonInward(id placements) {
+old/Tweak.x:20:static NSString *OWPreviewPath(NSInteger location) {
+old/Tweak.x:24:static BOOL OWDarkNow(void) { return UIScreen.mainScreen.traitCollection.userInterfaceStyle == UIUserInterfaceStyleDark; }
+old/Tweak.x:27:static UIImage *OWCurrent(NSInteger location) {
+old/Tweak.x:35:static NSArray *OWFiles(NSString *dir) {
+old/Tweak.x:46:static NSString *OWSibling(NSString *path, NSString *suffix) {
+old/Tweak.x:54:static UIImageView *OWFill(NSString *path, CGRect frame) {
+old/Tweak.x:63:static UIView *OWTile(NSString *path, CGRect frame) {
+old/Tweak.x:82:static void OWNotify(CFStringRef name) {
+old/Tweak.x:86:static void OWAlert(UIViewController *host, NSString *title, NSString *message) {
+old/Tweak.x:99:static UIImage *OWArt(NSInteger index, BOOL bubbles, CGSize size) {
+old/Tweak.x:122:static UILabel *OWLabel(NSString *text, UIFont *font, CGRect frame) {
+old/Tweak.x:133:static CGFloat OWClockFactor(void) {
+old/Tweak.x:145:static UIFont *OWWeightFont(CGFloat size, CGFloat weight) {
+old/Tweak.x:153:static UIFont *OWClockFont(CGFloat size) {
+old/Tweak.x:171:static UILabel *OWBaselineLabel(NSString *text, UIFont *font, CGFloat baseline, CGFloat width) {
+old/Tweak.x:180:static void OWAddClock(UIView *parent, CGFloat k) {
+old/Tweak.x:208:static UIView *OWOverlay(BOOL lock, CGSize size) {
+old/Tweak.x:227:static NSBundle *OWProcBundle(void) {
+old/Tweak.x:238:static NSArray *OWBokehPresets(void) {
+old/Tweak.x:261:static UIImage *OWBokehThumb(NSDictionary *preset) {
+old/Tweak.x:269:static UIImage *OWDynamicTile(void) {
+old/Tweak.x:281:static UIView *OWShowSettingHUD(UIView *host) {
+old/Tweak.x:747:static CGFloat OWGap(void) { return UIScreen.mainScreen.scale > 2 ? 9.0 : 8.5; }
+old/Tweak.x:750:static CGSize OWCanonicalSize(CGFloat width) {
+old/Tweak.x:758:static CGSize OWGridSize(CGFloat width) {
+old/Tweak.x:765:static void OWBorder(UIView *view) {
+old/Tweak.x:770:static void OWPresentPreview(UIViewController *host, UIImage *image) {
+old/Tweak.x:873:static UIImage *OWStack(NSArray *shots, CGSize size) {
+--- cross refs from Wall.x to other files
+old/HideApps.x:733:@interface OWTweakController : UITableViewController
+old/HideApps.x:736:@implementation OWTweakController
+old/HideApps.x:856:        OWTweakController *page = [OWTweakController new];
