@@ -98,7 +98,7 @@ static NSString *SB10IndicatorArt(id item, id update) {
 %end
 
 // ---------------------------------------------------------------- signal bars and Wi-Fi
-// iOS 10: 5 cellular bars (dots for the missing ones), Wi-Fi 0...3, all in one picture
+// iOS 10: 5 cellular bars (dots for the missing ones). Wi-Fi stays system (the code still handles it with wifi = YES but is not hooked)
 static UIImage *SB10SignalImage(UIView *view, BOOL wifi) {
     NSInteger active = ((NSInteger (*)(id, SEL))objc_msgSend)(view, @selector(numberOfActiveBars));
     NSInteger bars = ((NSInteger (*)(id, SEL))objc_msgSend)(view, @selector(numberOfBars));
@@ -128,21 +128,6 @@ static void SB10LayoutSignal(UIView *view, BOOL wifi) {
 - (void)layoutSubviews {
     %orig;
     SB10LayoutSignal((UIView *)self, NO);
-}
-- (void)_updateBars {
-    %orig;
-    [(UIView *)self invalidateIntrinsicContentSize];
-    [(UIView *)self setNeedsLayout];
-}
-%end
-%hook STUIStatusBarWifiSignalView
-- (CGSize)intrinsicContentSize {
-    UIImage *image = SB10SignalImage((UIView *)self, YES);
-    return image ? image.size : %orig;
-}
-- (void)layoutSubviews {
-    %orig;
-    SB10LayoutSignal((UIView *)self, YES);
 }
 - (void)_updateBars {
     %orig;
