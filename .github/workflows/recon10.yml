@@ -39,8 +39,8 @@ jobs:
           for A in 0x1a205bcc0 0x1a205c470; do
             ipsw dyld a2o "$D" $A > "$OUT/a2o-$A.txt" 2>&1
             cat "$OUT/a2o-$A.txt" >> "$GITHUB_STEP_SUMMARY"
-            OFF=$(grep -Eio 'offset[: ]+0x[0-9a-f]+' "$OUT/a2o-$A.txt" | grep -Eo '0x[0-9a-f]+' | head -1)
-            if [ -n "$OFF" ]; then xxd -s $((OFF)) -l 2400 -c 48 "$D" > "$OUT/table-$A.hex"; fi
+            OFF=$(grep -Eo 'hex=0x[0-9a-f]+' "$OUT/a2o-$A.txt" | grep -Eo '0x[0-9a-f]+' | head -1)
+            if [ -n "$OFF" ]; then xxd -s $((OFF)) -l 2400 -c 16 "$D" > "$OUT/table-$A.hex"; fi
           done
           ipsw dyld macho "$D" UIKit --loads > "$OUT/uikit-loads.txt" 2>&1
           ls -la "$OUT" >> "$GITHUB_STEP_SUMMARY"
