@@ -165,7 +165,7 @@ static void SB10LayoutBattery(UIView *view) {
     level = MAX(0.0, MIN(level, 1.0));
     NSInteger state = [view respondsToSelector:@selector(chargingState)] ? ((NSInteger (*)(id, SEL))objc_msgSend)(view, @selector(chargingState)) : 0;
     BOOL charging = state != 0;
-    UIColor *colour = objc_getAssociatedObject(view, kSB10Colour) ?: view.tintColor ?: UIColor.whiteColor;
+    UIColor *colour = objc_getAssociatedObject(view, kSB10Colour) ?: UIColor.whiteColor; // tintColor is the system blue here
     UIColor *fill = colour;
     if (charging) fill = [UIColor colorWithRed:0.30 green:0.85 blue:0.39 alpha:1];
     else if (level <= 0.2) fill = [UIColor colorWithRed:1.0 green:0.23 blue:0.19 alpha:1];
@@ -219,6 +219,17 @@ static void SB10LayoutBattery(UIView *view) {
 }
 %end
 %hook STUIStatusBarStaticBatteryView
+- (void)applyStyleAttributes:(id)attributes {
+    %orig;
+    UIColor *colour = nil;
+    for (NSString *key in @[@"imageTintColor", @"textColor"]) {
+        SEL selector = NSSelectorFromString(key);
+        if ([attributes respondsToSelector:selector]) colour = ((id (*)(id, SEL))objc_msgSend)(attributes, selector);
+        if (colour) break;
+    }
+    objc_setAssociatedObject(self, kSB10Colour, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    [(UIView *)self setNeedsLayout];
+}
 - (CGSize)intrinsicContentSize {
     UIImage *bg = SB10Art(@"Black_BatteryDrainingBG");
     return bg ? bg.size : %orig;
