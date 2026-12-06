@@ -158,6 +158,8 @@ static void SB10LayoutSignal(UIView *view, BOOL wifi) {
 static void SB10LayoutBattery(UIView *view) {
     UIImage *bg = SB10Art(@"Black_BatteryDrainingBG");
     UIImage *insides = SB10Art(@"Black_BatteryDrainingInsides");
+    static BOOL logged;
+    if (!logged) { logged = YES; B10Log(@"battery layout %@ bounds %@ art %d/%d subviews %lu", NSStringFromClass([view class]), NSStringFromCGRect(view.bounds), bg != nil, insides != nil, (unsigned long)view.subviews.count); }
     if (!bg || !insides) return;
     double level = [view respondsToSelector:@selector(chargePercent)] ? ((double (*)(id, SEL))objc_msgSend)(view, @selector(chargePercent)) : 1.0;
     level = MAX(0.0, MIN(level, 1.0));
@@ -203,6 +205,34 @@ static void SB10LayoutBattery(UIView *view) {
     %orig;
     SB10LayoutBattery((UIView *)self);
 }
+- (void)setChargePercent:(double)percent {
+    %orig;
+    SB10LayoutBattery((UIView *)self);
+}
+- (void)setChargingState:(NSInteger)state {
+    %orig;
+    SB10LayoutBattery((UIView *)self);
+}
+- (void)didAddSubview:(UIView *)subview {
+    %orig;
+    if (!SB10Ours(subview)) subview.hidden = YES;
+}
+%end
+%hook STUIStatusBarStaticBatteryView
+- (CGSize)intrinsicContentSize {
+    UIImage *bg = SB10Art(@"Black_BatteryDrainingBG");
+    return bg ? bg.size : %orig;
+}
+- (void)layoutSubviews {
+    %orig;
+    SB10LayoutBattery((UIView *)self);
+}
+- (void)didAddSubview:(UIView *)subview {
+    %orig;
+    if (!SB10Ours(subview)) subview.hidden = YES;
+}
+%end
+%hook STUIStatusBarBatteryView
 - (void)applyStyleAttributes:(id)attributes {
     %orig;
     UIColor *colour = nil;
