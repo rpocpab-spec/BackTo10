@@ -279,7 +279,7 @@ static UIFont *SB10Font(BOOL bold) {
 static const void *kSB10NetText = &kSB10NetText;
 
 static void SB10NetworkImage(UILabel *label, NSString *text) {
-    NSString *art = [text isEqualToString:@"LTE"] ? @"Black_DataTypeLTE" : [text isEqualToString:@"GPRS"] ? @"Black_DataTypeGPRS" : nil;
+    NSString *art = [text isEqualToString:@"LTE"] ? @"Black_DataTypeLTE" : [text isEqualToString:@"GPRS"] ? @"Black_DataTypeGPRS" : [text isEqualToString:@"VPN"] ? @"Black_VPN" : nil;
     UIImage *image = art ? SB10Art(art) : nil;
     objc_setAssociatedObject(label, kSB10NetText, image ? text : nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
     if (!image) return;
