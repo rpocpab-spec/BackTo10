@@ -1,0 +1,59 @@
+name: recon4
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  recon:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+      - name: Get dyld cache of iOS 17.4.1 (iPhone SE 2020)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone12,8 --version 17.4.1 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          ipsw extract --dyld --dyld-arch arm64e --remote "$URL" -o out
+          find out -type f | head -40
+          test -n "$(find out -name dyld_shared_cache_arm64e)"
+      - name: Dump
+        run: |
+          set -u
+          cd w
+          D=$(find "$PWD/out" -name dyld_shared_cache_arm64e | head -1)
+          OUT="$GITHUB_WORKSPACE/cc17"
+          mkdir -p "$OUT/headers" "$OUT/asm" "$OUT/lists" "$OUT/strings"
+          cp "$GITHUB_WORKSPACE/scripts/annotate.py" annotate.py
+          # list of the images of the cache
+          ipsw dyld info "$D" --dylibs > "$OUT/lists/dylibs-raw.txt" 2>&1 || true
+          grep -Eo '/System/[^ ]+' "$OUT/lists/dylibs-raw.txt" | sort -u > "$OUT/lists/dylibs.txt" || true
+          wc -l "$OUT/lists/dylibs.txt"
+          grep -E 'ControlCenter|FocusUI|DoNotDisturb|MediaControls|Module|SpringBoardUIServices|MediaPlayerUI|PlatterKit|MaterialKit|CoreMaterial' "$OUT/lists/dylibs.txt" > "$OUT/lists/cc-images.txt" || true
+          cat "$OUT/lists/cc-images.txt"
+          # class dumps
+          while read -r path; do
+            [ -n "$path" ] || continue
+            name=$(basename "$path")
+            ipsw class-dump "$D" "$path" > "$OUT/headers/$name.h" 2> "$OUT/headers/$name.err" || true
+            wc -l "$OUT/headers/$name.h"
+          done < "$OUT/lists/cc-images.txt"
+          # annotated disassembly and strings of the main frameworks
+          for path in /System/Library/PrivateFrameworks/ControlCenterUI.framework/ControlCenterUI /System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit; do
+            name=$(basename "$path")
+            ipsw dyld disass "$D" --image "$path" --cache "$PWD/dsc.a2s" --force 2> "$name.err" | python3 annotate.py "$D" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 > "$OUT/asm/$name.s" || true
+            wc -l "$OUT/asm/$name.s"
+            ipsw dyld macho "$D" "$path" --strings > "$OUT/strings/$name.strings.txt" 2>/dev/null || true
+          done
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@users.noreply.github.com
+          git add cc17
+          git commit -m "Recon iOS 17.4.1 Control Center [skip ci]" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Yg6CDsGejWSgWxTZE2YSk"
+          git push
