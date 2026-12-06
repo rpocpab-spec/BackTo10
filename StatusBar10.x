@@ -108,15 +108,20 @@ static UIImage *SB10SignalImage(UIView *view, BOOL wifi) {
     return SB10Art([NSString stringWithFormat:wifi ? @"Black_%ld_WifiBars" : @"Black_%ld_Bars", (long)index]);
 }
 
-static void SB10LayoutSignal(UIView *view, BOOL wifi) {
-    UIImage *image = SB10SignalImage(view, wifi);
+// No view is added and nothing is hidden (adding/hiding views inside the status bar is the suspect of the safe mode at unlock).
+// The original bars are made invisible by clear colours (the real colours are kept), and the picture of 10.3.3 is put
+// into the own layer of the signal view as its contents, centred.
+static const void *kSB10SignalActive = &kSB10SignalActive;
+static const void *kSB10SignalInactive = &kSB10SignalInactive;
+
+static void SB10ApplySignal(UIView *view) {
+    UIImage *image = SB10SignalImage(view, NO);
     if (!image) return;
-    UIImageView *iv = SB10ImageView(view, kSB10Tag);
-    iv.image = image;
-    UIColor *colour = [view respondsToSelector:@selector(activeColor)] ? ((id (*)(id, SEL))objc_msgSend)(view, @selector(activeColor)) : nil;
-    iv.tintColor = colour ?: view.tintColor;
-    iv.frame = CGRectMake(0, (view.bounds.size.height - image.size.height) / 2, image.size.width, image.size.height);
-    SB10HideOthers(view);
+    UIColor *colour = objc_getAssociatedObject(view, kSB10SignalActive) ?: UIColor.whiteColor;
+    UIImage *tinted = [image imageWithTintColor:colour renderingMode:UIImageRenderingModeAlwaysOriginal];
+    view.layer.contentsScale = image.scale;
+    view.layer.contentsGravity = kCAGravityCenter;
+    view.layer.contents = (__bridge id)tinted.CGImage;
 }
 
 %group SB10Signal
@@ -125,14 +130,26 @@ static void SB10LayoutSignal(UIView *view, BOOL wifi) {
     UIImage *image = SB10SignalImage((UIView *)self, NO);
     return image ? image.size : %orig;
 }
+- (void)setActiveColor:(UIColor *)colour {
+    if (colour && ![colour isEqual:UIColor.clearColor]) objc_setAssociatedObject(self, kSB10SignalActive, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    %orig(UIColor.clearColor);
+    SB10ApplySignal((UIView *)self);
+}
+- (void)setInactiveColor:(UIColor *)colour {
+    %orig(UIColor.clearColor);
+}
 - (void)layoutSubviews {
     %orig;
-    SB10LayoutSignal((UIView *)self, NO);
+    SB10ApplySignal((UIView *)self);
 }
 - (void)_updateBars {
     %orig;
     [(UIView *)self invalidateIntrinsicContentSize];
-    [(UIView *)self setNeedsLayout];
+    SB10ApplySignal((UIView *)self);
+}
+- (void)_updateActiveBars {
+    %orig;
+    SB10ApplySignal((UIView *)self);
 }
 %end
 %end
