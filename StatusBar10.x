@@ -11,7 +11,7 @@
 static NSString *const kSB10Dir = @"/var/jb/Library/BackTo10/Status";
 #define kSB10Tag 0xB10F
 #define kSB10ClipTag 0xB110
-#define kSB10BoltTag 0xB111
+#define kSB10BoltTag 0xB111 // end of our tag range
 static const void *kSB10Colour = &kSB10Colour;
 
 static UIImage *SB10Art(NSString *name) {
@@ -151,12 +151,11 @@ static void SB10LayoutSignal(UIView *view, BOOL wifi) {
 %end
 
 // ---------------------------------------------------------------- battery
-// iOS 10 battery: body picture (BG), fill picture (Insides) clipped to the charge, charging bolt on top.
+// iOS 10 battery: body picture (BG), fill picture (Insides) clipped to the charge; the charging bolt is a separate picture to the left of the body.
 // Fill area: x 2...42 px of 49, i.e. 1 pt to 21.5 pt.
 static void SB10LayoutBattery(UIView *view) {
     UIImage *bg = SB10Art(@"Black_BatteryDrainingBG");
     UIImage *insides = SB10Art(@"Black_BatteryDrainingInsides");
-    UIImage *bolt = SB10Art(@"Black_BatteryChargingAccessory");
     if (!bg || !insides) return;
     double level = [view respondsToSelector:@selector(chargePercent)] ? ((double (*)(id, SEL))objc_msgSend)(view, @selector(chargePercent)) : 1.0;
     level = MAX(0.0, MIN(level, 1.0));
@@ -189,11 +188,6 @@ static void SB10LayoutBattery(UIView *view) {
     inner.tintColor = fill;
     inner.frame = CGRectMake(-1, 0, size.width, size.height);
 
-    UIImageView *flash = SB10ImageView(view, kSB10BoltTag);
-    flash.image = bolt;
-    flash.tintColor = colour;
-    flash.hidden = !charging || !bolt;
-    if (bolt) flash.frame = CGRectMake(10.75 - bolt.size.width / 2, y + (size.height - bolt.size.height) / 2, bolt.size.width, bolt.size.height);
     SB10HideOthers(view);
 }
 
@@ -219,13 +213,93 @@ static void SB10LayoutBattery(UIView *view) {
     [(UIView *)self setNeedsLayout];
 }
 %end
-// the separate charging bolt of iOS 17 is not shown: the bolt is part of the battery picture
+// the charging bolt of iOS 17 is a separate view left of the battery: it shows the 10.3.3 bolt (outside the body)
 %hook STUIStatusBarBatteryItem
 - (id)applyUpdate:(id)update toDisplayItem:(id)item {
     id result = %orig;
-    UIView *bolt = ((id (*)(id, SEL))objc_msgSend)(self, @selector(chargingView));
-    bolt.alpha = 0;
+    UIImageView *bolt = ((id (*)(id, SEL))objc_msgSend)(self, @selector(chargingView));
+    UIImage *image = SB10Art(@"Black_BatteryChargingAccessory");
+    if (image && [bolt isKindOfClass:UIImageView.class]) bolt.image = image;
     return result;
+}
+%end
+%end
+
+// ---------------------------------------------------------------- fonts
+// 10.3.3 (UIForegroundStyleAttributes makeTextFontForStyle:): 12 pt on @2x, optical system font,
+// bold for the time (text style 3), regular for everything else.
+static UIFont *SB10Font(BOOL bold) {
+    SEL selector = NSSelectorFromString(bold ? @"_opticalBoldSystemFontOfSize:" : @"_opticalSystemFontOfSize:");
+    if ([UIFont respondsToSelector:selector]) return ((id (*)(id, SEL, CGFloat))objc_msgSend)(UIFont.class, selector, 12.0);
+    return [UIFont systemFontOfSize:12 weight:bold ? UIFontWeightBold : UIFontWeightRegular];
+}
+
+%group SB10Fonts
+%hook STUIStatusBarStyleAttributes
+- (id)font { return SB10Font(NO); }
+- (id)smallFont { return SB10Font(NO); }
+- (id)emphasizedFont { return SB10Font(YES); }
+- (id)fontForStyle:(NSInteger)style { return SB10Font(NO); }
+%end
+%hook STUIStatusBarVisualProvider_LegacyPhone
+- (id)clockFont { return SB10Font(YES); }
+- (id)timeFont { return SB10Font(YES); }
+%end
+%end
+
+// ---------------------------------------------------------------- lock
+// 10.3.3 lock: body 8 x 6 pt, shackle 6 x 7 pt above it
+%group SB10Lock
+%hook STUIStatusBarLockView
+- (CGSize)intrinsicContentSize {
+    return CGSizeMake(8, 13);
+}
+- (void)layoutSubviews {
+    %orig;
+    UIView *view = (UIView *)self;
+    UIImage *body = SB10Art(@"Black_LockBody");
+    UIImage *shackle = SB10Art(@"Black_LockShackle");
+    if (!body || !shackle) return;
+    UIColor *colour = view.tintColor;
+    UIImageView *bodyView = SB10ImageView(view, kSB10Tag);
+    bodyView.image = body;
+    bodyView.tintColor = colour;
+    bodyView.frame = CGRectMake(0, 7, body.size.width, body.size.height);
+    UIImageView *shackleView = SB10ImageView(view, kSB10ClipTag);
+    shackleView.image = shackle;
+    shackleView.tintColor = colour;
+    shackleView.frame = CGRectMake((body.size.width - shackle.size.width) / 2, 0, shackle.size.width, shackle.size.height);
+    SB10HideOthers(view);
+}
+%end
+%end
+
+// ---------------------------------------------------------------- network type
+// 10.3.3 draws LTE and GPRS as pictures (3G, 4G, E stay text)
+static const void *kSB10NetText = &kSB10NetText;
+
+static void SB10NetworkImage(UILabel *label, NSString *text) {
+    NSString *art = [text isEqualToString:@"LTE"] ? @"Black_DataTypeLTE" : [text isEqualToString:@"GPRS"] ? @"Black_DataTypeGPRS" : nil;
+    UIImage *image = art ? SB10Art(art) : nil;
+    objc_setAssociatedObject(label, kSB10NetText, image ? text : nil, OBJC_ASSOCIATION_COPY_NONATOMIC);
+    if (!image) return;
+    UIColor *colour = label.textColor ?: UIColor.whiteColor;
+    NSTextAttachment *attachment = [[NSTextAttachment alloc] init];
+    attachment.image = [image imageWithTintColor:colour renderingMode:UIImageRenderingModeAlwaysOriginal];
+    attachment.bounds = CGRectMake(0, (label.font.capHeight - image.size.height) / 2, image.size.width, image.size.height);
+    label.attributedText = [NSAttributedString attributedStringWithAttachment:attachment];
+}
+
+%group SB10Network
+%hook STUIStatusBarStringView
+- (void)setText:(NSString *)text {
+    %orig;
+    SB10NetworkImage((UILabel *)self, text);
+}
+- (void)applyStyleAttributes:(id)attributes {
+    %orig;
+    NSString *text = objc_getAssociatedObject(self, kSB10NetText);
+    if (text) SB10NetworkImage((UILabel *)self, text);
 }
 %end
 %end
@@ -235,4 +309,7 @@ void SB10Install(void) {
     if (NSClassFromString(@"STUIStatusBarIndicatorItem")) %init(SB10Indicators);
     if (NSClassFromString(@"STUIStatusBarCellularSignalView")) %init(SB10Signal);
     if (NSClassFromString(@"STUIStatusBarBatteryView")) %init(SB10Battery);
+    if (NSClassFromString(@"STUIStatusBarStyleAttributes")) %init(SB10Fonts);
+    if (NSClassFromString(@"STUIStatusBarLockView")) %init(SB10Lock);
+    if (NSClassFromString(@"STUIStatusBarStringView")) %init(SB10Network);
 }
