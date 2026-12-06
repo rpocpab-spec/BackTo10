@@ -1,6 +1,7 @@
 #import <UIKit/UIKit.h>
 #import <QuartzCore/QuartzCore.h>
 #import <objc/runtime.h>
+#import <objc/message.h>
 #include <dlfcn.h>
 #import "B10.h"
 
@@ -146,8 +147,9 @@ static void B10StyleButton(UIControl *button) {
         [button insertSubview:plate atIndex:0];
     }
     plate.frame = button.bounds;
-    plate.layer.cornerRadius = B10_CC_BUTTON_RADIUS;
-    button.layer.cornerRadius = B10_CC_BUTTON_RADIUS;
+    CGFloat radius = fabs(button.bounds.size.width - button.bounds.size.height) < 1 ? button.bounds.size.width / 2 : B10_CC_BUTTON_RADIUS;
+    plate.layer.cornerRadius = radius;
+    button.layer.cornerRadius = radius;
     [button sendSubviewToBack:plate];
     // the system plates (blur, selected fill) are replaced by ours
     for (UIView *sub in button.subviews) {
@@ -210,40 +212,60 @@ static void B10StyleButton(UIControl *button) {
 @interface CCUIContinuousSliderView : UIControl
 - (void)setAxis:(NSInteger)axis;
 - (NSInteger)axis;
+- (CGFloat)value;
+- (void)setValue:(CGFloat)value;
 @end
 @interface CCUIConnectivityModuleViewController : UIViewController
 @end
 
-static const CGFloat kB10Top = 8, kB10Bottom = 29, kB10Button = 60, kB10Row = 104, kB10Gap = 10;
+// Metrics of iOS 10.3.3 for a screen 667 pt high (CCUIControlCenterViewController _scrollviewContentMaxHeight 408,
+// CCUISystemControlsPageViewController stack margins 24 and spacing 27, CCUIControlCenterButton circle 52,
+// CCUIButtonLikeSectionSplitView and Night Shift 60, brightness content 28). 5 sections: 24 + 52 + 27 + 28 + 27 + 60 + 27 + 60 + 27 + 52 + 24 = 408.
+static const CGFloat kB10Top = 8, kB10Bottom = 29, kB10Panel = 408, kB10Inset = 24, kB10Gap = 27;
+static const CGFloat kB10Circle = 52, kB10Wide = 60, kB10Slider = 28, kB10Seam = 2;
+
+typedef struct { CGFloat cw, x0, ix, iw, r1, r2, r3, r4, r5; } B10Grid;
+static B10Grid B10GridFor(CGFloat width) {
+    B10Grid g;
+    g.cw = MIN(width - 34, 341);
+    g.x0 = (width - g.cw) / 2;
+    g.ix = g.x0 + kB10Inset;
+    g.iw = g.cw - 2 * kB10Inset;
+    g.r1 = kB10Top + kB10Inset;
+    g.r2 = g.r1 + kB10Circle + kB10Gap;
+    g.r3 = g.r2 + kB10Slider + kB10Gap;
+    g.r4 = g.r3 + kB10Wide + kB10Gap;
+    g.r5 = g.r4 + kB10Wide + kB10Gap;
+    return g;
+}
 
 static CGRect B10Slot(NSString *module, CGFloat width) {
     NSString *m = module.lowercaseString;
-    CGFloat cw = MIN(width - 2 * 17, 341), x0 = (width - cw) / 2;
-    CGFloat d = kB10Button, sp = (cw - 5 * d) / 4;
-    CGFloat r1 = kB10Top, r2 = kB10Top + kB10Row, r3 = kB10Top + 2 * kB10Row, r4 = kB10Top + 3 * kB10Row;
-    // the connectivity container also holds the AirDrop button in row 3; its touches in row 2 are passed on (pointInside below)
-    if ([m containsString:@"connectivity"]) return CGRectMake(x0, r1, cw, 2 * kB10Row + d);
-    if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"]) return CGRectMake(x0 + 3 * (d + sp), r1, d, d);
-    if ([m containsString:@"orientation"]) return CGRectMake(x0 + 4 * (d + sp), r1, d, d);
-    if ([m containsString:@"display"] || [m containsString:@"brightness"]) return CGRectMake(x0, r2, cw, d);
-    if ([m containsString:@"mirroring"] || [m containsString:@"airplay"]) return CGRectMake(x0 + (cw + kB10Gap) / 2, r3, (cw - kB10Gap) / 2, d);
+    B10Grid g = B10GridFor(width);
+    CGFloat d = kB10Circle, sp = (g.iw - 5 * d) / 4, half = (g.iw - kB10Seam) / 2;
+    // the connectivity container also holds the AirDrop button in row 3; touches between are passed on (pointInside below)
+    if ([m containsString:@"connectivity"]) return CGRectMake(g.ix, g.r1, g.iw, g.r3 + kB10Wide - g.r1);
+    if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"]) return CGRectMake(g.ix + 3 * (d + sp), g.r1, d, d);
+    if ([m containsString:@"orientation"]) return CGRectMake(g.ix + 4 * (d + sp), g.r1, d, d);
+    if ([m containsString:@"display"] || [m containsString:@"brightness"]) return CGRectMake(g.ix, g.r2, g.iw, kB10Slider);
+    if ([m containsString:@"mirroring"] || [m containsString:@"airplay"]) return CGRectMake(g.ix + half + kB10Seam, g.r3, half, kB10Wide);
     // page 2: now playing and volume
-    if ([m containsString:@"audio"]) return CGRectMake(width + x0, kB10Top + 262 + 12, cw, d);
-    if ([m containsString:@"mediacontrols"] || [m containsString:@"nowplaying"] || [m containsString:@"mediaremote"]) return CGRectMake(width + x0, kB10Top, cw, 262);
-    CGFloat w = (cw - 3 * kB10Gap) / 4;
+    CGFloat player = kB10Panel - 2 * kB10Inset - kB10Slider - kB10Gap;
+    if ([m containsString:@"audio"]) return CGRectMake(width + g.ix, g.r1 + player + kB10Gap, g.iw, kB10Slider);
+    if ([m containsString:@"mediacontrols"] || [m containsString:@"nowplaying"] || [m containsString:@"mediaremote"]) return CGRectMake(width + g.ix, g.r1, g.iw, player);
+    CGFloat sp5 = (g.iw - 4 * d) / 3;
     NSInteger index = -1;
     if ([m containsString:@"flashlight"]) index = 0;
     else if ([m containsString:@"timer"]) index = 1;
     else if ([m containsString:@"calculator"]) index = 2;
     else if ([m containsString:@"camera"]) index = 3;
-    if (index >= 0) return CGRectMake(x0 + index * (w + kB10Gap), r4, w, d);
+    if (index >= 0) return CGRectMake(g.ix + index * (d + sp5), g.r5, d, d);
     return CGRectZero;
 }
 
-static CGFloat B10PlatterRadius(NSString *module) {
-    NSString *m = module.lowercaseString;
-    if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"] || [m containsString:@"orientation"]) return kB10Button / 2;
-    return B10_CC_BUTTON_RADIUS;
+// circle buttons are circles, the wide ones keep the radius 13.5
+static CGFloat B10PlatterRadius(CGRect bounds) {
+    return fabs(bounds.size.width - bounds.size.height) < 1 ? bounds.size.width / 2 : B10_CC_BUTTON_RADIUS;
 }
 
 static void B10Platter(UIView *view, CGFloat radius, BOOL hide, int depth) {
@@ -259,14 +281,124 @@ static void B10Platter(UIView *view, CGFloat radius, BOOL hide, int depth) {
     for (UIView *sub in view.subviews) B10Platter(sub, radius, hide, depth + 1);
 }
 
-// The panel under the modules (blurred plate) and the hairlines between the rows, as in iOS 10.
-// They live in a view behind the collection view and move with its pages.
+// ---------------------------------------------------------------- captions and Night Shift
+static NSString *B10Text(NSString *key) {
+    BOOL ru = [[NSLocale preferredLanguages].firstObject hasPrefix:@"ru"];
+    if ([key isEqualToString:@"airdrop"]) return @"AirDrop";
+    if ([key isEqualToString:@"airplay"]) return ru ? @"Повтор экрана" : @"AirPlay Mirroring";
+    return @"Night Shift";
+}
+
+static const NSInteger kB10CaptionTag = 0xB10D, kB10NightTag = 0xB10E;
+
+static void B10Caption(UIView *view, NSString *text) {
+    UILabel *label = (UILabel *)[view viewWithTag:kB10CaptionTag];
+    if (!label) {
+        label = [UILabel new];
+        label.tag = kB10CaptionTag;
+        label.font = [UIFont systemFontOfSize:B10_CC_LABEL_FONT];
+        label.textAlignment = NSTextAlignmentCenter;
+        label.adjustsFontSizeToFitWidth = YES;
+        label.minimumScaleFactor = 0.7;
+        label.userInteractionEnabled = NO;
+        [view addSubview:label];
+    }
+    label.text = text;
+    label.hidden = NO;
+    label.alpha = 1;
+    label.textColor = [UIColor colorWithWhite:0.1 alpha:1.0];
+    label.frame = CGRectMake(4, view.bounds.size.height - 21, view.bounds.size.width - 8, 16);
+    [view bringSubviewToFront:label];
+}
+
+static id B10BlueLight(void) {
+    static id client;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        dlopen("/System/Library/PrivateFrameworks/CoreBrightness.framework/CoreBrightness", RTLD_NOW);
+        Class cls = NSClassFromString(@"CBBlueLightClient");
+        client = cls ? [[cls alloc] init] : nil;
+    });
+    return client;
+}
+
+static BOOL B10NightEnabled(void) {
+    id client = B10BlueLight();
+    SEL sel = NSSelectorFromString(@"getBlueLightStatus:");
+    if (!client || ![client respondsToSelector:sel]) return NO;
+    uint8_t status[256] = {0};
+    ((BOOL (*)(id, SEL, void *))objc_msgSend)(client, sel, status);
+    return status[1] != 0;   // CBBlueLightStatus: active, enabled, ...
+}
+
+static void B10NightPaint(UIControl *button, BOOL on) {
+    UIView *plate = [button viewWithTag:B10ButtonPlateTag];
+    UIColor *purple = [UIColor colorWithRed:0.345098 green:0.337255 blue:0.839216 alpha:1];
+    plate.backgroundColor = on ? purple : [UIColor colorWithWhite:0.0 alpha:0.1];
+    UIColor *ink = on ? [UIColor whiteColor] : [UIColor colorWithWhite:0.1 alpha:1.0];
+    B10Tint(button, ink);
+    UILabel *label = (UILabel *)[button viewWithTag:kB10CaptionTag];
+    label.textColor = ink;
+}
+
+static UIControl *B10NightButton(UIView *host) {
+    UIControl *button = (UIControl *)[host viewWithTag:kB10NightTag];
+    if (button) return button;
+    button = [UIControl new];
+    button.tag = kB10NightTag;
+    UIView *plate = [UIView new];
+    plate.tag = B10ButtonPlateTag;
+    plate.userInteractionEnabled = NO;
+    plate.layer.cornerRadius = B10_CC_BUTTON_RADIUS;
+    plate.layer.cornerCurve = kCACornerCurveCircular;
+    [button addSubview:plate];
+    UIImageView *glyph = [[UIImageView alloc] initWithImage:B10Glyph(@"Night")];
+    glyph.contentMode = UIViewContentModeScaleAspectFit;
+    glyph.tag = kB10NightTag + 1;
+    [button addSubview:glyph];
+    B10Caption(button, B10Text(@"night"));
+    __weak UIControl *weak = button;
+    [button addAction:[UIAction actionWithHandler:^(UIAction *action) {
+        id client = B10BlueLight();
+        BOOL on = !B10NightEnabled();
+        SEL sel = NSSelectorFromString(@"setEnabled:");
+        if (client && [client respondsToSelector:sel]) ((BOOL (*)(id, SEL, BOOL))objc_msgSend)(client, sel, on);
+        B10Log(@"Night Shift -> %d", on);
+        if (weak) B10NightPaint(weak, on);
+    }] forControlEvents:UIControlEventTouchUpInside];
+    [host addSubview:button];
+    return button;
+}
+
+// ---------------------------------------------------------------- panel, separators, darkening cut-out
+// The panel under the modules (blurred plate), hairlines between the sections and the Night Shift button live in views
+// next to the collection view and move with its pages.
+static void B10UpdateCutout(UIView *window, UIView *deck) {
+    UIView *dim = [window viewWithTag:B10_DIM_TAG];
+    if (!dim || !deck) return;
+    UIBezierPath *path = [UIBezierPath bezierPathWithRect:dim.bounds];
+    for (NSInteger page = 0; page < 2; page++) {
+        UIView *panel = [deck viewWithTag:100 + page];
+        if (!panel) continue;
+        CGRect rect = [dim convertRect:panel.bounds fromView:panel];
+        if (!CGRectIntersectsRect(rect, dim.bounds)) continue;
+        [path appendPath:[UIBezierPath bezierPathWithRoundedRect:rect cornerRadius:B10_CC_BUTTON_RADIUS]];
+    }
+    CAShapeLayer *mask = (CAShapeLayer *)dim.layer.mask;
+    if (![mask isKindOfClass:CAShapeLayer.class]) {
+        mask = [CAShapeLayer layer];
+        mask.fillRule = kCAFillRuleEvenOdd;
+        dim.layer.mask = mask;
+    }
+    mask.frame = dim.bounds;
+    mask.path = path.CGPath;
+}
+
 static void B10UpdateDeck(UIScrollView *scroll) {
     UIView *host = scroll.superview;
     CGFloat W = scroll.bounds.size.width;
     if (!host || W <= 0) return;
-    CGFloat cw = MIN(W - 34, 341), x0 = (W - cw) / 2;
-    CGFloat panelHeight = kB10Top + 3 * kB10Row + kB10Button + 8;
+    B10Grid g = B10GridFor(W);
     CGFloat hair = 1.0 / UIScreen.mainScreen.scale;
     UIView *deck = [host viewWithTag:B10_DIM_TAG + 2];
     if (!deck) {
@@ -281,7 +413,7 @@ static void B10UpdateDeck(UIScrollView *scroll) {
             panel.clipsToBounds = YES;
             [deck addSubview:panel];
         }
-        for (NSInteger i = 0; i < 4; i++) {
+        for (NSInteger i = 0; i < 5; i++) {
             UIView *line = [UIView new];
             line.tag = 200 + i;
             line.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.12];
@@ -291,12 +423,25 @@ static void B10UpdateDeck(UIScrollView *scroll) {
     }
     deck.frame = CGRectMake(scroll.frame.origin.x - scroll.contentOffset.x, scroll.frame.origin.y, 2 * W, scroll.bounds.size.height);
     for (NSInteger page = 0; page < 2; page++)
-        [deck viewWithTag:100 + page].frame = CGRectMake(page * W + x0 - 8, 0, cw + 16, panelHeight);
-    for (NSInteger i = 0; i < 3; i++) {
-        CGFloat y = kB10Top + kB10Button + (kB10Row - kB10Button) / 2 + i * kB10Row;
-        [deck viewWithTag:200 + i].frame = CGRectMake(x0 - 8, y, cw + 16, hair);
-    }
-    [deck viewWithTag:203].frame = CGRectMake(W + x0 - 8, kB10Top + 262 + 6, cw + 16, hair);
+        [deck viewWithTag:100 + page].frame = CGRectMake(page * W + g.x0, kB10Top, g.cw, kB10Panel);
+    // hairlines in the middle of the 27 pt gaps between the sections
+    CGFloat ys[4] = { g.r1 + kB10Circle, g.r2 + kB10Slider, g.r3 + kB10Wide, g.r4 + kB10Wide };
+    for (NSInteger i = 0; i < 4; i++)
+        [deck viewWithTag:200 + i].frame = CGRectMake(g.x0, ys[i] + kB10Gap / 2, g.cw, hair);
+    CGFloat player = kB10Panel - 2 * kB10Inset - kB10Slider - kB10Gap;
+    [deck viewWithTag:204].frame = CGRectMake(W + g.x0, g.r1 + player + kB10Gap / 2, g.cw, hair);
+    // Night Shift: the row 4 of the first page, above the collection view
+    UIControl *night = B10NightButton(host);
+    night.frame = CGRectMake(scroll.frame.origin.x - scroll.contentOffset.x + g.ix, scroll.frame.origin.y + g.r4, g.iw, kB10Wide);
+    UIView *plate = [night viewWithTag:B10ButtonPlateTag];
+    plate.frame = night.bounds;
+    UIView *glyph = [night viewWithTag:kB10NightTag + 1];
+    glyph.frame = CGRectMake((g.iw - 27) / 2, 6, 27, 27);
+    B10Caption(night, B10Text(@"night"));
+    [host bringSubviewToFront:night];
+    static CFAbsoluteTime last;
+    if (CFAbsoluteTimeGetCurrent() - last > 1.0) { last = CFAbsoluteTimeGetCurrent(); B10NightPaint(night, B10NightEnabled()); }
+    B10UpdateCutout(scroll.window, deck);
 }
 
 %group CC10Layout
@@ -316,7 +461,7 @@ static void B10UpdateDeck(UIScrollView *scroll) {
 }
 - (CGSize)intrinsicContentSize {
     CGSize size = %orig;
-    return CGSizeMake(2 * self.bounds.size.width, kB10Top + 3 * kB10Row + kB10Button + kB10Bottom);
+    return CGSizeMake(2 * self.bounds.size.width, kB10Top + kB10Panel + kB10Bottom);
 }
 // two pages: controls and player, with page dots
 - (void)layoutSubviews {
@@ -348,32 +493,125 @@ static void B10UpdateDeck(UIScrollView *scroll) {
 %hook CCUIContentModuleContainerView
 - (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
     if ([[[self moduleIdentifier] lowercaseString] containsString:@"connectivity"]) {
-        // the container is tall (it holds AirDrop): the brightness row between stays free
-        if (point.y > kB10Button + 4 && point.y < kB10Row * 2 - 4) return NO;
+        // the container is tall (it holds AirDrop in row 3): the rows between stay free for brightness
+        B10Grid g = B10GridFor(self.superview.bounds.size.width);
+        if (point.y > kB10Circle + 4 && point.y < g.r3 - g.r1 - 4) return NO;
     }
     return %orig;
 }
 - (void)layoutSubviews {
     %orig;
     NSString *module = [self moduleIdentifier] ?: @"";
-    B10Platter(self, B10PlatterRadius(module), [module.lowercaseString containsString:@"connectivity"], 0);
+    B10Platter(self, B10PlatterRadius(self.bounds), [module.lowercaseString containsString:@"connectivity"], 0);
+    if ([module.lowercaseString containsString:@"mirroring"] || [module.lowercaseString containsString:@"airplay"]) {
+        for (UIView *sub in self.subviews) if ([sub isKindOfClass:UILabel.class] && sub.tag != kB10CaptionTag) sub.hidden = YES;
+        B10Caption(self, B10Text(@"airplay"));
+    }
 }
 %end
 %end
 
-// horizontal sliders (iOS 10 brightness)
+// ---------------------------------------------------------------- brightness slider
+// iOS 10: a thin track with the small and the large sun at the ends and a round white knob
+// (ControlCenterGlyphLessBright 15 pt, ControlCenterGlyphMoreBright 21 pt, knob 27 pt).
+static const NSInteger kB10SliderTag = 0xB10C;
+
+static void B10StyleSlider(UIControl *slider) {
+    CGFloat W = slider.bounds.size.width, H = slider.bounds.size.height;
+    if (W <= 0 || H <= 0) return;
+    UIView *host = [slider viewWithTag:kB10SliderTag];
+    if (!host) {
+        host = [UIView new];
+        host.tag = kB10SliderTag;
+        host.userInteractionEnabled = NO;
+        CALayer *right = [CALayer layer], *left = [CALayer layer], *knob = [CALayer layer];
+        right.cornerRadius = left.cornerRadius = 1.5;
+        right.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2].CGColor;
+        left.backgroundColor = [UIColor colorWithWhite:0.3 alpha:1.0].CGColor;
+        knob.backgroundColor = [UIColor whiteColor].CGColor;
+        knob.cornerRadius = 13.5;
+        knob.shadowColor = [UIColor blackColor].CGColor;
+        knob.shadowOpacity = 0.3;
+        knob.shadowRadius = 2;
+        knob.shadowOffset = CGSizeMake(0, 1);
+        [host.layer addSublayer:right];
+        [host.layer addSublayer:left];
+        [host.layer addSublayer:knob];
+        UIImageView *less = [[UIImageView alloc] initWithImage:B10Glyph(@"LessBright")];
+        UIImageView *more = [[UIImageView alloc] initWithImage:B10Glyph(@"MoreBright")];
+        less.tag = 1; more.tag = 2;
+        less.tintColor = more.tintColor = [UIColor colorWithWhite:0.3 alpha:1.0];
+        [host addSubview:less];
+        [host addSubview:more];
+        [slider addSubview:host];
+    }
+    host.frame = slider.bounds;
+    for (UIView *sub in slider.subviews) if (sub != host) sub.alpha = 0;
+    slider.backgroundColor = nil;
+    slider.layer.cornerRadius = 0;
+    slider.layer.masksToBounds = NO;
+    CGFloat value = 0;
+    if ([slider respondsToSelector:@selector(value)]) value = ((CGFloat (*)(id, SEL))objc_msgSend)(slider, @selector(value));
+    value = MAX(0, MIN(1, value));
+    [host viewWithTag:1].frame = CGRectMake(0, (H - 15) / 2, 15, 15);
+    [host viewWithTag:2].frame = CGRectMake(W - 21, (H - 21) / 2, 21, 21);
+    CGFloat tx0 = 26, tw = MAX(1, W - 21 - 11 - tx0), ty = (H - 3) / 2, x = tx0 + value * tw;
+    [CATransaction begin];
+    [CATransaction setDisableActions:YES];
+    NSArray *layers = host.layer.sublayers;
+    ((CALayer *)layers[0]).frame = CGRectMake(x, ty, tx0 + tw - x, 3);
+    ((CALayer *)layers[1]).frame = CGRectMake(tx0, ty, x - tx0, 3);
+    ((CALayer *)layers[2]).frame = CGRectMake(x - 13.5, (H - 27) / 2, 27, 27);
+    [CATransaction commit];
+}
+
+// while the brightness slider is dragged the darkening is off (_adjustingBrightness in ControlCenterUI)
+static void B10Adjusting(UIView *slider, BOOL on) {
+    BOOL brightness = NO;
+    for (UIView *v = slider; v; v = v.superview) {
+        if ([v respondsToSelector:@selector(moduleIdentifier)]) {
+            NSString *m = [[(CCUIContentModuleContainerView *)v moduleIdentifier] lowercaseString];
+            brightness = [m containsString:@"display"] || [m containsString:@"brightness"];
+            break;
+        }
+    }
+    if (!brightness) return;
+    UIView *dim = [slider.window viewWithTag:B10_DIM_TAG];
+    if (!dim) return;
+    [UIView animateWithDuration:B10_CC_SLIDER_ANIM animations:^{
+        dim.backgroundColor = [UIColor colorWithWhite:0.0 alpha:on ? 0 : B10_CC_DIM];
+    }];
+}
+
 %group CC10Slider
 %hook CCUIContinuousSliderView
 - (void)layoutSubviews {
     if ([self axis] != 0) [self setAxis:0];
     %orig;
+    B10StyleSlider(self);
+}
+- (void)setValue:(CGFloat)value {
+    %orig;
+    B10StyleSlider(self);
+}
+- (void)touchesBegan:(NSSet *)touches withEvent:(UIEvent *)event {
+    %orig;
+    B10Adjusting(self, YES);
+}
+- (void)touchesEnded:(NSSet *)touches withEvent:(UIEvent *)event {
+    %orig;
+    B10Adjusting(self, NO);
+}
+- (void)touchesCancelled:(NSSet *)touches withEvent:(UIEvent *)event {
+    %orig;
+    B10Adjusting(self, NO);
 }
 %end
 %end
 
-// the three connectivity buttons of iOS 10 in one row, without labels
+// the connectivity buttons of iOS 10 in one row, without labels; AirDrop is a wide button with a caption
 static void B10HideLabels(UIView *view) {
-    if ([view isKindOfClass:UILabel.class]) view.hidden = YES;
+    if ([view isKindOfClass:UILabel.class] && view.tag != kB10CaptionTag) view.hidden = YES;
     for (UIView *sub in view.subviews) B10HideLabels(sub);
 }
 
@@ -381,14 +619,16 @@ static void B10HideLabels(UIView *view) {
 %hook CCUIConnectivityModuleViewController
 - (void)viewDidLayoutSubviews {
     %orig;
-    CGFloat d = kB10Button;
-    CGFloat sp = (self.view.bounds.size.width - 5 * d) / 4;
+    CGFloat d = kB10Circle, W = self.view.bounds.size.width;
+    CGFloat sp = (W - 5 * d) / 4, half = (W - kB10Seam) / 2;
+    B10Grid g = B10GridFor(375);
     NSArray *shown = @[@"airplaneButton", @"wifiButton", @"bluetoothButton"];
     NSArray *gone = @[@"cellularDataButton", @"hotspotButton"];
     UIView *airDrop = ((UIViewController *)[self valueForKey:@"airDropButton"]).view;
     airDrop.hidden = NO;
-    airDrop.frame = CGRectMake(0, 2 * kB10Row, d, d);
+    airDrop.frame = CGRectMake(0, g.r3 - g.r1, half, kB10Wide);
     B10HideLabels(airDrop);
+    B10Caption(airDrop, B10Text(@"airdrop"));
     for (NSUInteger i = 0; i < shown.count; i++) {
         UIViewController *button = [self valueForKey:shown[i]];
         UIView *view = button.view;
