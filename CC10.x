@@ -401,6 +401,39 @@ static void B10HideLabels(UIView *view) {
 %end
 %end
 
+// AirDrop button: one tap makes the iPhone visible to Everyone (iOS 16.2+ returns to Contacts Only after 10 minutes itself)
+@interface SFAirDropDiscoveryController : NSObject
+- (void)setDiscoverableMode:(NSInteger)mode;
+- (NSInteger)discoverableMode;
+@end
+
+static id B10DiscoveryController(id owner) {
+    unsigned int count = 0;
+    Ivar *ivars = class_copyIvarList([owner class], &count);
+    id found = nil;
+    Class wanted = NSClassFromString(@"SFAirDropDiscoveryController");
+    for (unsigned int i = 0; i < count && wanted; i++) {
+        const char *type = ivar_getTypeEncoding(ivars[i]);
+        if (!type || type[0] != '@') continue;
+        id value = object_getIvar(owner, ivars[i]);
+        if (value && [value isKindOfClass:wanted]) { found = value; break; }
+    }
+    free(ivars);
+    return found;
+}
+
+%group CC10AirDrop
+%hook CCUIConnectivityAirDropViewController
+- (void)buttonTapped:(id)sender {
+    id controller = B10DiscoveryController(self);
+    if (!controller || ![controller respondsToSelector:@selector(setDiscoverableMode:)]) { %orig; return; }
+    [controller setDiscoverableMode:2];
+    B10Log(@"AirDrop: Everyone");
+    if ([self respondsToSelector:@selector(viewDidLayoutSubviews)]) [(UIViewController *)self viewDidLayoutSubviews];
+}
+%end
+%end
+
 void CC10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit", RTLD_NOW);
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUI.framework/ControlCenterUI", RTLD_NOW);
@@ -411,4 +444,5 @@ void CC10Install(void) {
     %init(CC10Slider);
     dlopen("/System/Library/ControlCenter/Bundles/ConnectivityModule.bundle/ConnectivityModule", RTLD_NOW);
     if (NSClassFromString(@"CCUIConnectivityModuleViewController")) %init(CC10Connectivity);
+    if (NSClassFromString(@"CCUIConnectivityAirDropViewController")) %init(CC10AirDrop);
 }
