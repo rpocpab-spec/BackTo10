@@ -238,6 +238,46 @@ static void B10Platter(UIView *view, CGFloat radius, BOOL hide, int depth) {
     for (UIView *sub in view.subviews) B10Platter(sub, radius, hide, depth + 1);
 }
 
+// The panel under the modules (blurred plate) and the hairlines between the rows, as in iOS 10.
+// They live in a view behind the collection view and move with its pages.
+static void B10UpdateDeck(UIScrollView *scroll) {
+    UIView *host = scroll.superview;
+    CGFloat W = scroll.bounds.size.width;
+    if (!host || W <= 0) return;
+    CGFloat cw = MIN(W - 34, 341), x0 = (W - cw) / 2;
+    CGFloat panelHeight = kB10Top + 3 * kB10Row + kB10Button + 8;
+    CGFloat hair = 1.0 / UIScreen.mainScreen.scale;
+    UIView *deck = [host viewWithTag:B10_DIM_TAG + 2];
+    if (!deck) {
+        deck = [UIView new];
+        deck.tag = B10_DIM_TAG + 2;
+        deck.userInteractionEnabled = NO;
+        for (NSInteger page = 0; page < 2; page++) {
+            UIVisualEffectView *panel = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleDark]];
+            panel.tag = 100 + page;
+            panel.layer.cornerRadius = B10_CC_BUTTON_RADIUS;
+            panel.layer.cornerCurve = kCACornerCurveCircular;
+            panel.clipsToBounds = YES;
+            [deck addSubview:panel];
+        }
+        for (NSInteger i = 0; i < 4; i++) {
+            UIView *line = [UIView new];
+            line.tag = 200 + i;
+            line.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.2];
+            [deck addSubview:line];
+        }
+        [host insertSubview:deck belowSubview:scroll];
+    }
+    deck.frame = CGRectMake(scroll.frame.origin.x - scroll.contentOffset.x, scroll.frame.origin.y, 2 * W, scroll.bounds.size.height);
+    for (NSInteger page = 0; page < 2; page++)
+        [deck viewWithTag:100 + page].frame = CGRectMake(page * W + x0 - 8, 0, cw + 16, panelHeight);
+    for (NSInteger i = 0; i < 3; i++) {
+        CGFloat y = kB10Top + kB10Button + (kB10Row - kB10Button) / 2 + i * kB10Row;
+        [deck viewWithTag:200 + i].frame = CGRectMake(x0 - 8, y, cw + 16, hair);
+    }
+    [deck viewWithTag:203].frame = CGRectMake(W + x0 - 8, kB10Top + 262 + 6, cw + 16, hair);
+}
+
 %group CC10Layout
 %hook CCUIModuleCollectionView
 - (CGRect)frameForSubview:(UIView *)subview {
@@ -280,6 +320,7 @@ static void B10Platter(UIView *view, CGFloat radius, BOOL hide, int depth) {
     CGFloat page = self.bounds.size.width;
     dots.currentPage = page > 0 ? (NSInteger)lround(self.contentOffset.x / page) : 0;
     dots.frame = CGRectMake(CGRectGetMinX(self.frame), CGRectGetMaxY(self.frame) - 24, page, 20);
+    B10UpdateDeck(self);
 }
 %end
 
