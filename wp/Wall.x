@@ -351,6 +351,8 @@ static UIView *OWShowSettingHUD(UIView *host) {
 @property (nonatomic, assign) NSInteger hintTurn;
 @property (nonatomic, assign) BOOL hinted;
 @property (nonatomic, strong) UIView *settingHUD;    // плашка на время установки
+@property (nonatomic, strong) UIVisualEffectView *barView;  // нижняя панель как в iOS 10.3.3
+@property (nonatomic, strong) CALayer *barLine;
 @end
 
 @implementation OWPreviewController
@@ -410,14 +412,8 @@ static UIView *OWShowSettingHUD(UIView *host) {
 // Кнопки как в iOS 13.4.1 (SBSUIWallpaperPreviewView): овальные, на размытии, шрифт Subheadline bold
 - (UIButton *)pillWithAction:(SEL)action {
     UIButton *b = [UIButton buttonWithType:UIButtonTypeCustom];
-    b.clipsToBounds = YES;
-    b.layer.cornerCurve = kCACornerCurveContinuous;
-    UIVisualEffectView *blur = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleRegular]];
-    blur.userInteractionEnabled = NO;
-    blur.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
-    [b insertSubview:blur atIndex:0];
-    b.titleLabel.font = [UIFont fontWithDescriptor:[[UIFontDescriptor preferredFontDescriptorWithTextStyle:UIFontTextStyleSubheadline]
-        fontDescriptorWithSymbolicTraits:UIFontDescriptorTraitBold] size:0];
+    // iOS 10.3.3 (PLCropOverlayWallpaperBottomBar): кнопки без фона, текст 17 pt на тёмной панели
+    b.titleLabel.font = [UIFont systemFontOfSize:17];
     [b setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
     b.tintColor = UIColor.whiteColor;
     [b addTarget:self action:action forControlEvents:UIControlEventTouchUpInside];
@@ -426,6 +422,11 @@ static UIView *OWShowSettingHUD(UIView *host) {
 }
 
 - (void)addButtons {
+    self.barView = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleDark]];
+    self.barLine = [CALayer layer];
+    self.barLine.backgroundColor = [UIColor colorWithWhite:1 alpha:0.2].CGColor;
+    [self.barView.layer addSublayer:self.barLine];
+    [self.view addSubview:self.barView];
     self.cancelButton = [self pillWithAction:@selector(cancel)];
     [self.cancelButton setTitle:L(@"Cancel", @"Отменить") forState:UIControlStateNormal];
     self.setButton = [self pillWithAction:@selector(chooseLocation)];
@@ -552,24 +553,23 @@ static UIView *OWShowSettingHUD(UIView *host) {
 // по бокам 35 pt, снизу не ниже безопасной области и не ближе 35 pt к краю
 - (void)layoutButtons {
     CGSize box = self.view.bounds.size;
-    CGFloat height = MAX(self.setButton.titleLabel.font.pointSize * 1.8, 34);
-    CGFloat width = MAX(self.cancelButton.titleLabel.intrinsicContentSize.width,
-                        self.setButton.titleLabel.intrinsicContentSize.width) + height;
-    CGFloat bottom = MIN(CGRectGetMaxY(self.view.safeAreaLayoutGuide.layoutFrame), box.height - 35);
-    CGFloat y = bottom - height;
-    self.cancelButton.frame = CGRectMake(35, y, width, height);
-    self.setButton.frame = CGRectMake(box.width - 35 - width, y, width, height);
+    CGFloat inset = self.view.safeAreaInsets.bottom;
+    CGFloat height = 44;
+    CGFloat y = box.height - inset - height;
+    self.barView.frame = CGRectMake(0, y, box.width, height + inset);
+    self.barLine.frame = CGRectMake(0, 0, box.width, 0.5);
+    [self.view bringSubviewToFront:self.barView];
+    for (UIButton *b in @[self.cancelButton, self.setButton, self.liveButton ?: (id)NSNull.null, self.modeButton ?: (id)NSNull.null]) if ([b isKindOfClass:UIButton.class]) [self.view bringSubviewToFront:b];
+    CGFloat width = MAX(self.cancelButton.titleLabel.intrinsicContentSize.width, self.setButton.titleLabel.intrinsicContentSize.width) + 32;
+    self.cancelButton.frame = CGRectMake(0, y, width, height);
+    self.setButton.frame = CGRectMake(box.width - width, y, width, height);
     if (self.liveButton) {
-        // две круглые кнопки — с равными промежутками между «Cancel» и «Set»
         CGFloat gap = (self.setButton.frame.origin.x - CGRectGetMaxX(self.cancelButton.frame) - 2 * height) / 3;
         self.liveButton.frame = CGRectMake(CGRectGetMaxX(self.cancelButton.frame) + gap, y, height, height);
         self.modeButton.frame = CGRectMake(CGRectGetMaxX(self.liveButton.frame) + gap, y, height, height);
     } else {
         self.modeButton.frame = CGRectMake((box.width - height) / 2, y, height, height);
     }
-    for (UIButton *b in @[self.cancelButton, self.setButton]) b.layer.cornerRadius = height / 2;
-    self.liveButton.layer.cornerRadius = height / 2;
-    self.modeButton.layer.cornerRadius = height / 2;
 }
 
 - (void)viewDidLayoutSubviews {
