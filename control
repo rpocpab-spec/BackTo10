@@ -1,6 +1,6 @@
 Package: com.local.backto10
 Name: BackTo10
-Version: 0.0.3
+Version: 0.0.4
 Architecture: iphoneos-arm64
 Description: iOS 17.4.1 ÐºÐ°Ðº iOS 10.3.3: ÐÑÐ½ÐºÑ ÑÐ¿ÑÐ°Ð²Ð»ÐµÐ½Ð¸Ñ, Ð¾Ð±Ð¾Ð¸ Ð¸ Ð¾ÐºÐ½Ð¾ Ð¿ÑÐµÐ´Ð¿ÑÐ¾ÑÐ¼Ð¾ÑÑÐ° Ð¾Ð±Ð¾ÐµÐ²
 Maintainer: local
