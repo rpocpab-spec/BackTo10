@@ -355,8 +355,25 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 %end
 %end
 
+// отступы 10.3.3: между значками 6 (standardPadding), от края 6 (edgePadding)
+%group SB10Spacing
+%hook STUIStatusBarRegionAxisStackingLayout
+- (CGFloat)interspace {
+    return 6;
+}
+%end
+%hook STUIStatusBarVisualProvider_LegacyPhone
+- (UIEdgeInsets)edgeInsets {
+    UIEdgeInsets e = %orig;
+    e.left = 6;
+    e.right = 6;
+    return e;
+}
+%end
+%end
+
 // файл /var/jb/var/mobile/Library/BackTo10/off.txt: через пробел или с новой строки имена групп, которые надо отключить
-// (indicators signal battery fonts lock network). Нужен, чтобы находить причину вылета без пересборки.
+// (indicators signal battery fonts lock network spacing). Нужен, чтобы находить причину вылета без пересборки.
 static BOOL SB10Off(NSString *name) {
     NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/off.txt" encoding:NSUTF8StringEncoding error:nil];
     return [list rangeOfString:name].location != NSNotFound;
@@ -370,5 +387,5 @@ void SB10Install(void) {
     if (NSClassFromString(@"STUIStatusBarStyleAttributes") && !SB10Off(@"fonts")) %init(SB10Fonts);
     if (NSClassFromString(@"STUIStatusBarLockView") && !SB10Off(@"lock")) %init(SB10Lock);
     if (NSClassFromString(@"STUIStatusBarStringView") && !SB10Off(@"network")) %init(SB10Network);
-    // SB10Spacing выключен: подозрение на вылет в безопасный режим при открытии шторки
+    if (NSClassFromString(@"STUIStatusBarRegionAxisStackingLayout") && !SB10Off(@"spacing")) %init(SB10Spacing);
 }
