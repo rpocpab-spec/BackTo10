@@ -16,6 +16,8 @@ jobs:
           mkdir -p layout/Library/BackTo10/Control layout/Library/BackTo10/Wallpaper
           cp cc10/car/PrivateFrameworks_ControlCenterUI.framework/*.png layout/Library/BackTo10/Control/
           cp cc10/car/PrivateFrameworks_ControlCenterUIKit.framework/*.png layout/Library/BackTo10/Control/
+          mkdir -p layout/Library/BackTo10/Status
+          cp sb10/car/*.png layout/Library/BackTo10/Status/
           cp -R cc10/wall/Library/Wallpaper/. layout/Library/BackTo10/Wallpaper/
           # Stills in the layout of the picker: NN.ext and NN~thumb.jpg, numbered by the iOS 10 file order
           S=layout/Library/BackTo10/Stills; mkdir -p "$S"; n=0
@@ -28,16 +30,7 @@ jobs:
           ls "$S" | head -80
           # Live (motion) wallpapers: NN.jpg, NN.m4v, NN~thumb.jpg
           M=cc10/wall/Library/Wallpaper/Motion/iPhone; Lv=layout/Library/BackTo10/Live; mkdir -p "$Lv"; n=0
-          for f in $(ls "$M" | grep '\.m4v      - name: Build
-        run: |
-          export THEOS="$HOME/theos"
-          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
-          make package FINALPACKAGE=1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: BackTo10-deb
-          path: packages/*.deb
- | sort); do
+          for f in $(ls "$M" | grep '\.m4v$' | sort); do
             n=$((n+1)); p=$(printf '%02d' $n); base=${f%.m4v}
             cp "$M/$f" "$Lv/$p.m4v"
             cp "$M/$base-375w-667h@2x~iphone.jpg" "$Lv/$p.jpg"
