@@ -340,5 +340,5 @@ void SB10Install(void) {
     if (NSClassFromString(@"STUIStatusBarStyleAttributes")) %init(SB10Fonts);
     if (NSClassFromString(@"STUIStatusBarLockView")) %init(SB10Lock);
     if (NSClassFromString(@"STUIStatusBarStringView")) %init(SB10Network);
-    if (NSClassFromString(@"STUIStatusBarRegionAxisStackingLayout")) %init(SB10Spacing);
+    // SB10Spacing выключен: подозрение на вылет в безопасный режим при открытии шторки
 }
