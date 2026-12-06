@@ -317,7 +317,8 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 %hook STUIStatusBarVisualProvider_LegacyPhone
 - (void)setOnLockScreen:(BOOL)on {
     %orig;
-    id bar = [self respondsToSelector:@selector(statusBar)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(statusBar)) : nil;
+    id provider = (id)self;
+    id bar = [provider respondsToSelector:@selector(statusBar)] ? ((id (*)(id, SEL))objc_msgSend)(provider, @selector(statusBar)) : nil;
     if (bar) objc_setAssociatedObject(bar, kSB10OnLock, @(on), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 }
 %end
