@@ -120,7 +120,28 @@ static void SB10ApplySignal(UIView *view) {
     if (!logged) { logged = YES; B10Log(@"signal: first draw, image %d, bounds %@", image != nil, NSStringFromCGRect(view.bounds)); }
     if (!image) return;
     UIColor *colour = objc_getAssociatedObject(view, kSB10SignalActive) ?: UIColor.whiteColor;
-    UIImage *tinted = [image imageWithTintColor:colour renderingMode:UIImageRenderingModeAlwaysOriginal];
+    // CGImage of a template image is untinted (black), so the picture is rendered with the colour once and kept
+    static NSMutableDictionary *cache;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ cache = [NSMutableDictionary dictionary]; });
+    CGFloat r = 1, g = 1, bl = 1, al = 1;
+    [colour getRed:&r green:&g blue:&bl alpha:&al];
+    NSString *key = [NSString stringWithFormat:@"%p|%.3f|%.3f|%.3f|%.3f", image, r, g, bl, al];
+    UIImage *tinted = cache[key];
+    if (!tinted) {
+        UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+        format.scale = image.scale;
+        UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:image.size format:format];
+        tinted = [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
+            [colour setFill];
+            [[image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] drawInRect:CGRectMake(0, 0, image.size.width, image.size.height)];
+            CGContextSetBlendMode(ctx.CGContext, kCGBlendModeSourceIn);
+            CGContextFillRect(ctx.CGContext, CGRectMake(0, 0, image.size.width, image.size.height));
+        }];
+        if (tinted) cache[key] = tinted;
+    }
+    // do not touch the layer when it already shows this picture (this runs on every layout)
+    if (view.layer.contents == (__bridge id)tinted.CGImage) return;
     view.layer.contentsScale = image.scale;
     view.layer.contentsGravity = kCAGravityCenter;
     view.layer.contents = (__bridge id)tinted.CGImage;
