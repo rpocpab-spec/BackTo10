@@ -317,42 +317,27 @@ static void SB10ShackleUnlock(UIView *shackle) {
 }
 
 %group SB10Lock
+// BackTo13 never adds views to the status bar: it only swaps the picture the system asks for. Same here:
+// the lock already owns two image views (bodyView, shackleView) - only their pictures and frames are replaced.
 %hook STUIStatusBarLockView
-- (void)applyStyleAttributes:(id)attributes {
-    %orig;
-    UIColor *colour = [attributes respondsToSelector:@selector(imageTintColor)] ? ((id (*)(id, SEL))objc_msgSend)(attributes, @selector(imageTintColor)) : nil;
-    if (colour) objc_setAssociatedObject(self, kSB10LockColour, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-    [(UIView *)self setNeedsLayout];
-}
-- (void)animateUnlockWithCompletionBlock:(id)block {
-    %orig;
-    UIView *shackle = [(UIView *)self viewWithTag:kSB10ClipTag];
-    if (shackle) SB10ShackleUnlock(shackle);
-}
-- (void)resetLock {
-    %orig;
-    [[(UIView *)self viewWithTag:kSB10ClipTag].layer removeAnimationForKey:@"sb10unlock"];
-}
-- (CGSize)intrinsicContentSize {
-    return CGSizeMake(8, 12);
-}
 - (void)layoutSubviews {
     %orig;
-    UIView *view = (UIView *)self;
     UIImage *body = SB10Art(@"Black_LockBody");
     UIImage *shackle = SB10Art(@"Black_LockShackle");
     if (!body || !shackle) return;
-    UIColor *colour = objc_getAssociatedObject(self, kSB10LockColour) ?: UIColor.whiteColor;
-    UIImageView *bodyView = SB10ImageView(view, kSB10Tag);
-    bodyView.image = body;
-    bodyView.tintColor = colour;
-    bodyView.frame = CGRectMake(0, 6, 8, 6);
-    UIImageView *shackleView = SB10ImageView(view, kSB10ClipTag);
-    shackleView.image = shackle;
-    shackleView.tintColor = colour;
-    // while the spring runs the layer must not be moved
-    if (![shackleView.layer animationForKey:@"sb10unlock"]) shackleView.frame = kSB10ShackleFrame;
-    SB10HideOthers(view);
+    id bodyView = [self respondsToSelector:@selector(bodyView)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(bodyView)) : nil;
+    id shackleView = [self respondsToSelector:@selector(shackleView)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(shackleView)) : nil;
+    if ([bodyView isKindOfClass:UIImageView.class]) {
+        ((UIImageView *)bodyView).image = body;
+        if (![((UIImageView *)bodyView).layer.animationKeys count]) ((UIImageView *)bodyView).frame = CGRectMake(0, 6, 8, 6);
+    }
+    if ([shackleView isKindOfClass:UIImageView.class]) {
+        ((UIImageView *)shackleView).image = shackle;
+        if (![((UIImageView *)shackleView).layer.animationKeys count]) ((UIImageView *)shackleView).frame = kSB10ShackleFrame;
+    }
+}
+- (CGSize)intrinsicContentSize {
+    return CGSizeMake(8, 12);
 }
 %end
 %end
