@@ -1,0 +1,54 @@
+name: recon3
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  strings:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+
+      - name: Strings of the wallpaper preview and Control Center
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/cc10c"
+          mkdir -p "$OUT"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          P=/System/Library/PrivateFrameworks
+          ipsw dyld macho --help 2>&1 | head -40 > "$OUT/macho-help.txt"
+          for path in $P/PhotoLibrary.framework/PhotoLibrary $P/ControlCenterUI.framework/ControlCenterUI $P/ControlCenterUIKit.framework/ControlCenterUIKit /System/Library/PreferenceBundles/Wallpaper.bundle/Wallpaper; do
+            name=${path##*/}
+            ipsw dyld macho "$D" "$path" --strings > "$OUT/$name.strings.txt" 2> "$OUT/$name.err"
+            echo "$name: $(wc -l < "$OUT/$name.strings.txt") lines" >> "$GITHUB_STEP_SUMMARY"
+            [ -s "$OUT/$name.err" ] || rm -f "$OUT/$name.err"
+          done
+          ls -l "$OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add cc10c
+          git commit -m "recon3: strings [skip ci]" || true
+          git push || true
