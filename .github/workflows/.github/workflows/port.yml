@@ -1,0 +1,37 @@
+name: port
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  port:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy and rename
+        run: |
+          git clone --depth 1 https://github.com/rpocpab-spec/OldWallpaper15 old
+          rm -rf wp; mkdir -p wp
+          cp old/Tweak.x wp/Wall.x
+          for f in Diag.x SpringBoard.x Preview.x Effects.x Safari.x OW.h; do cp old/$f wp/$f; done
+          sed -i -e 's#com.local.oldwallpaper15#com.local.backto10#g' -e 's#OldWallpaper15#BackTo10#g' wp/*
+          R=wp/report.txt
+          : > $R
+          for f in old/*.x old/*.h old/*.m old/*.mm; do [ -f "$f" ] && echo "FILE $f $(wc -l < $f) lines" >> $R; done
+          echo "--- scripts" >> $R; ls old/scripts old/layout 2>/dev/null >> $R; cat old/scripts/wallpapers.sh >> $R 2>/dev/null
+          echo "--- ctors" >> $R
+          for f in old/*.x; do echo "== $f" >> $R; awk '/^%ctor/{p=1} p{print} p&&/^}/{p=0}' $f >> $R; done
+          echo "--- Stills/Live use in Tweak.x" >> $R
+          grep -n -E 'kStillsDir|kLiveDir|kSharedDir|Stills|Live/|\.m4v|thumb' old/Tweak.x | cut -c1-200 >> $R
+          echo "--- externs and globals" >> $R
+          grep -n -E '^(extern|[A-Za-z_]+ \*?g[A-Z][A-Za-z]+( =|;)|CFAbsoluteTime|NSString \*const)' old/*.x old/OW.h | cut -c1-200 >> $R
+          echo "--- OW functions defined (non-static) per file" >> $R
+          grep -n -E '^[A-Za-z_][A-Za-z_ \*]* \*?OW[A-Za-z]+\(.*\) *\{' old/*.x | cut -c1-200 >> $R
+          echo "--- cross refs from Wall.x to other files" >> $R
+          grep -n -E 'gOW|OWTweakController|OWEmbed|OWSettings' old/Tweak.x old/SpringBoard.x old/Preview.x old/Effects.x old/Safari.x old/HideApps.x | cut -c1-200 >> $R
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@users.noreply.github.com
+          git add wp
+          git commit -m "Port wallpaper files from OldWallpaper15 [skip ci]" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Yg6CDsGejWSgWxTZE2YSk"
+          git push
