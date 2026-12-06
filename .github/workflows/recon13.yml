@@ -46,6 +46,8 @@ jobs:
           MASK = 0xFFFFFFFFF
           f = open(D, 'rb')
           def rd(a, n):
+              if a < BASE or a > BASE + 0x40000000:
+                  return b''
               f.seek(a - BASE)
               return f.read(n)
           def cstr(a):
