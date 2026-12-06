@@ -56,7 +56,14 @@ jobs:
           $P/SpringBoardServices.framework/SpringBoardServices
           $P/MediaPlayerUI.framework/MediaPlayerUI
           $P/AirPlayUI.framework/AirPlayUI
-          $F/MediaPlayer.framework/MediaPlayer"
+          $F/MediaPlayer.framework/MediaPlayer
+          $F/PhotosUI.framework/PhotosUI
+          $P/PhotosUIPrivate.framework/PhotosUIPrivate
+          $P/PhotosUICore.framework/PhotosUICore
+          $P/Preferences.framework/Preferences
+          $P/PersistentConnection.framework/PersistentConnection
+          $P/UIKitCore.framework/UIKitCore
+          $F/UIKit.framework/UIKit"
           for path in $LIST; do
             name=${path##*/}
             ipsw class-dump "$D" "$path" > "$OUT/headers/$name.h" 2>"$OUT/headers/$name.err"
@@ -66,7 +73,7 @@ jobs:
           done
 
           # 2. Mach-O files on the disk (SpringBoard and Control Center bundles)
-          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/ControlCenter -type f 2>/dev/null | while IFS= read -r f; do
+          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/ControlCenter mnt/System/Library/PreferenceBundles mnt/Applications/Preferences.app -type f 2>/dev/null | while IFS= read -r f; do
             file -b "$f" | grep -q 'Mach-O' || continue
             name=$(basename "$f")
             ipsw class-dump "$f" > "$OUT/headers/disk-$name.h" 2>/dev/null
@@ -75,13 +82,13 @@ jobs:
           done
 
           # 3. all files related to Control Center
-          find mnt \( -ipath '*controlcenter*' -o -ipath '*CCUI*' -o -ipath '*MediaControls.framework*' -o -ipath '*SpringBoard.app/*ControlCenter*' -o -ipath '*SpringBoard.app/CC*' \) -type f 2>/dev/null > cc-files.txt
+          find mnt \( -ipath '*controlcenter*' -o -ipath '*CCUI*' -o -ipath '*MediaControls.framework*' -o -ipath '*SpringBoard.app/*ControlCenter*' -o -ipath '*SpringBoard.app/CC*' -ipath '*wallpaper*' -ipath '*PhotosUI*' -ipath '*Preferences.app*' \) -type f 2>/dev/null > cc-files.txt
           wc -l cc-files.txt
           while IFS= read -r f; do
             rel="${f#mnt/}"
             size=$(stat -f %z "$f")
             case "$f" in
-              *.png)
+              *.png|*.jpg|*.jpeg)
                 dim=$(sips -g pixelWidth -g pixelHeight "$f" 2>/dev/null | awk '/pixel/ {printf "%s ", $2}')
                 printf '%s\t%s\t%s\n' "$rel" "$size" "$dim";;
               *) printf '%s\t%s\n' "$rel" "$size";;
@@ -94,6 +101,7 @@ jobs:
             mkdir -p "$OUT/res/$(dirname "$rel")"
             case "$f" in
               *.png) sips -s format png "$f" --out "$OUT/res/$rel" >/dev/null 2>&1 || cp "$f" "$OUT/res/$rel";;
+              *.jpg|*.jpeg) cp "$f" "$OUT/res/$rel";;
               *.plist|*.strings|*.json|*.txt) [ "$(stat -f %z "$f")" -lt 300000 ] && cp "$f" "$OUT/res/$rel";;
             esac
           done < cc-files.txt
@@ -112,7 +120,7 @@ jobs:
                   seen.add(row); print(row)
           PY
           sed -i '' 's/^          //' car.py
-          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/PrivateFrameworks/ControlCenterUIKit.framework mnt/System/Library/PrivateFrameworks/ControlCenterUI.framework mnt/System/Library/PrivateFrameworks/MediaControls.framework mnt/System/Library/ControlCenter -name '*.car' 2>/dev/null | while IFS= read -r c; do
+          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/PrivateFrameworks/ControlCenterUIKit.framework mnt/System/Library/PrivateFrameworks/ControlCenterUI.framework mnt/System/Library/PrivateFrameworks/MediaControls.framework mnt/System/Library/ControlCenter mnt/System/Library/PrivateFrameworks/PhotosUIPrivate.framework mnt/System/Library/Frameworks/PhotosUI.framework mnt/Applications/Preferences.app mnt/System/Library/PreferenceBundles -name '*.car' 2>/dev/null | while IFS= read -r c; do
             xcrun assetutil --info "$c" 2>/dev/null | python3 car.py "${c#mnt}"
           done > "$OUT/lists/assets.txt"
 
