@@ -299,6 +299,7 @@ static const void *kSB10LockColour = &kSB10LockColour;
 // ---------------------------------------------------------------- network type
 // 10.3.3 draws LTE and GPRS as pictures (3G, 4G, E stay text)
 static const void *kSB10NetText = &kSB10NetText;
+static const void *kSB10OnLock = &kSB10OnLock;
 
 static void SB10NetworkImage(UILabel *label, NSString *text) {
     NSString *art = [text isEqualToString:@"LTE"] ? @"Black_DataTypeLTE" : [text isEqualToString:@"GPRS"] ? @"Black_DataTypeGPRS" : [text isEqualToString:@"VPN"] ? @"Black_VPN" : nil;
@@ -313,6 +314,13 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 }
 
 %group SB10Network
+%hook STUIStatusBarVisualProvider_LegacyPhone
+- (void)setOnLockScreen:(BOOL)on {
+    %orig;
+    id bar = [self respondsToSelector:@selector(statusBar)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(statusBar)) : nil;
+    if (bar) objc_setAssociatedObject(bar, kSB10OnLock, @(on), OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+}
+%end
 %hook STUIStatusBarStringView
 - (void)setText:(NSString *)text {
     // 10.3.3 пишет процент заряда без пробела: «44%»
@@ -332,6 +340,11 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
         && ![@[@"LTE", @"GPRS"] containsObject:text] && !objc_getAssociatedObject(self, kSB10NetText);
     CGAffineTransform shift = carrier ? CGAffineTransformMakeTranslation(0, -1.5) : CGAffineTransformIdentity;
     if (!CGAffineTransformEqualToTransform(label.transform, shift)) label.transform = shift;
+    // UIStatusBarLockScreenForegroundStyleAttributes (10.3.3): на экране блокировки шрифт 14 pt, обычный системный
+    Class barClass = NSClassFromString(@"STUIStatusBar");
+    UIView *bar = label;
+    while (bar && barClass && ![bar isKindOfClass:barClass]) bar = bar.superview;
+    if ([objc_getAssociatedObject(bar, kSB10OnLock) boolValue] && fabs(label.font.pointSize - 14) > 0.1) label.font = [UIFont systemFontOfSize:14];
 }
 - (void)applyStyleAttributes:(id)attributes {
     %orig;
