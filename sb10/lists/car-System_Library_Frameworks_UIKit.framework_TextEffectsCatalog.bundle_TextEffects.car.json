@@ -1,0 +1,236 @@
+[
+  {
+    "AssetStorageVersion" : "@(#)PROGRAM:distill  PROJECT:CoreThemeDefinition-289\n",
+    "Authoring Tool" : "@(#)PROGRAM:CoreThemeDefinition  PROJECT:CoreThemeDefinition-289\n",
+    "CoreUIVersion" : 432,
+    "DumpToolVersion" : 918.8,
+    "Key Format" : [
+      "kCRThemeScaleName",
+      "kCRThemeIdiomName",
+      "kCRThemeSubtypeName",
+      "kCRThemeDeploymentTargetName",
+      "kCRThemeGraphicsClassName",
+      "kCRThemeMemoryClassName",
+      "kCRThemeDisplayGamutName",
+      "kCRThemeDirectionName",
+      "kCRThemeSizeClassHorizontalName",
+      "kCRThemeSizeClassVerticalName",
+      "kCRThemeIdentifierName",
+      "kCRThemeElementName",
+      "kCRThemePartName",
+      "kCRThemeStateName",
+      "kCRThemeValueName",
+      "kCRThemeDimension1Name",
+      "kCRThemeDimension2Name"
+    ],
+    "MainVersion" : "@(#)PROGRAM:CoreUI  PROJECT:CoreUI-432.4\n",
+    "Platform" : "ios",
+    "SchemaVersion" : 2,
+    "StorageVersion" : 14,
+    "Thinning With CoreUI Version" : 432,
+    "ThinningParameters" : "carutil\/assetutil 432.400000, thinned <mode frk> <idiom 1> <subtype 569> <scale 2> <gamut 1> <graphics -1> <memory -1> <deployment -1> <removed none>",
+    "Timestamp" : 1500108983
+  },
+  {
+    "AssetType" : "Image Effect",
+    "Effect Definition" : {
+      "Color Fill" : {
+        "Color 1" : "r=0,g=122,b=255",
+        "Opacity" : "1.00"
+      },
+      "Mask Opacity" : {
+        "Opacity" : "0.40"
+      },
+      "Outer Glow" : {
+        "Blur Size" : "1",
+        "Color 1" : "r=0,g=122,b=255",
+        "Opacity" : "1.00",
+        "Parameter Spread" : "100"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitBoldTintStyle",
+    "NameIdentifier" : 4,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Image Effect",
+    "Effect Definition" : {
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "1.00"
+      },
+      "Inner Shadow" : {
+        "Blur Size" : "2",
+        "Color 1" : "r=0,g=0,b=0",
+        "Offset" : "1",
+        "Opacity" : "0.40"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitDieCutStyle",
+    "NameIdentifier" : 1,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Image Effect",
+    "Effect Definition" : {
+      "Bevel Emboss" : {
+        "Blur Size" : "1",
+        "Color 1" : "r=0,g=0,b=0",
+        "Color 2" : "r=255,g=255,b=255",
+        "Opacity" : "0.07",
+        "Opacity 2" : "1.00"
+      },
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "1.00"
+      },
+      "Inner Shadow" : {
+        "Blur Size" : "1",
+        "Color 1" : "r=0,g=0,b=0",
+        "Offset" : "1",
+        "Opacity" : "0.26"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitLightLetterpressStyle",
+    "NameIdentifier" : 2,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Image Effect",
+    "Effect Definition" : {
+      "Bevel Emboss" : {
+        "Blur Size" : "1",
+        "Color 1" : "r=0,g=0,b=0",
+        "Color 2" : "r=255,g=255,b=255",
+        "Opacity" : "0.24",
+        "Opacity 2" : "1.00",
+        "Soften Size" : "4"
+      },
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "1.00"
+      },
+      "Inner Glow" : {
+        "Blend Mode" : "Plus Darker",
+        "Blur Size" : "2",
+        "Color 1" : "r=128,g=128,b=128",
+        "Opacity" : "0.15"
+      },
+      "Inner Shadow" : {
+        "Blend Mode" : "Color Burn",
+        "Blur Size" : "2",
+        "Color 1" : "r=76,g=76,b=76",
+        "Offset" : "1",
+        "Opacity" : "0.55"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitNewLetterpressStyle",
+    "NameIdentifier" : 3,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Simplified Text Effect",
+    "Effect Definition" : {
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "1.00"
+      },
+      "Gradient Fill" : {
+        "Color 1" : "r=175,g=14,b=40",
+        "Color 2" : "r=208,g=17,b=47",
+        "Opacity" : "1.00"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitBoldTintStyle",
+    "NameIdentifier" : 4,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Simplified Text Effect",
+    "Effect Definition" : {
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "1.00"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitDieCutStyle",
+    "NameIdentifier" : 1,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Simplified Text Effect",
+    "Effect Definition" : {
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "0.90"
+      },
+      "Extra Shadow" : {
+        "Angle" : "0.00",
+        "Blur Size" : "3",
+        "Color 1" : "r=0,g=0,b=0",
+        "Offset" : "2",
+        "Opacity" : "0.15"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitLightLetterpressStyle",
+    "NameIdentifier" : 2,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  },
+  {
+    "AssetType" : "Simplified Text Effect",
+    "Effect Definition" : {
+      "Drop Shadow" : {
+        "Blur Size" : "0",
+        "Color 1" : "r=255,g=255,b=255",
+        "Offset" : "1",
+        "Opacity" : "1.00"
+      },
+      "Extra Shadow" : {
+        "Angle" : "0.15",
+        "Blur Size" : "3",
+        "Color 1" : "r=0,g=0,b=0",
+        "Offset" : "2",
+        "Opacity" : "0.15"
+      }
+    },
+    "Idiom" : "universal",
+    "Name" : "_UIKitNewLetterpressStyle",
+    "NameIdentifier" : 3,
+    "Scale" : 1,
+    "State" : "Normal",
+    "Value" : "Off"
+  }
+]
