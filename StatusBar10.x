@@ -35,9 +35,11 @@ static BOOL SB10Ours(UIView *view) {
 // the original drawing (bars, battery body ...) stays alive but invisible
 static void SB10HideOthers(UIView *view) {
     for (UIView *sub in view.subviews) if (!SB10Ours(sub)) sub.hidden = YES;
+    // CALayer.delegate is unretained and may dangle: never read it, compare with the layers of our own subviews instead
+    NSMutableSet *keep = [NSMutableSet set];
+    for (UIView *sub in view.subviews) if (SB10Ours(sub)) [keep addObject:[NSValue valueWithPointer:(__bridge const void *)sub.layer]];
     for (CALayer *layer in [view.layer.sublayers copy]) {
-        id owner = layer.delegate;
-        if ([owner isKindOfClass:UIView.class] && SB10Ours(owner)) continue;
+        if ([keep containsObject:[NSValue valueWithPointer:(__bridge const void *)layer]]) continue;
         layer.hidden = YES;
     }
 }
