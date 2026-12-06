@@ -428,6 +428,9 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
     UIEdgeInsets e = %orig;
     e.left = 6;
     e.right = 6;
+    // screenshot vs iOS 10: dots and Wi-Fi sit 2.5 px (1.4 pt) lower than on iOS 10 (centre 10.2 pt vs 11.5 pt in a 20 pt bar):
+    // lift the content by cutting the free height from below
+    e.bottom += 2.8;
     return e;
 }
 %end
