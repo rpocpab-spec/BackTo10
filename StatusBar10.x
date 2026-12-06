@@ -298,7 +298,17 @@ static const void *kSB10LockColour = &kSB10LockColour;
     if (!shackle) return;
     [UIView animateWithDuration:0.25 animations:^{
         shackle.transform = CGAffineTransformMakeTranslation(0, -2);
+    } completion:^(BOOL finished) {
+        // the lock must not stay open when the view is reused for the next lock
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.4 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+            shackle.transform = CGAffineTransformIdentity;
+        });
     }];
+}
+- (void)didMoveToWindow {
+    %orig;
+    UIView *view = (UIView *)self;
+    if (view.window) [view viewWithTag:kSB10ClipTag].transform = CGAffineTransformIdentity;
 }
 - (void)resetLock {
     %orig;
