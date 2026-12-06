@@ -1,0 +1,100 @@
+name: recon2
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cc10b:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+
+      - name: Preview buttons, wallpaper classes, layout code
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/cc10b"
+          mkdir -p "$OUT/headers" "$OUT/res" "$OUT/lists" "$OUT/asm"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          P=/System/Library/PrivateFrameworks
+          F=/System/Library/Frameworks
+
+          # image list of the cache
+          ipsw dyld info "$D" --dylibs 2>/dev/null | grep -iE 'photo|wallpaper|preferences|springboard|controlcenter|mediacontrols|airplay|uikit' > "$OUT/lists/dsc-images.txt"
+          wc -l "$OUT/lists/dsc-images.txt"
+
+          # class-dump: wallpaper preview and everything around it
+          LIST="$P/PhotoLibrary.framework/PhotoLibrary
+          $P/PhotosUIPrivate.framework/PhotosUIPrivate
+          $P/PhotoLibraryServices.framework/PhotoLibraryServices
+          /System/Library/PreferenceBundles/Wallpaper.bundle/Wallpaper
+          $P/WallpaperKit.framework/WallpaperKit
+          $P/SpringBoardUIServices.framework/SpringBoardUIServices
+          $P/PreferencesUI.framework/PreferencesUI
+          $P/MediaControls.framework/MediaControls
+          $P/MediaPlayerUI.framework/MediaPlayerUI
+          $P/ProceduralWallpaper.framework/ProceduralWallpaper
+          $F/UIKit.framework/UIKit"
+          for path in $LIST; do
+            name=${path##*/}
+            ipsw class-dump "$D" "$path" > "$OUT/headers/$name.h" 2>/dev/null
+            echo "$name: $(wc -l < "$OUT/headers/$name.h") lines" >> "$GITHUB_STEP_SUMMARY"
+            [ -s "$OUT/headers/$name.h" ] || rm -f "$OUT/headers/$name.h"
+          done
+          for f in mnt/System/Library/PreferenceBundles/Wallpaper.bundle/Wallpaper mnt/System/Library/ProceduralWallpaper/ProceduralWallpapers.bundle/ProceduralWallpapers; do
+            [ -f "$f" ] || continue
+            ipsw class-dump "$f" > "$OUT/headers/disk-${f##*/}.h" 2>/dev/null
+            echo "disk ${f##*/}: $(wc -l < "$OUT/headers/disk-${f##*/}.h") lines" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          # resources of the old Photo Library (wallpaper preview buttons live there)
+          find mnt \( -ipath '*PhotoLibrary*' -o -iname 'PLWallpaper*' -o -ipath '*PhotosUIPrivate*' -o -ipath '*PhotosUICore*' \) -type f 2>/dev/null | grep -vE '\.lproj/' > cc.txt
+          while IFS= read -r f; do
+            rel="${f#mnt/}"
+            case "$f" in
+              *.png)
+                dim=$(sips -g pixelWidth -g pixelHeight "$f" 2>/dev/null | awk '/pixel/ {printf "%s ", $2}')
+                printf '%s\t%s\t%s\n' "$rel" "$(stat -f %z "$f")" "$dim"
+                mkdir -p "$OUT/res/$(dirname "$rel")"
+                sips -s format png "$f" --out "$OUT/res/$rel" >/dev/null 2>&1 || cp "$f" "$OUT/res/$rel";;
+              *) printf '%s\t%s\n' "$rel" "$(stat -f %z "$f")";;
+            esac
+          done < cc.txt > "$OUT/lists/photolibrary-files.txt"
+
+          # full disassembly of the Control Center images
+          for path in $P/ControlCenterUI.framework/ControlCenterUI $P/ControlCenterUIKit.framework/ControlCenterUIKit $P/PhotoLibrary.framework/PhotoLibrary /System/Library/PreferenceBundles/Wallpaper.bundle/Wallpaper; do
+            name=${path##*/}
+            start=$(date +%s)
+            perl -e 'alarm shift; exec @ARGV' 1500 ipsw dyld disass "$D" --image "$path" --force 2> "$name.err" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 > "$OUT/asm/$name.s"
+            echo "disass $name: $(wc -l < "$OUT/asm/$name.s") lines, $(( $(date +%s) - start )) s" >> "$GITHUB_STEP_SUMMARY"
+            tail -3 "$name.err" >> "$GITHUB_STEP_SUMMARY"
+          done
+          gzip -f "$OUT"/asm/*.s
+          { echo '### cc10b'; echo '~~~'; du -sh "$OUT"/*; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add cc10b
+          git commit -m "recon2: iOS 10.3.3 preview buttons, wallpaper classes, layout code [skip ci]" || true
+          git push || true
