@@ -1,0 +1,5 @@
+total 3047072
+drwxr-xr-x  4 runner  staff        128 Jul 15  2017 .
+drwxr-xr-x  6 runner  staff        192 Jul 15  2017 ..
+-rw-r--r--  1 runner  staff  850509824 Jul 15  2017 dyld_shared_cache_arm64
+-rw-r--r--  1 runner  staff  709591040 Jul 15  2017 dyld_shared_cache_armv7s
