@@ -119,6 +119,24 @@ static void B10Tint(UIView *view, UIColor *colour) {
     for (UIView *sub in view.subviews) B10Tint(sub, colour);
 }
 
+// Selected colours of the settings of iOS 10.3.3 (selectedStateColor in ControlCenterUI): Wi-Fi and Bluetooth are
+// systemBlue, Airplane mode systemOrange, Do Not Disturb (0.345, 0.337, 0.839), orientation lock (1.0, 0.30, 0.19),
+// cellular data and hotspot systemGreen; everything else (flashlight, timer ...) is white.
+static UIColor *B10SelectedColour(UIView *view) {
+    for (UIResponder *r = view; r; r = r.nextResponder) {
+        if (![r isKindOfClass:UIViewController.class]) continue;
+        NSString *cls = NSStringFromClass([r class]).lowercaseString;
+        NSString *module = B10ModuleID((UIViewController *)r);
+        if ([cls containsString:@"airplane"]) return [UIColor systemOrangeColor];
+        if ([cls containsString:@"wifi"] || [cls containsString:@"bluetooth"]) return [UIColor systemBlueColor];
+        if ([cls containsString:@"cellular"] || [cls containsString:@"hotspot"]) return [UIColor systemGreenColor];
+        if ([module containsString:@"donotdisturb"] || [module containsString:@"focus"]) return [UIColor colorWithRed:0.345098 green:0.337255 blue:0.839216 alpha:1];
+        if ([module containsString:@"orientation"]) return [UIColor colorWithRed:1.0 green:0.30 blue:0.19 alpha:1];
+        if ([module length]) break;
+    }
+    return [UIColor whiteColor];
+}
+
 static void B10StyleButton(UIControl *button) {
     UIView *plate = [button viewWithTag:B10ButtonPlateTag];
     if (!plate) {
@@ -138,8 +156,11 @@ static void B10StyleButton(UIControl *button) {
         if ([name containsString:@"Material"] || [name containsString:@"Background"] || [name containsString:@"Platter"]) sub.alpha = 0;
     }
     BOOL selected = button.isSelected;
-    UIColor *fill = selected ? [UIColor whiteColor] : [UIColor colorWithWhite:1.0 alpha:0.25];
-    UIColor *glyph = selected ? [UIColor colorWithWhite:0.2 alpha:1.0] : [UIColor whiteColor];
+    // the panel of iOS 10 is light: a grey plate with a dark glyph; selected: the colour of the setting (white for the rest)
+    UIColor *chosen = B10SelectedColour(button);
+    BOOL white = [chosen isEqual:[UIColor whiteColor]];
+    UIColor *fill = selected ? chosen : [UIColor colorWithWhite:0.0 alpha:0.1];
+    UIColor *glyph = (selected && !white) ? [UIColor whiteColor] : [UIColor colorWithWhite:0.1 alpha:1.0];
     void (^apply)(void) = ^{
         plate.backgroundColor = fill;
         B10Tint(button, glyph);
@@ -253,7 +274,7 @@ static void B10UpdateDeck(UIScrollView *scroll) {
         deck.tag = B10_DIM_TAG + 2;
         deck.userInteractionEnabled = NO;
         for (NSInteger page = 0; page < 2; page++) {
-            UIVisualEffectView *panel = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleDark]];
+            UIVisualEffectView *panel = [[UIVisualEffectView alloc] initWithEffect:[UIBlurEffect effectWithStyle:UIBlurEffectStyleExtraLight]];
             panel.tag = 100 + page;
             panel.layer.cornerRadius = B10_CC_BUTTON_RADIUS;
             panel.layer.cornerCurve = kCACornerCurveCircular;
@@ -263,7 +284,7 @@ static void B10UpdateDeck(UIScrollView *scroll) {
         for (NSInteger i = 0; i < 4; i++) {
             UIView *line = [UIView new];
             line.tag = 200 + i;
-            line.backgroundColor = [UIColor colorWithWhite:1.0 alpha:0.2];
+            line.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.12];
             [deck addSubview:line];
         }
         [host insertSubview:deck belowSubview:scroll];
@@ -313,7 +334,7 @@ static void B10UpdateDeck(UIScrollView *scroll) {
         dots.tag = B10_DIM_TAG + 1;
         dots.numberOfPages = 2;
         dots.userInteractionEnabled = NO;
-        dots.pageIndicatorTintColor = [UIColor colorWithWhite:1 alpha:0.35];
+        dots.pageIndicatorTintColor = [UIColor colorWithWhite:1 alpha:0.4];
         dots.currentPageIndicatorTintColor = [UIColor whiteColor];
         [host addSubview:dots];
     }
