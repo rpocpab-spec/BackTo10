@@ -1,0 +1,95 @@
+name: recon8
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rootfs17:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+      - name: Get iOS 17.4.1 rootfs (iPhone SE 2020)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone12,8 --version 17.4.1 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -5
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+          ls mnt/System/Library/ControlCenter/Bundles | head -100
+      - name: Control Center bundles
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/cc17b"
+          mkdir -p "$OUT/bundles" "$OUT/headers"
+          B=mnt/System/Library/ControlCenter/Bundles
+          ls "$B" > "$OUT/bundles/list.txt"
+          for b in "$B"/*.bundle; do
+            n=$(basename "$b" .bundle)
+            plutil -p "$b/Info.plist" > "$OUT/bundles/$n.Info.txt" 2>&1
+            for p in "$b"/*.plist; do [ -f "$p" ] && plutil -p "$p" > "$OUT/bundles/$n.$(basename "$p").txt" 2>&1; done
+            exe=$(plutil -extract CFBundleExecutable raw "$b/Info.plist" 2>/dev/null)
+            [ -n "$exe" ] && ipsw class-dump "$b/$exe" > "$OUT/headers/$n.h" 2>/dev/null
+          done
+          for f in mnt/System/Library/PrivateFrameworks/ControlCenterServices.framework/*.plist mnt/System/Library/PrivateFrameworks/ControlCenterUI.framework/*.plist mnt/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/*.plist; do
+            [ -f "$f" ] && plutil -p "$f" > "$OUT/bundles/fw-$(basename "$f").txt" 2>&1
+          done
+          find mnt/System/Library -iname '*ControlCenter*' -maxdepth 4 > "$OUT/bundles/cc-paths.txt"
+          du -sh "$OUT"
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@users.noreply.github.com
+          git add cc17b
+          git commit -m "recon8: iOS 17.4.1 Control Center bundles [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+  dsc17:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+      - name: Get dyld cache of iOS 17.4.1
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone12,8 --version 17.4.1 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          ipsw extract --dyld --dyld-arch arm64e --remote "$URL" -o out
+          test -n "$(find out -name dyld_shared_cache_arm64e)"
+      - name: Find the class
+        run: |
+          set +e; set -u
+          cd w
+          D=$(find "$PWD/out" -name dyld_shared_cache_arm64e | head -1)
+          OUT="$GITHUB_WORKSPACE/cc17b"
+          mkdir -p "$OUT/headers" "$OUT/lists"
+          ipsw dyld info "$D" --dylibs 2>/dev/null | grep -Eo '/System/[^ ]+' | sort -u > "$OUT/lists/all-dylibs.txt"
+          grep -Ei 'sharing|airdrop|ControlCenter|ConnectivityModule|StatusBar|SystemStatus' "$OUT/lists/all-dylibs.txt" > "$OUT/lists/relevant.txt"
+          while read -r path; do
+            name=$(basename "$path")
+            ipsw class-dump "$D" "$path" > "w-$name.h" 2>/dev/null
+            if grep -q 'SFAirDropDiscoveryController' "w-$name.h"; then echo "$path" >> "$OUT/lists/airdrop-class-images.txt"; cp "w-$name.h" "$OUT/headers/$name.h"; fi
+          done < "$OUT/lists/relevant.txt"
+          cat "$OUT/lists/airdrop-class-images.txt"
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@users.noreply.github.com
+          git add cc17b
+          git commit -m "recon8: AirDrop class location [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
