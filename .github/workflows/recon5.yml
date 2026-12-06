@@ -1,0 +1,45 @@
+name: recon5
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  recon:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+      - name: Get dyld cache of iOS 17.4.1
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone12,8 --version 17.4.1 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          ipsw extract --dyld --dyld-arch arm64e --remote "$URL" -o out
+          test -n "$(find out -name dyld_shared_cache_arm64e)"
+      - name: AirDrop
+        run: |
+          set -u
+          cd w
+          D=$(find "$PWD/out" -name dyld_shared_cache_arm64e | head -1)
+          OUT="$GITHUB_WORKSPACE/cc17/airdrop"
+          mkdir -p "$OUT"
+          cp "$GITHUB_WORKSPACE/scripts/annotate.py" annotate.py
+          S=/System/Library/PrivateFrameworks/Sharing.framework/Sharing
+          M=/System/Library/ControlCenter/Bundles/ConnectivityModule.bundle/ConnectivityModule
+          ipsw class-dump "$D" "$S" > "$OUT/Sharing.h" 2> "$OUT/Sharing.err" || true
+          ipsw dyld macho "$D" "$S" --strings 2>/dev/null | grep -iE 'airdrop|discoverable|everyone|contactsonly|10min' | cut -c1-200 > "$OUT/Sharing.strings.txt" || true
+          ipsw dyld macho "$D" "$M" --strings 2>/dev/null | grep -iE 'airdrop|everyone|contacts|receiving|minute' | cut -c1-200 > "$OUT/ConnectivityModule.strings.txt" || true
+          ipsw dyld disass "$D" --image "$M" --cache "$PWD/dsc.a2s" --force 2> m.err | python3 annotate.py "$D" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 > "$OUT/ConnectivityModule.s" || true
+          wc -l "$OUT"/*
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email actions@users.noreply.github.com
+          git add cc17
+          git commit -m "Recon AirDrop iOS 17.4.1 [skip ci]" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Yg6CDsGejWSgWxTZE2YSk"
+          git push
