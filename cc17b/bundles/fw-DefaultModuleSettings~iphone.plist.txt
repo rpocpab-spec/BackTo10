@@ -1,0 +1,77 @@
+{
+  "com.apple.control-center.ConnectivityModule" => {
+    "size" => {
+      "height" => 2
+      "width" => 2
+    }
+  }
+  "com.apple.control-center.DisplayModule" => {
+    "landscape" => {
+      "size" => {
+        "height" => 3
+        "width" => 1
+      }
+    }
+    "portrait" => {
+      "size" => {
+        "height" => 2
+        "width" => 1
+      }
+    }
+  }
+  "com.apple.FocusUIModule" => {
+    "size" => {
+      "width" => 2
+    }
+  }
+  "com.apple.Home.ControlCenter" => {
+    "double-margin" => 1
+    "landscape" => {
+      "size" => {
+        "height" => 3
+        "width" => 2
+      }
+    }
+    "portrait" => {
+      "size" => {
+        "height" => 2
+        "width" => 4
+      }
+    }
+  }
+  "com.apple.mediaremote.controlcenter.audio" => {
+    "landscape" => {
+      "size" => {
+        "height" => 3
+        "width" => 1
+      }
+    }
+    "portrait" => {
+      "size" => {
+        "height" => 2
+        "width" => 1
+      }
+    }
+  }
+  "com.apple.mediaremote.controlcenter.nowplaying" => {
+    "size" => {
+      "height" => 2
+      "width" => 2
+    }
+  }
+  "com.apple.replaykit.AudioConferenceControlCenterModule" => {
+    "size" => {
+      "width" => 2
+    }
+  }
+  "com.apple.replaykit.VideoConferenceControlCenterModule" => {
+    "size" => {
+      "width" => 2
+    }
+  }
+  "com.apple.sharing.AskToAirDropControlCenterModule" => {
+    "size" => {
+      "width" => 4
+    }
+  }
+}

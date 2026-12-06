@@ -1,0 +1,42 @@
+{
+  "BuildMachineOSBuild" => "22A380019"
+  "CCUISettingsIconDescriptor" => {
+    "BackgroundColor" => {
+      "SystemColorName" => "systemGrayColor"
+    }
+    "ModuleImage" => {
+      "InternalSymbolName" => "rectangle.on.rectangle"
+      "SymbolWeight" => "medium"
+    }
+  }
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Screen Mirroring"
+  "CFBundleExecutable" => "AirPlayMirroringModule"
+  "CFBundleIdentifier" => "com.apple.mediaremote.controlcenter.airplaymirroring"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "AirPlayMirroringModule"
+  "CFBundlePackageType" => "BNDL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "17.4.1"
+  "DTSDKBuild" => "21E220"
+  "DTSDKName" => "iphoneos17.4.internal"
+  "DTXcode" => "1500"
+  "DTXcodeBuild" => "15E6079e"
+  "MinimumOSVersion" => "17.4"
+  "NSPrincipalClass" => "MPAVAirPlayMirroringModule"
+  "UIApplicationShowsViewsWhileLocked" => 1
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+}

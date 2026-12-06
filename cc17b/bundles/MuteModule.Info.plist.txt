@@ -1,0 +1,34 @@
+{
+  "BuildMachineOSBuild" => "22A380019"
+  "CCRequiredDeviceIncapabilities" => [
+    0 => "ringer-switch"
+  ]
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleExecutable" => "MuteModule"
+  "CFBundleIdentifier" => "com.apple.control-center.MuteModule"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "MuteModule"
+  "CFBundlePackageType" => "BNDL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "17.4.1"
+  "DTSDKBuild" => "21E220"
+  "DTSDKName" => "iphoneos17.4.internal"
+  "DTXcode" => "1500"
+  "DTXcodeBuild" => "15E6079e"
+  "MinimumOSVersion" => "17.4"
+  "NSPrincipalClass" => "CCUIMuteModule"
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+}

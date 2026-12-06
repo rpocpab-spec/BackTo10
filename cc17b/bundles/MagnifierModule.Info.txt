@@ -1,0 +1,33 @@
+{
+  "BuildMachineOSBuild" => "22A380019"
+  "CCLaunchApplicationIdentifier" => "com.apple.Magnifier"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Magnifier"
+  "CFBundleExecutable" => "MagnifierModule"
+  "CFBundleIdentifier" => "com.apple.control-center.MagnifierModule"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "MagnifierModule"
+  "CFBundlePackageType" => "BNDL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => ""
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "17.4.1"
+  "DTSDKBuild" => "21E220"
+  "DTSDKName" => "iphoneos17.4.internal"
+  "DTXcode" => "1500"
+  "DTXcodeBuild" => "15E6079e"
+  "MinimumOSVersion" => "17.4"
+  "NSPrincipalClass" => "CCUIAppLauncherModule"
+  "UIDeviceFamily" => [
+    0 => 1
+    1 => 2
+  ]
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+}

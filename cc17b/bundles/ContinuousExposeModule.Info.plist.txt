@@ -1,0 +1,41 @@
+{
+  "BuildMachineOSBuild" => "22A380019"
+  "CCUISettingsIconDescriptor" => {
+    "BackgroundColor" => {
+      "SystemColorName" => "systemBlueColor"
+    }
+    "ModuleImage" => {
+      "InternalSymbolName" => "squares.leading.rectangle"
+      "SymbolWeight" => "medium"
+    }
+  }
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleExecutable" => "ContinuousExposeModule"
+  "CFBundleIdentifier" => "com.apple.springboard.ContinuousExposeModule"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "ContinuousExposeModule"
+  "CFBundlePackageType" => "BNDL"
+  "CFBundleShortVersionString" => "1.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "1"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "21E233"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "17.4.1"
+  "DTSDKBuild" => "21E233"
+  "DTSDKName" => "iphoneos17.4.internal"
+  "DTXcode" => "1500"
+  "DTXcodeBuild" => "15E6079e"
+  "MinimumOSVersion" => "17.4"
+  "NSPrincipalClass" => "SBContinuousExposeModule"
+  "SBIconVisibilityDefaultVisible" => 0
+  "SBIconVisibilitySetByAppPreference" => 1
+  "UIDeviceFamily" => [
+    0 => 2
+  ]
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+}
