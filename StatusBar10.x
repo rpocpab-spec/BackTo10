@@ -355,13 +355,20 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 %end
 %end
 
+// файл /var/jb/var/mobile/Library/BackTo10/off.txt: через пробел или с новой строки имена групп, которые надо отключить
+// (indicators signal battery fonts lock network). Нужен, чтобы находить причину вылета без пересборки.
+static BOOL SB10Off(NSString *name) {
+    NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/off.txt" encoding:NSUTF8StringEncoding error:nil];
+    return [list rangeOfString:name].location != NSNotFound;
+}
+
 void SB10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI", RTLD_NOW);
-    if (NSClassFromString(@"STUIStatusBarIndicatorItem")) %init(SB10Indicators);
-    if (NSClassFromString(@"STUIStatusBarCellularSignalView")) %init(SB10Signal);
-    if (NSClassFromString(@"STUIStatusBarBatteryView")) %init(SB10Battery);
-    if (NSClassFromString(@"STUIStatusBarStyleAttributes")) %init(SB10Fonts);
-    if (NSClassFromString(@"STUIStatusBarLockView")) %init(SB10Lock);
-    if (NSClassFromString(@"STUIStatusBarStringView")) %init(SB10Network);
+    if (NSClassFromString(@"STUIStatusBarIndicatorItem") && !SB10Off(@"indicators")) %init(SB10Indicators);
+    if (NSClassFromString(@"STUIStatusBarCellularSignalView") && !SB10Off(@"signal")) %init(SB10Signal);
+    if (NSClassFromString(@"STUIStatusBarBatteryView") && !SB10Off(@"battery")) %init(SB10Battery);
+    if (NSClassFromString(@"STUIStatusBarStyleAttributes") && !SB10Off(@"fonts")) %init(SB10Fonts);
+    if (NSClassFromString(@"STUIStatusBarLockView") && !SB10Off(@"lock")) %init(SB10Lock);
+    if (NSClassFromString(@"STUIStatusBarStringView") && !SB10Off(@"network")) %init(SB10Network);
     // SB10Spacing выключен: подозрение на вылет в безопасный режим при открытии шторки
 }
