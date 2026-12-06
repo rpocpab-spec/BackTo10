@@ -7,6 +7,6 @@ extern void SB10Install(void);
 %ctor {
     NSString *bundle = NSBundle.mainBundle.bundleIdentifier ?: @"";
     if (!bundle.length) return;
-    // the status bar is drawn inside every app (SystemStatusUI), so it is changed in all of them
-    SB10Install();
+    // like BackTo13: the status bar of iOS 17 is drawn by SpringBoard, hooks go only there
+    if ([bundle isEqualToString:@"com.apple.springboard"]) SB10Install();
 }
