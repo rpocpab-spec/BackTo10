@@ -200,11 +200,15 @@ static CGRect B10Slot(NSString *module, CGFloat width) {
     CGFloat cw = MIN(width - 2 * 17, 341), x0 = (width - cw) / 2;
     CGFloat d = kB10Button, sp = (cw - 5 * d) / 4;
     CGFloat r1 = kB10Top, r2 = kB10Top + kB10Row, r3 = kB10Top + 2 * kB10Row, r4 = kB10Top + 3 * kB10Row;
-    if ([m containsString:@"connectivity"]) return CGRectMake(x0, r1, 3 * d + 2 * sp, d);
+    // the connectivity container also holds the AirDrop button in row 3; its touches in row 2 are passed on (pointInside below)
+    if ([m containsString:@"connectivity"]) return CGRectMake(x0, r1, cw, 2 * kB10Row + d);
     if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"]) return CGRectMake(x0 + 3 * (d + sp), r1, d, d);
     if ([m containsString:@"orientation"]) return CGRectMake(x0 + 4 * (d + sp), r1, d, d);
     if ([m containsString:@"display"] || [m containsString:@"brightness"]) return CGRectMake(x0, r2, cw, d);
     if ([m containsString:@"mirroring"] || [m containsString:@"airplay"]) return CGRectMake(x0 + (cw + kB10Gap) / 2, r3, (cw - kB10Gap) / 2, d);
+    // page 2: now playing and volume
+    if ([m containsString:@"audio"]) return CGRectMake(width + x0, kB10Top + 262 + 12, cw, d);
+    if ([m containsString:@"mediacontrols"] || [m containsString:@"nowplaying"] || [m containsString:@"mediaremote"]) return CGRectMake(width + x0, kB10Top, cw, 262);
     CGFloat w = (cw - 3 * kB10Gap) / 4;
     NSInteger index = -1;
     if ([m containsString:@"flashlight"]) index = 0;
@@ -251,11 +255,42 @@ static void B10Platter(UIView *view, CGFloat radius, BOOL hide, int depth) {
 }
 - (CGSize)intrinsicContentSize {
     CGSize size = %orig;
-    return CGSizeMake(size.width, kB10Top + 3 * kB10Row + kB10Button + kB10Bottom);
+    return CGSizeMake(2 * self.bounds.size.width, kB10Top + 3 * kB10Row + kB10Button + kB10Bottom);
+}
+// two pages: controls and player, with page dots
+- (void)layoutSubviews {
+    %orig;
+    self.pagingEnabled = YES;
+    self.showsHorizontalScrollIndicator = NO;
+    self.alwaysBounceHorizontal = YES;
+    self.alwaysBounceVertical = NO;
+    self.directionalLockEnabled = YES;
+    UIView *host = self.superview;
+    if (!host) return;
+    UIPageControl *dots = (UIPageControl *)[host viewWithTag:B10_DIM_TAG + 1];
+    if (!dots) {
+        dots = [UIPageControl new];
+        dots.tag = B10_DIM_TAG + 1;
+        dots.numberOfPages = 2;
+        dots.userInteractionEnabled = NO;
+        dots.pageIndicatorTintColor = [UIColor colorWithWhite:1 alpha:0.35];
+        dots.currentPageIndicatorTintColor = [UIColor whiteColor];
+        [host addSubview:dots];
+    }
+    CGFloat page = self.bounds.size.width;
+    dots.currentPage = page > 0 ? (NSInteger)lround(self.contentOffset.x / page) : 0;
+    dots.frame = CGRectMake(CGRectGetMinX(self.frame), CGRectGetMaxY(self.frame) - 24, page, 20);
 }
 %end
 
 %hook CCUIContentModuleContainerView
+- (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
+    if ([[[self moduleIdentifier] lowercaseString] containsString:@"connectivity"]) {
+        // the container is tall (it holds AirDrop): the brightness row between stays free
+        if (point.y > kB10Button + 4 && point.y < kB10Row * 2 - 4) return NO;
+    }
+    return %orig;
+}
 - (void)layoutSubviews {
     %orig;
     NSString *module = [self moduleIdentifier] ?: @"";
@@ -285,9 +320,13 @@ static void B10HideLabels(UIView *view) {
 - (void)viewDidLayoutSubviews {
     %orig;
     CGFloat d = kB10Button;
-    CGFloat sp = (self.view.bounds.size.width - 3 * d) / 2;
+    CGFloat sp = (self.view.bounds.size.width - 5 * d) / 4;
     NSArray *shown = @[@"airplaneButton", @"wifiButton", @"bluetoothButton"];
-    NSArray *gone = @[@"cellularDataButton", @"airDropButton", @"hotspotButton"];
+    NSArray *gone = @[@"cellularDataButton", @"hotspotButton"];
+    UIView *airDrop = ((UIViewController *)[self valueForKey:@"airDropButton"]).view;
+    airDrop.hidden = NO;
+    airDrop.frame = CGRectMake(0, 2 * kB10Row, d, d);
+    B10HideLabels(airDrop);
     for (NSUInteger i = 0; i < shown.count; i++) {
         UIViewController *button = [self valueForKey:shown[i]];
         UIView *view = button.view;
