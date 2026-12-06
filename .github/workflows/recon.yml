@@ -1,0 +1,128 @@
+name: recon
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cc10:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          echo "URL: $URL"
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          file "fs/$DMG"
+          mkdir -p mnt
+          if ! hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly; then
+            { echo "### rootfs mount failed"; echo '~~~'; file "fs/$DMG"; ls -l fs; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          ls mnt/System/Library/Caches/com.apple.dyld/
+
+      - name: Control Center data
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/cc10"
+          mkdir -p "$OUT/headers" "$OUT/res" "$OUT/lists"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          echo "dsc: $D"
+
+          # 1. class-dump of frameworks in the cache
+          P=/System/Library/PrivateFrameworks
+          F=/System/Library/Frameworks
+          LIST="$P/ControlCenterUIKit.framework/ControlCenterUIKit
+          $P/ControlCenterUI.framework/ControlCenterUI
+          $P/MediaControls.framework/MediaControls
+          $P/SpringBoardUI.framework/SpringBoardUI
+          $P/SpringBoardUIServices.framework/SpringBoardUIServices
+          $P/SpringBoardFoundation.framework/SpringBoardFoundation
+          $P/SpringBoardServices.framework/SpringBoardServices
+          $P/MediaPlayerUI.framework/MediaPlayerUI
+          $P/AirPlayUI.framework/AirPlayUI
+          $F/MediaPlayer.framework/MediaPlayer"
+          for path in $LIST; do
+            name=${path##*/}
+            ipsw class-dump "$D" "$path" > "$OUT/headers/$name.h" 2>"$OUT/headers/$name.err"
+            echo "$name: $(wc -l < "$OUT/headers/$name.h") lines" >> "$GITHUB_STEP_SUMMARY"
+            [ -s "$OUT/headers/$name.h" ] || rm -f "$OUT/headers/$name.h"
+            [ -s "$OUT/headers/$name.err" ] || rm -f "$OUT/headers/$name.err"
+          done
+
+          # 2. Mach-O files on the disk (SpringBoard and Control Center bundles)
+          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/ControlCenter -type f 2>/dev/null | while IFS= read -r f; do
+            file -b "$f" | grep -q 'Mach-O' || continue
+            name=$(basename "$f")
+            ipsw class-dump "$f" > "$OUT/headers/disk-$name.h" 2>/dev/null
+            echo "disk $name: $(wc -l < "$OUT/headers/disk-$name.h") lines" >> "$GITHUB_STEP_SUMMARY"
+            [ -s "$OUT/headers/disk-$name.h" ] || rm -f "$OUT/headers/disk-$name.h"
+          done
+
+          # 3. all files related to Control Center
+          find mnt \( -ipath '*controlcenter*' -o -ipath '*CCUI*' -o -ipath '*MediaControls.framework*' -o -ipath '*SpringBoard.app/*ControlCenter*' -o -ipath '*SpringBoard.app/CC*' \) -type f 2>/dev/null > cc-files.txt
+          wc -l cc-files.txt
+          while IFS= read -r f; do
+            rel="${f#mnt/}"
+            size=$(stat -f %z "$f")
+            case "$f" in
+              *.png)
+                dim=$(sips -g pixelWidth -g pixelHeight "$f" 2>/dev/null | awk '/pixel/ {printf "%s ", $2}')
+                printf '%s\t%s\t%s\n' "$rel" "$size" "$dim";;
+              *) printf '%s\t%s\n' "$rel" "$size";;
+            esac
+          done < cc-files.txt > "$OUT/lists/cc-files.txt"
+
+          # 4. copy the pictures (converted from the Apple CgBI format) and small text files
+          while IFS= read -r f; do
+            rel="${f#mnt/}"
+            mkdir -p "$OUT/res/$(dirname "$rel")"
+            case "$f" in
+              *.png) sips -s format png "$f" --out "$OUT/res/$rel" >/dev/null 2>&1 || cp "$f" "$OUT/res/$rel";;
+              *.plist|*.strings|*.json|*.txt) [ "$(stat -f %z "$f")" -lt 300000 ] && cp "$f" "$OUT/res/$rel";;
+            esac
+          done < cc-files.txt
+          find "$OUT/res" \( -name '*.plist' -o -name '*.strings' \) -type f | while IFS= read -r p; do plutil -convert xml1 "$p" 2>/dev/null; done
+
+          # 5. asset catalogs
+          cat > car.py <<'PY'
+          import json, sys
+          try: items = json.load(sys.stdin)
+          except Exception: sys.exit(0)
+          seen = set()
+          for it in items:
+              name = it.get('Name') or it.get('RenditionName')
+              row = '%s\t%s\t%sx%s@%s' % (sys.argv[1], name, it.get('PixelWidth'), it.get('PixelHeight'), it.get('Scale'))
+              if name and row not in seen:
+                  seen.add(row); print(row)
+          PY
+          sed -i '' 's/^          //' car.py
+          find mnt/System/Library/CoreServices/SpringBoard.app mnt/System/Library/PrivateFrameworks/ControlCenterUIKit.framework mnt/System/Library/PrivateFrameworks/ControlCenterUI.framework mnt/System/Library/PrivateFrameworks/MediaControls.framework mnt/System/Library/ControlCenter -name '*.car' 2>/dev/null | while IFS= read -r c; do
+            xcrun assetutil --info "$c" 2>/dev/null | python3 car.py "${c#mnt}"
+          done > "$OUT/lists/assets.txt"
+
+          # 6. summary
+          { echo "### cc10"; echo '~~~'; wc -l cc-files.txt "$OUT/lists/assets.txt"; du -sh "$OUT"; ls "$OUT/headers"; echo '~~~'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add cc10
+          git commit -m "recon: iOS 10.3.3 Control Center data [skip ci]" || true
+          git push || true
