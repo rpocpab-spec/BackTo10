@@ -460,7 +460,7 @@ static void B10UpdateDeck(UIScrollView *scroll) {
     return slot;
 }
 - (CGSize)intrinsicContentSize {
-    CGSize size = %orig;
+    %orig;
     return CGSizeMake(2 * self.bounds.size.width, kB10Top + kB10Panel + kB10Bottom);
 }
 // two pages: controls and player, with page dots
@@ -675,7 +675,7 @@ static id B10DiscoveryController(id owner) {
     if (!controller || ![controller respondsToSelector:@selector(setDiscoverableMode:)]) { %orig; return; }
     [controller setDiscoverableMode:2];
     B10Log(@"AirDrop: Everyone");
-    if ([self respondsToSelector:@selector(viewDidLayoutSubviews)]) [(UIViewController *)self viewDidLayoutSubviews];
+    [(UIViewController *)(id)self viewDidLayoutSubviews];
 }
 %end
 %end
