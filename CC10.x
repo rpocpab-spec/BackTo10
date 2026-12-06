@@ -516,6 +516,16 @@ static void B10UpdateDeck(UIScrollView *scroll) {
 // (ControlCenterGlyphLessBright 15 pt, ControlCenterGlyphMoreBright 21 pt, knob 27 pt).
 static const NSInteger kB10SliderTag = 0xB10C;
 
+static UIImage *B10Picture(NSString *file, BOOL template) {
+    NSString *path = [NSString stringWithFormat:@"/var/jb/Library/BackTo10/Control/%@@2x_0.png", file];
+    CGImageRef cg = [UIImage imageWithContentsOfFile:path].CGImage;
+    if (!cg) return nil;
+    UIImage *image = [UIImage imageWithCGImage:cg scale:2 orientation:UIImageOrientationUp];
+    return template ? [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] : image;
+}
+
+// Sizes from CCUIControlCenterSlider: track image 8x6 px (cap insets 1.5 pt, alpha only, tinted), thumb image 54x60 px,
+// the track starts 7 pt after the small value image and ends 7 pt before the large one.
 static void B10StyleSlider(UIControl *slider) {
     CGFloat W = slider.bounds.size.width, H = slider.bounds.size.height;
     if (W <= 0 || H <= 0) return;
@@ -524,25 +534,17 @@ static void B10StyleSlider(UIControl *slider) {
         host = [UIView new];
         host.tag = kB10SliderTag;
         host.userInteractionEnabled = NO;
-        CALayer *right = [CALayer layer], *left = [CALayer layer], *knob = [CALayer layer];
-        right.cornerRadius = left.cornerRadius = 1.5;
-        right.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2].CGColor;
-        left.backgroundColor = [UIColor colorWithWhite:0.3 alpha:1.0].CGColor;
-        knob.backgroundColor = [UIColor whiteColor].CGColor;
-        knob.cornerRadius = 13.5;
-        knob.shadowColor = [UIColor blackColor].CGColor;
-        knob.shadowOpacity = 0.3;
-        knob.shadowRadius = 2;
-        knob.shadowOffset = CGSizeMake(0, 1);
-        [host.layer addSublayer:right];
-        [host.layer addSublayer:left];
-        [host.layer addSublayer:knob];
+        UIImage *track = [B10Picture(@"ControlCenterSliderTrack", YES) resizableImageWithCapInsets:UIEdgeInsetsMake(1.5, 1.5, 1.5, 1.5)];
+        UIImageView *max = [[UIImageView alloc] initWithImage:track];
+        UIImageView *min = [[UIImageView alloc] initWithImage:track];
+        max.tintColor = [UIColor colorWithWhite:0.0 alpha:0.2];
+        min.tintColor = [UIColor colorWithWhite:0.3 alpha:1.0];
+        UIImageView *thumb = [[UIImageView alloc] initWithImage:B10Picture(@"ControlCenterSliderThumb", NO)];
         UIImageView *less = [[UIImageView alloc] initWithImage:B10Glyph(@"LessBright")];
         UIImageView *more = [[UIImageView alloc] initWithImage:B10Glyph(@"MoreBright")];
-        less.tag = 1; more.tag = 2;
         less.tintColor = more.tintColor = [UIColor colorWithWhite:0.3 alpha:1.0];
-        [host addSubview:less];
-        [host addSubview:more];
+        max.tag = 3; min.tag = 4; thumb.tag = 5; less.tag = 1; more.tag = 2;
+        for (UIView *v in @[max, min, less, more, thumb]) [host addSubview:v];
         [slider addSubview:host];
     }
     host.frame = slider.bounds;
@@ -553,16 +555,16 @@ static void B10StyleSlider(UIControl *slider) {
     CGFloat value = 0;
     if ([slider respondsToSelector:@selector(value)]) value = ((CGFloat (*)(id, SEL))objc_msgSend)(slider, @selector(value));
     value = MAX(0, MIN(1, value));
-    [host viewWithTag:1].frame = CGRectMake(0, (H - 15) / 2, 15, 15);
-    [host viewWithTag:2].frame = CGRectMake(W - 21, (H - 21) / 2, 21, 21);
-    CGFloat tx0 = 26, tw = MAX(1, W - 21 - 11 - tx0), ty = (H - 3) / 2, x = tx0 + value * tw;
-    [CATransaction begin];
-    [CATransaction setDisableActions:YES];
-    NSArray *layers = host.layer.sublayers;
-    ((CALayer *)layers[0]).frame = CGRectMake(x, ty, tx0 + tw - x, 3);
-    ((CALayer *)layers[1]).frame = CGRectMake(tx0, ty, x - tx0, 3);
-    ((CALayer *)layers[2]).frame = CGRectMake(x - 13.5, (H - 27) / 2, 27, 27);
-    [CATransaction commit];
+    CGSize lessSize = [host viewWithTag:1].bounds.size;
+    UIImageView *less = (UIImageView *)[host viewWithTag:1], *more = (UIImageView *)[host viewWithTag:2], *thumb = (UIImageView *)[host viewWithTag:5];
+    lessSize = less.image.size; CGSize moreSize = more.image.size, thumbSize = thumb.image.size;
+    less.frame = CGRectMake(0, (H - lessSize.height) / 2, lessSize.width, lessSize.height);
+    more.frame = CGRectMake(W - moreSize.width, (H - moreSize.height) / 2, moreSize.width, moreSize.height);
+    CGFloat tx0 = lessSize.width + 7, tx1 = W - moreSize.width - 7, tw = MAX(1, tx1 - tx0);
+    CGFloat ty = (H - 3) / 2, x = tx0 + value * tw;
+    [host viewWithTag:4].frame = CGRectMake(tx0, ty, x - tx0, 3);
+    [host viewWithTag:3].frame = CGRectMake(x, ty, tx1 - x, 3);
+    thumb.frame = CGRectMake(x - thumbSize.width / 2, (H - thumbSize.height) / 2 + 1.5, thumbSize.width, thumbSize.height);
 }
 
 // while the brightness slider is dragged the darkening is off (_adjustingBrightness in ControlCenterUI)
