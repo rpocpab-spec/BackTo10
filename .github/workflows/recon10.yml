@@ -1,0 +1,54 @@
+name: recon10
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sb10items:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+
+      - name: Dump UIKit item tables
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/sb10/items"
+          mkdir -p "$OUT"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          ls -la mnt/System/Library/Caches/com.apple.dyld/ > "$OUT/cache-files.txt"
+          for A in 0x1a205bcc0 0x1a205c470; do
+            ipsw dyld a2o "$D" $A > "$OUT/a2o-$A.txt" 2>&1
+            cat "$OUT/a2o-$A.txt" >> "$GITHUB_STEP_SUMMARY"
+            OFF=$(grep -Eio 'offset[: ]+0x[0-9a-f]+' "$OUT/a2o-$A.txt" | grep -Eo '0x[0-9a-f]+' | head -1)
+            if [ -n "$OFF" ]; then xxd -s $((OFF)) -l 2400 -c 48 "$D" > "$OUT/table-$A.hex"; fi
+          done
+          ipsw dyld macho "$D" UIKit --loads > "$OUT/uikit-loads.txt" 2>&1
+          ls -la "$OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add sb10
+          git commit -m "recon10: iOS 10.3.3 status bar item tables [skip ci]" || true
+          git push || true
