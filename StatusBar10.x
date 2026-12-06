@@ -299,23 +299,6 @@ static const void *kSB10LockColour = &kSB10LockColour;
 // damping 400, duration 0.91, speed 1.1, timing 0.22368 0.002045 0.55342 0.95297, fill mode both).
 static CGRect const kSB10ShackleFrame = {{1, 2}, {6, 7}};
 
-static void SB10ShackleUnlock(UIView *shackle) {
-    CALayer *layer = shackle.layer;
-    CGPoint from = layer.position;
-    CASpringAnimation *spring = [CASpringAnimation animationWithKeyPath:@"position"];
-    spring.fromValue = [NSValue valueWithCGPoint:from];
-    spring.toValue = [NSValue valueWithCGPoint:CGPointMake(from.x, from.y - 2)];
-    spring.mass = 2;
-    spring.stiffness = 300;
-    spring.damping = 400;
-    spring.duration = 0.91;
-    spring.speed = 1.1;
-    spring.timingFunction = [CAMediaTimingFunction functionWithControlPoints:0.22368 :0.002045 :0.55342 :0.95297];
-    spring.fillMode = kCAFillModeBoth;
-    spring.removedOnCompletion = NO;
-    [layer addAnimation:spring forKey:@"sb10unlock"];
-}
-
 %group SB10Lock
 // BackTo13 never adds views to the status bar: it only swaps the picture the system asks for. Same here:
 // the lock already owns two image views (bodyView, shackleView) - only their pictures and frames are replaced.
