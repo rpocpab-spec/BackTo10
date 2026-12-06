@@ -1,0 +1,66 @@
+name: recon11
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  wp10:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+
+      - name: Wallpaper preview data
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/wp10"
+          mkdir -p "$OUT/headers" "$OUT/lists" "$OUT/asm" "$OUT/res"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          P=/System/Library/PrivateFrameworks
+          for path in $P/PhotoLibrary.framework/PhotoLibrary $P/PhotosUI.framework/PhotosUI $P/WallpaperUI.framework/WallpaperUI $P/PhotoLibraryServices.framework/PhotoLibraryServices; do
+            name=$(basename "$path")
+            ipsw class-dump "$D" "$path" > "$OUT/headers/$name.h" 2>/dev/null
+            [ -s "$OUT/headers/$name.h" ] || rm -f "$OUT/headers/$name.h"
+          done
+          find mnt/System/Library/PreferenceBundles mnt/System/Library/PrivateFrameworks mnt/System/Library/Frameworks -maxdepth 4 \( -iname '*Wallpaper*' -o -iname 'PhotoLibrary.framework' -o -iname 'PhotosUI.framework' \) > "$OUT/lists/wallpaper-files.txt" 2>/dev/null
+          find mnt/System/Library/PrivateFrameworks/PhotoLibrary.framework mnt/System/Library/PrivateFrameworks/PhotosUI.framework -type f \( -name '*.png' -o -name '*.car' -o -name '*.plist' \) 2>/dev/null > "$OUT/lists/res-files.txt"
+          while IFS= read -r f; do
+            rel=$(echo "$f" | cut -c5-)
+            case "$f" in
+              *.png) mkdir -p "$OUT/res/$(dirname "$rel")"; sips -s format png "$f" --out "$OUT/res/$rel" >/dev/null 2>&1 || cp "$f" "$OUT/res/$rel";;
+              *.car) assetutil -I "$f" > "$OUT/lists/car-$(basename "$(dirname "$f")")-$(basename "$f").json" 2>/dev/null;;
+            esac
+          done < "$OUT/lists/res-files.txt"
+          for img in PhotoLibrary PhotosUI; do
+            perl -e 'alarm shift; exec @ARGV' 2400 ipsw dyld disass "$D" --image $P/$img.framework/$img --cache "$PWD/dsc-$img.a2s" --force 2> $img.err | python3 "$GITHUB_WORKSPACE/scripts/annotate.py" "$D" | grep -v '^ *$' | sed -E 's/^0x[0-9a-f]+: +([0-9a-f]{2} ){4} *//' | grep -Ev '^(pacibsp|autibsp|nop)|objc_(retain|release|autorelease|unsafeClaim)|stack_chk' | cut -c1-180 > $img.s
+            gzip -9 -c $img.s > "$OUT/asm/$img.s.gz"
+          done
+          du -sh "$OUT"/* >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add wp10
+          git commit -m "recon11: iOS 10.3.3 wallpaper preview data [skip ci]" || true
+          git pull --rebase || true
+          git push || true
