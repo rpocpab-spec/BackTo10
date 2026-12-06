@@ -176,10 +176,138 @@ static void B10StyleButton(UIControl *button) {
 %end
 %end
 
+// ---------------------------------------------------------------- layout
+// iOS 10.3.3 page of the Control Center for a 375 x 667 screen (SPEC.md): panel 408 high, margins 17 / 8 / 29.
+// Row 1: five round buttons 60 pt (connectivity x3, Do Not Disturb, orientation lock)
+// Row 2: brightness, row 3: AirPlay, row 4: flashlight, timer, calculator, camera.
+// iOS 17 positions its modules on a grid; the frames are taken over here (CCUILayoutView asks frameForSubview:).
+@interface CCUIModuleCollectionView : UIScrollView
+@end
+@interface CCUIContentModuleContainerView : UIView
+- (NSString *)moduleIdentifier;
+@end
+@interface CCUIContinuousSliderView : UIControl
+- (void)setAxis:(NSInteger)axis;
+- (NSInteger)axis;
+@end
+@interface CCUIConnectivityModuleViewController : UIViewController
+@end
+
+static const CGFloat kB10Top = 8, kB10Bottom = 29, kB10Button = 60, kB10Row = 104, kB10Gap = 10;
+
+static CGRect B10Slot(NSString *module, CGFloat width) {
+    NSString *m = module.lowercaseString;
+    CGFloat cw = MIN(width - 2 * 17, 341), x0 = (width - cw) / 2;
+    CGFloat d = kB10Button, sp = (cw - 5 * d) / 4;
+    CGFloat r1 = kB10Top, r2 = kB10Top + kB10Row, r3 = kB10Top + 2 * kB10Row, r4 = kB10Top + 3 * kB10Row;
+    if ([m containsString:@"connectivity"]) return CGRectMake(x0, r1, 3 * d + 2 * sp, d);
+    if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"]) return CGRectMake(x0 + 3 * (d + sp), r1, d, d);
+    if ([m containsString:@"orientation"]) return CGRectMake(x0 + 4 * (d + sp), r1, d, d);
+    if ([m containsString:@"display"] || [m containsString:@"brightness"]) return CGRectMake(x0, r2, cw, d);
+    if ([m containsString:@"mirroring"] || [m containsString:@"airplay"]) return CGRectMake(x0 + (cw + kB10Gap) / 2, r3, (cw - kB10Gap) / 2, d);
+    CGFloat w = (cw - 3 * kB10Gap) / 4;
+    NSInteger index = -1;
+    if ([m containsString:@"flashlight"]) index = 0;
+    else if ([m containsString:@"timer"]) index = 1;
+    else if ([m containsString:@"calculator"]) index = 2;
+    else if ([m containsString:@"camera"]) index = 3;
+    if (index >= 0) return CGRectMake(x0 + index * (w + kB10Gap), r4, w, d);
+    return CGRectZero;
+}
+
+static CGFloat B10PlatterRadius(NSString *module) {
+    NSString *m = module.lowercaseString;
+    if ([m containsString:@"donotdisturb"] || [m containsString:@"focus"] || [m containsString:@"orientation"]) return kB10Button / 2;
+    return B10_CC_BUTTON_RADIUS;
+}
+
+static void B10Platter(UIView *view, CGFloat radius, BOOL hide, int depth) {
+    NSString *name = NSStringFromClass([view class]);
+    if ([name isEqualToString:@"CCUIContentModuleBackgroundView"] || [name isEqualToString:@"MTMaterialView"]) {
+        view.alpha = hide ? 0 : 1;
+        view.layer.cornerRadius = radius;
+        view.layer.cornerCurve = kCACornerCurveCircular;
+        view.layer.masksToBounds = YES;
+        return;
+    }
+    if (depth > 3) return;
+    for (UIView *sub in view.subviews) B10Platter(sub, radius, hide, depth + 1);
+}
+
+%group CC10Layout
+%hook CCUIModuleCollectionView
+- (CGRect)frameForSubview:(UIView *)subview {
+    if (![subview respondsToSelector:@selector(moduleIdentifier)]) return %orig;
+    NSString *module = [(CCUIContentModuleContainerView *)subview moduleIdentifier] ?: @"";
+    static NSMutableSet *seen;
+    if (!seen) seen = [NSMutableSet set];
+    if (![seen containsObject:module]) {
+        [seen addObject:module];
+        B10Log(@"CC module %@", module);
+    }
+    CGRect slot = B10Slot(module, self.bounds.size.width);
+    subview.hidden = CGRectIsEmpty(slot);
+    return slot;
+}
+- (CGSize)intrinsicContentSize {
+    CGSize size = %orig;
+    return CGSizeMake(size.width, kB10Top + 3 * kB10Row + kB10Button + kB10Bottom);
+}
+%end
+
+%hook CCUIContentModuleContainerView
+- (void)layoutSubviews {
+    %orig;
+    NSString *module = [self moduleIdentifier] ?: @"";
+    B10Platter(self, B10PlatterRadius(module), [module.lowercaseString containsString:@"connectivity"], 0);
+}
+%end
+%end
+
+// horizontal sliders (iOS 10 brightness)
+%group CC10Slider
+%hook CCUIContinuousSliderView
+- (void)layoutSubviews {
+    if ([self axis] != 0) [self setAxis:0];
+    %orig;
+}
+%end
+%end
+
+// the three connectivity buttons of iOS 10 in one row, without labels
+static void B10HideLabels(UIView *view) {
+    if ([view isKindOfClass:UILabel.class]) view.hidden = YES;
+    for (UIView *sub in view.subviews) B10HideLabels(sub);
+}
+
+%group CC10Connectivity
+%hook CCUIConnectivityModuleViewController
+- (void)viewDidLayoutSubviews {
+    %orig;
+    CGFloat d = kB10Button;
+    CGFloat sp = (self.view.bounds.size.width - 3 * d) / 2;
+    NSArray *shown = @[@"airplaneButton", @"wifiButton", @"bluetoothButton"];
+    NSArray *gone = @[@"cellularDataButton", @"airDropButton", @"hotspotButton"];
+    for (NSUInteger i = 0; i < shown.count; i++) {
+        UIViewController *button = [self valueForKey:shown[i]];
+        UIView *view = button.view;
+        view.hidden = NO;
+        view.frame = CGRectMake(i * (d + sp), 0, d, d);
+        B10HideLabels(view);
+    }
+    for (NSString *key in gone) ((UIViewController *)[self valueForKey:key]).view.hidden = YES;
+}
+%end
+%end
+
 void CC10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUIKit.framework/ControlCenterUIKit", RTLD_NOW);
     dlopen("/System/Library/PrivateFrameworks/ControlCenterUI.framework/ControlCenterUI", RTLD_NOW);
     %init(CC10Dimming);
     %init(CC10Glyphs);
     %init(CC10Buttons);
+    %init(CC10Layout);
+    %init(CC10Slider);
+    dlopen("/System/Library/ControlCenter/Bundles/ConnectivityModule.bundle/ConnectivityModule", RTLD_NOW);
+    if (NSClassFromString(@"CCUIConnectivityModuleViewController")) %init(CC10Connectivity);
 }
