@@ -116,6 +116,8 @@ static const void *kSB10SignalInactive = &kSB10SignalInactive;
 
 static void SB10ApplySignal(UIView *view) {
     UIImage *image = SB10SignalImage(view, NO);
+    static BOOL logged;
+    if (!logged) { logged = YES; B10Log(@"signal: first draw, image %d, bounds %@", image != nil, NSStringFromCGRect(view.bounds)); }
     if (!image) return;
     UIColor *colour = objc_getAssociatedObject(view, kSB10SignalActive) ?: UIColor.whiteColor;
     UIImage *tinted = [image imageWithTintColor:colour renderingMode:UIImageRenderingModeAlwaysOriginal];
@@ -418,6 +420,7 @@ static BOOL SB10On(NSString *name) {
 
 void SB10Install(void) {
     dlopen("/System/Library/PrivateFrameworks/SystemStatusUI.framework/SystemStatusUI", RTLD_NOW);
+    B10Log(@"status bar: install, groups: signal=%d indicators=%d battery=%d fonts=%d lock=%d network=%d spacing=%d", SB10On(@"signal"), SB10On(@"indicators"), SB10On(@"battery"), SB10On(@"fonts"), SB10On(@"lock"), SB10On(@"network"), SB10On(@"spacing"));
     if (NSClassFromString(@"STUIStatusBarIndicatorItem") && SB10On(@"indicators")) %init(SB10Indicators);
     if (NSClassFromString(@"STUIStatusBarCellularSignalView") && SB10On(@"signal")) %init(SB10Signal);
     if (NSClassFromString(@"STUIStatusBarBatteryView") && SB10On(@"battery")) %init(SB10Battery);
