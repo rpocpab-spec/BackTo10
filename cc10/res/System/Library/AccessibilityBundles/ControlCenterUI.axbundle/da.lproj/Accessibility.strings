@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Flyfunktion</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Lysstyrke</string>
+	<key>control.center.calculator.button</key>
+	<string>Lommeregner</string>
+	<key>control.center.camera.button</key>
+	<string>Kamera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Mobildata</string>
+	<key>control.center.clock.button</key>
+	<string>Tidtagning</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Forstyr ikke</string>
+	<key>control.center.flashlight.button</key>
+	<string>Lommelygte</string>
+	<key>control.center.hotspot.button</key>
+	<string>Internetdeling</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Energibesparende funktion</string>
+	<key>control.center.magnifier.button</key>
+	<string>Forstørrelsesglas</string>
+	<key>control.center.mute.button</key>
+	<string>Lydløs</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Ny låst skærm</string>
+	<key>control.center.orientation.button</key>
+	<string>Lås retning</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Internetdeling</string>
+	<key>control.center.record.screenshot</key>
+	<string>Tag skærmbillede</string>
+	<key>control.center.showing</key>
+	<string>Kontrolcenter</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Stærkt lys</string>
+	<key>flash.level.low</key>
+	<string>Dårligt lys</string>
+	<key>flash.level.medium</key>
+	<string>Normalt lys</string>
+</dict>
+</plist>

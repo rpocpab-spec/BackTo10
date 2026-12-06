@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>מצב טיסה</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>בהירות</string>
+	<key>control.center.calculator.button</key>
+	<string>מחשבון</string>
+	<key>control.center.camera.button</key>
+	<string>מצלמה</string>
+	<key>control.center.cellular.data.button</key>
+	<string>נתונים סלולריים</string>
+	<key>control.center.clock.button</key>
+	<string>ספירה לאחור</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>נא לא להפריע</string>
+	<key>control.center.flashlight.button</key>
+	<string>פנס</string>
+	<key>control.center.hotspot.button</key>
+	<string>נקודת גישה אישית</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>מצב סוללה חלשה</string>
+	<key>control.center.magnifier.button</key>
+	<string>זכוכית מגדלת</string>
+	<key>control.center.mute.button</key>
+	<string>השתק</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>מסך נעילה חדש</string>
+	<key>control.center.orientation.button</key>
+	<string>נעל את כיוון התצוגה</string>
+	<key>control.center.personal.hotspot</key>
+	<string>נקודת גישה אישית</string>
+	<key>control.center.record.screenshot</key>
+	<string>הקלט/י צילום מסך</string>
+	<key>control.center.showing</key>
+	<string>מרכז הבקרה</string>
+	<key>control.center.taptoradar.button</key>
+	<string>הקש/י להפעלת רדאר</string>
+	<key>control.center.wifi.button</key>
+	<string>אינטרנט אלחוטי</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>תאורה חזקה</string>
+	<key>flash.level.low</key>
+	<string>תאורה נמוכה</string>
+	<key>flash.level.medium</key>
+	<string>תאורה בינונית</string>
+</dict>
+</plist>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Χρήση σε πτήση</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Φωτεινότητα</string>
+	<key>control.center.calculator.button</key>
+	<string>Αριθμομηχανή</string>
+	<key>control.center.camera.button</key>
+	<string>Κάμερα</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Δεδομένα κινητού δικτύου</string>
+	<key>control.center.clock.button</key>
+	<string>Χρονοδιακόπτης</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Μην ενοχλείτε</string>
+	<key>control.center.flashlight.button</key>
+	<string>Φακός</string>
+	<key>control.center.hotspot.button</key>
+	<string>Προσωπικό hotspot</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Λειτουργία χαμηλής ισχύος</string>
+	<key>control.center.magnifier.button</key>
+	<string>Μεγεθυντικός φακός</string>
+	<key>control.center.mute.button</key>
+	<string>Σίγαση</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Νέα οθόνη κλειδώματος</string>
+	<key>control.center.orientation.button</key>
+	<string>Κλείδωμα προσανατολισμού</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Προσωπικό hotspot</string>
+	<key>control.center.record.screenshot</key>
+	<string>Εγγραφή στιγμιότυπου</string>
+	<key>control.center.showing</key>
+	<string>Κέντρο ελέγχου</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Αγγίξτε-για-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Έντονος φωτισμός</string>
+	<key>flash.level.low</key>
+	<string>Χαμηλός φωτισμός</string>
+	<key>flash.level.medium</key>
+	<string>Μέτριος φωτισμός</string>
+</dict>
+</plist>

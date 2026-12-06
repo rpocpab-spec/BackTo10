@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>وصول في شاشة القفل</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>الوصول ضمن التطبيقات</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>السماح بالوصول إلى مركز التحكم ضمن التطبيقات. عند التعطيل، لا يزال بإمكانك الوصول إلى مركز التحكم من خلال الشاشة الرئيسية.</string>
+	<key>CONTROLCENTER</key>
+	<string>مركز التحكم</string>
+	<key>SWIPE_FOOTER</key>
+	<string>السماح للوصول إلى مركز التحكم في شاشة القفل.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>التمرير للأعلى من أسفل الشاشة لعرض مركز التحكم.</string>
+</dict>
+</plist>

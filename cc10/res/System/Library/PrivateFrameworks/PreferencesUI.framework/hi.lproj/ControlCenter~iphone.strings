@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>लॉक स्क्रीन पर उपयोग करें</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>ऐप्स के भीतर उपयोग करें</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>ऐप्स के भीतर नियंत्रण केंद्र तक पहुँचने की अनुमति दें। अक्षम होने पर आप होम स्क्रीन से नियंत्रण केंद्र तक पहुँच सकते हैं।</string>
+	<key>CONTROLCENTER</key>
+	<string>नियंत्रण केंद्र</string>
+	<key>SWIPE_FOOTER</key>
+	<string>लॉक स्क्रीन पर नियंत्रण केंद्र तक पहुँचने की अनुमति दें।</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>नियंत्रण केंद्र को देखने के लिए स्क्रीन के नीचे से ऊपर की ओर स्वाइप करें।</string>
+</dict>
+</plist>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Truy cập trên màn hình khóa</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Truy cập bên trong ứng dụng</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Cho phép truy cập vào Trung tâm kiểm soát từ bên trong các ứng dụng. Khi được tắt, bạn vẫn có thể truy cập Trung tâm kiểm soát từ Màn hình chính.</string>
+	<key>CONTROLCENTER</key>
+	<string>Trung tâm kiểm soát</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Cho phép truy cập Trung tâm kiểm soát trên màn hình khóa.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Vuốt từ cuối màn hình lên để xem Trung tâm kiểm soát.</string>
+</dict>
+</plist>

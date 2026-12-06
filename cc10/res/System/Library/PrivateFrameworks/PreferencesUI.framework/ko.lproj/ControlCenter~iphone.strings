@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>잠금 화면에서 접근</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>앱 내 접근</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>앱 내에서 제어 센터에 접근할 수 있도록 허용합니다. 비활성화된 상태에서도 홈 화면에서 제어 센터에 접근할 수 있습니다.</string>
+	<key>CONTROLCENTER</key>
+	<string>제어 센터</string>
+	<key>SWIPE_FOOTER</key>
+	<string>잠금 화면에서 제어 센터에 접근할 수 있도록 허용합니다.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>제어 센터를 보려면 화면 하단에서 위로 쓸어올리십시오.</string>
+</dict>
+</plist>

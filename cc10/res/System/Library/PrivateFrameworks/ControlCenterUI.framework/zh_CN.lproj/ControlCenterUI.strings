@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AIRPLAY_MIRRORING_ONE_LINE</key>
+	<string>AirPlay 镜像</string>
+	<key>AIRPLAY_MIRRORING_TWO_LINES</key>
+	<string>AirPlay 镜像</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>Apple Watch 使用蓝牙来连接 iPhone 和接收通知</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>关闭蓝牙？</string>
+	<key>CANCEL</key>
+	<string>取消</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_HIGH</key>
+	<string>强光</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_LOW</key>
+	<string>弱光</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_MEDIUM</key>
+	<string>中等</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_FIVE_MINUTES</key>
+	<string>5 分钟</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_HOUR</key>
+	<string>1 小时</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_MINUTE</key>
+	<string>1 分钟</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_TWENTY_MINUTES</key>
+	<string>20 分钟</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_ONE_LINE</key>
+	<string>AirDrop：仅限联系人</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_TWO_LINES</key>
+	<string>AirDrop：
+仅限联系人</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_ONE_LINE</key>
+	<string>AirDrop：所有人</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_TWO_LINES</key>
+	<string>AirDrop：
+所有人</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_ONE_LINE</key>
+	<string>AirDrop：接收关闭</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_TWO_LINES</key>
+	<string>AirDrop：
+接收关闭</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_FOR_NOW_BUTTON</key>
+	<string>暂时关闭</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_BUTTON</key>
+	<string>明天前保持关闭</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_FOR_NOW_BUTTON</key>
+	<string>暂时打开</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_BUTTON</key>
+	<string>明天前保持打开</string>
+	<key>CONTROL_CENTER_FIRST_USE_CONTINUE_BUTTON</key>
+	<string>继续</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION</key>
+	<string>iPhone 控制、“播放中”和“家庭”有各自的独立面板。轻扫以查看每个面板。</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPAD</key>
+	<string>iPad 控制、“播放中”和“家庭”有各自的独立面板。轻扫以查看每个面板。</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPOD</key>
+	<string>iPod touch 控制、“播放中”和“家庭”有各自的独立面板。轻扫以查看每个面板。</string>
+	<key>CONTROL_CENTER_FIRST_USE_TITLE</key>
+	<string>控制中心</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_CANCEL</key>
+	<string>取消</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_ENABLE</key>
+	<string>启用</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_MESSAGE</key>
+	<string>启用 Night Shift 将停用“反转颜色”。您要启用 Night Shift 吗？</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_TITLE</key>
+	<string>启用 Night Shift</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_SETTING_NAME</key>
+	<string>Night Shift</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_NAME</key>
+	<string>飞行模式</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_OFF</key>
+	<string>飞行模式：关闭</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_ON</key>
+	<string>飞行模式：打开</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_NAME</key>
+	<string>蓝牙</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_OFF</key>
+	<string>蓝牙：关闭</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_ON</key>
+	<string>蓝牙：打开</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_FOR_NOW_FORMAT</key>
+	<string>Night Shift：暂时关闭</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_FORMAT</key>
+	<string>Night Shift：%@前保持关闭</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift：明天前保持关闭</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_FOR_NOW_FORMAT</key>
+	<string>Night Shift：暂时打开</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_FORMAT</key>
+	<string>Night Shift：%@前保持打开</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift：明天前保持打开</string>
+	<key>CONTROL_CENTER_STATUS_DND_NAME</key>
+	<string>勿扰模式</string>
+	<key>CONTROL_CENTER_STATUS_DND_OFF</key>
+	<string>勿扰模式：关闭</string>
+	<key>CONTROL_CENTER_STATUS_DND_ON</key>
+	<string>勿扰模式：打开</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_DATE_TIME</key>
+	<string>将在%@继续</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TODAY_TIME</key>
+	<string>将在%@继续</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TOMORROW_TIME</key>
+	<string>将在明天%@继续</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_OFF_FORMAT</key>
+	<string>%@：关闭</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_ON_FORMAT</key>
+	<string>%@：打开</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_UNAVAILABLE_FORMAT</key>
+	<string>“%@”不可用</string>
+	<key>CONTROL_CENTER_STATUS_HOTSPOT_NAME</key>
+	<string>个人热点</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_NAME</key>
+	<string>静音</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_OFF</key>
+	<string>静音：关闭</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_ON</key>
+	<string>静音：打开</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_PLURAL</key>
+	<string>%@：%@前保持关闭</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@：%@前保持关闭</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_SUNSET_FORMAT</key>
+	<string>%@：日落前保持关闭</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_PLURAL</key>
+	<string>%@：%@前保持打开</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@：%@前保持打开</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_SUNRISE_FORMAT</key>
+	<string>%@：日出前保持打开</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_MUTE_NAME</key>
+	<string>方向锁定/静音</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_NAME</key>
+	<string>方向锁定</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_OFF</key>
+	<string>方向锁定：关闭</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_ON</key>
+	<string>方向锁定：打开</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_NAME</key>
+	<string>竖排方向锁定</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_OFF</key>
+	<string>竖排方向锁定：关闭</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_ON</key>
+	<string>竖排方向锁定：打开</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_NAME</key>
+	<string>Wi-Fi</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_OFF</key>
+	<string>Wi-Fi：关闭</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_ON</key>
+	<string>Wi-Fi：打开</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_NAME</key>
+	<string>无线局域网</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_OFF</key>
+	<string>无线局域网：关闭</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_ON</key>
+	<string>无线局域网：打开</string>
+	<key>OK</key>
+	<string>好</string>
+	<key>TURN_OFF</key>
+	<string>关闭</string>
+	<key>TURN_ON</key>
+	<string>打开</string>
+</dict>
+</plist>

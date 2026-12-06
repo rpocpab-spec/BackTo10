@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Salli pääsy lukitulta näytöltä</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Salli pääsy apeista</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Salli pääsy Ohjauskeskukseen apeista. Kun toiminto ei ole käytössä, pääset Ohjauskeskukseen Koti-valikosta.</string>
+	<key>CONTROLCENTER</key>
+	<string>Ohjauskeskus</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Salli pääsy Ohjauskeskukseen, kun näyttö on lukittu.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Pääset Ohjauskeskukseen pyyhkäisemällä ylös näytön alaosasta.</string>
+</dict>
+</plist>

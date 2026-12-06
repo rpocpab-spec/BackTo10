@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Pristup na zaklj. zaslonu</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Pristup unutar aplikacija</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Dozvolite pristup Kontrolnom centru unutar aplikacija. Kad je to onemogućeno, i dalje možete pristupiti Kontrolnom centru iz početnog zaslona.</string>
+	<key>CONTROLCENTER</key>
+	<string>Kontrolni centar</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Dozvolite pristup Kontrolnom centru na zaključanom zaslonu.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Napravite potez od dna zaslona prema gore za prikaz Kontrolnog centra.</string>
+</dict>
+</plist>

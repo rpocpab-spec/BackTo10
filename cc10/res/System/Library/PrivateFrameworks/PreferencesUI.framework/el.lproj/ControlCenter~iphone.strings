@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Σε οθόνη κλειδώματος</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Πρόσβαση εντός εφαρμογών</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Να επιτρέπεται η πρόσβαση στο Κέντρο ελέγχου μέσα από εφαρμογές. Όταν είναι ανενεργή αυτή η επιλογή, εξακολουθεί να είναι δυνατή η πρόσβαση στο Κέντρο ελέγχου από την οθόνη Αφετηρίας.</string>
+	<key>CONTROLCENTER</key>
+	<string>Κέντρο ελέγχου</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Να επιτρέπεται η πρόσβαση στο Κέντρο ελέγχου από την οθόνη κλειδώματος.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Σαρώστε προς τα πάνω από το κάτω μέρος της οθόνης για να προβάλετε το Κέντρο ελέγχου.</string>
+</dict>
+</plist>

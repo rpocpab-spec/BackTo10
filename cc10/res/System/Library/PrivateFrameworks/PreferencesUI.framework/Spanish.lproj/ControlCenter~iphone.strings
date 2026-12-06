@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Acceso con pant. bloqueada</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Acceso desde aplicaciones</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Se permite el acceso al centro de control desde las aplicaciones. Si está desactivado, se puede acceder desde la pantalla de inicio.</string>
+	<key>CONTROLCENTER</key>
+	<string>Centro de control</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Se permite el acceso al centro de control cuando la pantalla está bloqueada.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Para mostrar el centro de control, desliza hacia arriba con el dedo desde la parte inferior de la pantalla.</string>
+</dict>
+</plist>

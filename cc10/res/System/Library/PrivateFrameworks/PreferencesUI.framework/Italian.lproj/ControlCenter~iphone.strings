@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Accedi da “Blocco schermo”</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Accesso dalle app</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Consenti l'accesso a Centro di Controllo dalle app. Se l'opzione è disabilitata, potrai comunque accedere a Centro di Controllo dalla schermata Home.</string>
+	<key>CONTROLCENTER</key>
+	<string>Centro di Controllo</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Consenti l'accesso a Centro di Controllo da “Blocco schermo”.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Per visualizzare Centro di Controllo, scorri dal basso dello schermo verso l'alto.</string>
+</dict>
+</plist>

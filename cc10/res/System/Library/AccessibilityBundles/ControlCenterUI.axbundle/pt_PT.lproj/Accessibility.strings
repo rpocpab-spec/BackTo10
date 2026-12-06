@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Modo de voo</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Brilho</string>
+	<key>control.center.calculator.button</key>
+	<string>Calculadora</string>
+	<key>control.center.camera.button</key>
+	<string>Câmara</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Dados móveis</string>
+	<key>control.center.clock.button</key>
+	<string>Temporizador</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Não incomodar</string>
+	<key>control.center.flashlight.button</key>
+	<string>Lanterna</string>
+	<key>control.center.hotspot.button</key>
+	<string>Hotspot pessoal</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Modo de baixo consumo</string>
+	<key>control.center.magnifier.button</key>
+	<string>Lupa</string>
+	<key>control.center.mute.button</key>
+	<string>Sem som</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Novo ecrã bloqueado</string>
+	<key>control.center.orientation.button</key>
+	<string>Bloquear orientação</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Hotspot pessoal</string>
+	<key>control.center.record.screenshot</key>
+	<string>Gravar captura de ecrã</string>
+	<key>control.center.showing</key>
+	<string>Central de controlo</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi‑Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Luz forte</string>
+	<key>flash.level.low</key>
+	<string>Pouca luz</string>
+	<key>flash.level.medium</key>
+	<string>Luz média</string>
+</dict>
+</plist>

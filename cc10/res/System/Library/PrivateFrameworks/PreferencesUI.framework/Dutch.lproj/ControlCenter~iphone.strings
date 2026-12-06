@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Op toegangsscherm</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Toegang vanuit apps</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Maak het bedieningspaneel toegankelijk vanuit apps. Je kunt het bedieningspaneel altijd openen vanaf het beginscherm, ook als deze instelling is uitgeschakeld.</string>
+	<key>CONTROLCENTER</key>
+	<string>Bedieningspaneel</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Maak het bedieningspaneel toegankelijk vanaf het toegangsscherm.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Veeg omhoog vanaf de onderkant van het scherm om het bedieningspaneel te zien.</string>
+</dict>
+</plist>

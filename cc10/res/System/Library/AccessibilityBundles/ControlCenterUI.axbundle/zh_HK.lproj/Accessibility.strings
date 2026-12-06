@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>飛行模式</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>藍牙</string>
+	<key>control.center.brightness.slider</key>
+	<string>亮度</string>
+	<key>control.center.calculator.button</key>
+	<string>計算機</string>
+	<key>control.center.camera.button</key>
+	<string>相機</string>
+	<key>control.center.cellular.data.button</key>
+	<string>流動數據</string>
+	<key>control.center.clock.button</key>
+	<string>計時器</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>請勿打擾</string>
+	<key>control.center.flashlight.button</key>
+	<string>電筒</string>
+	<key>control.center.hotspot.button</key>
+	<string>個人熱點</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>低電量模式</string>
+	<key>control.center.magnifier.button</key>
+	<string>放大鏡</string>
+	<key>control.center.mute.button</key>
+	<string>靜音</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>新鎖定畫面</string>
+	<key>control.center.orientation.button</key>
+	<string>鎖定方向</string>
+	<key>control.center.personal.hotspot</key>
+	<string>個人熱點</string>
+	<key>control.center.record.screenshot</key>
+	<string>錄影螢幕</string>
+	<key>control.center.showing</key>
+	<string>控制中心</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>高亮度</string>
+	<key>flash.level.low</key>
+	<string>低亮度</string>
+	<key>flash.level.medium</key>
+	<string>中亮度</string>
+</dict>
+</plist>

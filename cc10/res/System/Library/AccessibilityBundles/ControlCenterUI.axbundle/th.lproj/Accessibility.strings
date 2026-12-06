@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>โหมดเครื่องบิน</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>บลูทูธ</string>
+	<key>control.center.brightness.slider</key>
+	<string>ความสว่าง</string>
+	<key>control.center.calculator.button</key>
+	<string>เครื่องคิดเลข</string>
+	<key>control.center.camera.button</key>
+	<string>กล้อง</string>
+	<key>control.center.cellular.data.button</key>
+	<string>ข้อมูลเซลลูลาร์</string>
+	<key>control.center.clock.button</key>
+	<string>นาฬิกานับถอยหลัง</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>ห้ามรบกวน</string>
+	<key>control.center.flashlight.button</key>
+	<string>ไฟฉาย</string>
+	<key>control.center.hotspot.button</key>
+	<string>ฮอตสปอตส่วนบุคคล</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>โหมดพลังงานต่ำ</string>
+	<key>control.center.magnifier.button</key>
+	<string>แว่นขยาย</string>
+	<key>control.center.mute.button</key>
+	<string>ปิดเสียง</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>หน้าจอล็อคใหม่</string>
+	<key>control.center.orientation.button</key>
+	<string>แนวการล็อค</string>
+	<key>control.center.personal.hotspot</key>
+	<string>ฮอตสปอตส่วนบุคคล</string>
+	<key>control.center.record.screenshot</key>
+	<string>อัดวิดีโอภาพหน้าจอ</string>
+	<key>control.center.showing</key>
+	<string>ศูนย์ควบคุม</string>
+	<key>control.center.taptoradar.button</key>
+	<string>แตะเพื่อใช้ Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>แสงสว่างมาก</string>
+	<key>flash.level.low</key>
+	<string>แสงสว่างน้อย</string>
+	<key>flash.level.medium</key>
+	<string>แสงสว่างปานกลาง</string>
+</dict>
+</plist>

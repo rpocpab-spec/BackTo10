@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AIRPLAY_MIRRORING_ONE_LINE</key>
+	<string>การสะท้อนภาพ AirPlay</string>
+	<key>AIRPLAY_MIRRORING_TWO_LINES</key>
+	<string>การสะท้อน
+ภาพ AirPlay</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>Apple Watch ใช้บลูทูธเพื่อเชื่อมต่อกับ iPhone และรับการแจ้งเตือน</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>ปิดบลูทูธหรือไม่</string>
+	<key>CANCEL</key>
+	<string>ยกเลิก</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_HIGH</key>
+	<string>แสงสว่างมาก</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_LOW</key>
+	<string>แสงสว่างน้อย</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_MEDIUM</key>
+	<string>แสงสว่างปานกลาง</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_FIVE_MINUTES</key>
+	<string>5 นาที</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_HOUR</key>
+	<string>1 ชั่วโมง</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_MINUTE</key>
+	<string>1 นาที</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_TWENTY_MINUTES</key>
+	<string>20 นาที</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_ONE_LINE</key>
+	<string>AirDrop: เฉพาะรายชื่อ</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_TWO_LINES</key>
+	<string>AirDrop:
+เฉพาะรายชื่อ</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_ONE_LINE</key>
+	<string>AirDrop: ทุกคน</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_TWO_LINES</key>
+	<string>AirDrop:
+ทุกคน</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_ONE_LINE</key>
+	<string>AirDrop: ปิดการรับแล้ว</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_TWO_LINES</key>
+	<string>AirDrop:
+ปิดการรับแล้ว</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_FOR_NOW_BUTTON</key>
+	<string>ปิดตอนนี้</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_BUTTON</key>
+	<string>ปิดจนถึงวันพรุ่งนี้</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_FOR_NOW_BUTTON</key>
+	<string>เปิดตอนนี้</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_BUTTON</key>
+	<string>เปิดจนถึงวันพรุ่งนี้</string>
+	<key>CONTROL_CENTER_FIRST_USE_CONTINUE_BUTTON</key>
+	<string>ดำเนินการต่อ</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION</key>
+	<string>แถบการควบคุม iPhone สิ่งที่กำลังเล่นอยู่ และบ้านจะอยู่แยกกัน ปัดเพื่อดูแถบควบคุมแต่ละแถบ</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPAD</key>
+	<string>แถบการควบคุม iPad สิ่งที่กำลังเล่นอยู่ และบ้านจะอยู่แยกกัน ปัดเพื่อดูแถบควบคุมแต่ละแถบ</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPOD</key>
+	<string>แถบการควบคุม iPod touch สิ่งที่กำลังเล่นอยู่ และบ้านจะอยู่แยกกัน ปัดเพื่อดูแถบควบคุมแต่ละแถบ</string>
+	<key>CONTROL_CENTER_FIRST_USE_TITLE</key>
+	<string>ศูนย์ควบคุม</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_CANCEL</key>
+	<string>ยกเลิก</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_ENABLE</key>
+	<string>เปิดใช้งาน</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_MESSAGE</key>
+	<string>การเปิดใช้งาน Night Shift จะปิดใช้งานการกลับสี คุณต้องการที่จะเปิดใช้งาน Night Shift หรือไม่</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_TITLE</key>
+	<string>เปิดใช้งาน Night Shift</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_SETTING_NAME</key>
+	<string>Night Shift</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_NAME</key>
+	<string>โหมดเครื่องบิน</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_OFF</key>
+	<string>โหมดเครื่องบิน: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_ON</key>
+	<string>โหมดเครื่องบิน: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_NAME</key>
+	<string>บลูทูธ</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_OFF</key>
+	<string>บลูทูธ: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_ON</key>
+	<string>บลูทูธ: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_FOR_NOW_FORMAT</key>
+	<string>Night Shift: ปิดตอนนี้</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_FORMAT</key>
+	<string>Night Shift: ปิดจนถึง %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: ปิดจนถึงวันพรุ่งนี้</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_FOR_NOW_FORMAT</key>
+	<string>Night Shift: เปิดตอนนี้</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_FORMAT</key>
+	<string>Night Shift: เปิดจนถึง %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: เปิดจนถึงวันพรุ่งนี้</string>
+	<key>CONTROL_CENTER_STATUS_DND_NAME</key>
+	<string>ห้ามรบกวน</string>
+	<key>CONTROL_CENTER_STATUS_DND_OFF</key>
+	<string>ห้ามรบกวน: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_DND_ON</key>
+	<string>ห้ามรบกวน: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_DATE_TIME</key>
+	<string>จะกลับไปทำต่อในวันที่ %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TODAY_TIME</key>
+	<string>จะกลับไปทำต่อเวลา %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TOMORROW_TIME</key>
+	<string>จะกลับไปทำต่อวันพรุ่งนี้เวลา %@</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_OFF_FORMAT</key>
+	<string>%@: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_ON_FORMAT</key>
+	<string>%@: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_UNAVAILABLE_FORMAT</key>
+	<string>%@ ไม่พร้อม</string>
+	<key>CONTROL_CENTER_STATUS_HOTSPOT_NAME</key>
+	<string>ฮอตสปอตส่วนบุคคล</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_NAME</key>
+	<string>การปิดเสียง</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_OFF</key>
+	<string>การปิดเสียง: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_ON</key>
+	<string>การปิดเสียง: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: ปิดจนถึง %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: ปิดจนถึง %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_SUNSET_FORMAT</key>
+	<string>%@: ปิดจนกระทั่งดวงอาทิตย์ตก</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: เปิดจนถึง %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: เปิดจนถึง %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_SUNRISE_FORMAT</key>
+	<string>%@: เปิดจนกระทั่งดวงอาทิตย์ขึ้น</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_MUTE_NAME</key>
+	<string>การล็อคแนวและการปิดเสียง</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_NAME</key>
+	<string>การล็อคแนว</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_OFF</key>
+	<string>การล็อคแนว: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_ON</key>
+	<string>การล็อคแนว: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_NAME</key>
+	<string>การล็อคแนวตั้ง</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_OFF</key>
+	<string>การล็อคแนวตั้ง: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_ON</key>
+	<string>การล็อคแนวตั้ง: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_NAME</key>
+	<string>Wi-Fi</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_OFF</key>
+	<string>Wi-Fi: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_ON</key>
+	<string>Wi-Fi: เปิดแล้ว</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_NAME</key>
+	<string>WLAN</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_OFF</key>
+	<string>WLAN: ปิด</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_ON</key>
+	<string>WLAN: เปิดแล้ว</string>
+	<key>OK</key>
+	<string>ตกลง</string>
+	<key>TURN_OFF</key>
+	<string>ปิดใช้</string>
+	<key>TURN_ON</key>
+	<string>เปิดใช้</string>
+</dict>
+</plist>

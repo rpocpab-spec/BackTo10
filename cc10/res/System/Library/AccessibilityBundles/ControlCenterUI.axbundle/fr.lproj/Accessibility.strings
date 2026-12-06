@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Mode Avion</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Luminosité</string>
+	<key>control.center.calculator.button</key>
+	<string>Calculette</string>
+	<key>control.center.camera.button</key>
+	<string>Appareil photo</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Données cellulaires</string>
+	<key>control.center.clock.button</key>
+	<string>Minuteur</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Ne pas déranger</string>
+	<key>control.center.flashlight.button</key>
+	<string>Lampe torche</string>
+	<key>control.center.hotspot.button</key>
+	<string>Partage de connexion</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Mode économie d’énergie</string>
+	<key>control.center.magnifier.button</key>
+	<string>Loupe</string>
+	<key>control.center.mute.button</key>
+	<string>Couper le son</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Nouvel écran de verrouillage</string>
+	<key>control.center.orientation.button</key>
+	<string>Verrouiller l’orientation</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Partage de connexion</string>
+	<key>control.center.record.screenshot</key>
+	<string>Capture vidéo de l’écran</string>
+	<key>control.center.showing</key>
+	<string>Centre de contrôle</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Toucher pour ouvrir Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Éclairage vif</string>
+	<key>flash.level.low</key>
+	<string>Éclairage faible</string>
+	<key>flash.level.medium</key>
+	<string>Éclairage moyen</string>
+</dict>
+</plist>

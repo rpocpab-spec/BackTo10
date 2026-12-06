@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>نمط الطيران</string>
+	<key>control.center.artrace.button</key>
+	<string>سباق فني</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>الإضاءة</string>
+	<key>control.center.calculator.button</key>
+	<string>الحاسبة</string>
+	<key>control.center.camera.button</key>
+	<string>الكاميرا</string>
+	<key>control.center.cellular.data.button</key>
+	<string>البيانات الخلوية</string>
+	<key>control.center.clock.button</key>
+	<string>المؤقت</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>عدم الإزعاج</string>
+	<key>control.center.flashlight.button</key>
+	<string>مصباح يدوي</string>
+	<key>control.center.hotspot.button</key>
+	<string>نقطة اتصال شخصية</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>نمط الطاقة المنخفضة</string>
+	<key>control.center.magnifier.button</key>
+	<string>المكبر</string>
+	<key>control.center.mute.button</key>
+	<string>كتم</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>شاشة قفل جديدة</string>
+	<key>control.center.orientation.button</key>
+	<string>قفل الاتجاه</string>
+	<key>control.center.personal.hotspot</key>
+	<string>نقطة اتصال شخصية</string>
+	<key>control.center.record.screenshot</key>
+	<string>تسجيل لقطة الشاشة</string>
+	<key>control.center.showing</key>
+	<string>مركز التحكم</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>ضوء ساطع</string>
+	<key>flash.level.low</key>
+	<string>ضوء خفيف</string>
+	<key>flash.level.medium</key>
+	<string>ضوء متوسط</string>
+</dict>
+</plist>

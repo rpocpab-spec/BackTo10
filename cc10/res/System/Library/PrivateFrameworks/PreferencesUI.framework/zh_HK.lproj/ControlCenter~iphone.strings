@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>在鎖定畫面中存取</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>在 App 中存取</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>允許在 App 中取用「控制中心」。如停用時，你仍可從主畫面取用「控制中心」。</string>
+	<key>CONTROLCENTER</key>
+	<string>控制中心</string>
+	<key>SWIPE_FOOTER</key>
+	<string>允許在鎖定畫面中取用「控制中心」。</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>從螢幕下方向上掃即可檢視「控制中心」。</string>
+</dict>
+</plist>

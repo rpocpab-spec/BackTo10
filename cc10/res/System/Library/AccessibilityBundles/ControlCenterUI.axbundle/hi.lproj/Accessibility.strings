@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>विमान मोड</string>
+	<key>control.center.artrace.button</key>
+	<string>आर्टरेस</string>
+	<key>control.center.bluetooth.button</key>
+	<string>ब्लूटूथ</string>
+	<key>control.center.brightness.slider</key>
+	<string>ब्राइटनेस</string>
+	<key>control.center.calculator.button</key>
+	<string>कैल्क्यूलेटर</string>
+	<key>control.center.camera.button</key>
+	<string>कैमरा</string>
+	<key>control.center.cellular.data.button</key>
+	<string>मोबाइल डेटा</string>
+	<key>control.center.clock.button</key>
+	<string>टाइमर</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>विश्राम मोड</string>
+	<key>control.center.flashlight.button</key>
+	<string>टॉर्च</string>
+	<key>control.center.hotspot.button</key>
+	<string>निजी हॉटस्पॉट</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>निम्न पावर मोड</string>
+	<key>control.center.magnifier.button</key>
+	<string>आवर्धक</string>
+	<key>control.center.mute.button</key>
+	<string>म्यूट करें</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>नई लॉकस्क्रीन</string>
+	<key>control.center.orientation.button</key>
+	<string>लॉक ओरिएंटेशन</string>
+	<key>control.center.personal.hotspot</key>
+	<string>निजी हॉटस्पॉट</string>
+	<key>control.center.record.screenshot</key>
+	<string>स्क्रीनशॉट रिकॉर्ड करें</string>
+	<key>control.center.showing</key>
+	<string>नियंत्रण केंद्र</string>
+	<key>control.center.taptoradar.button</key>
+	<string>रडार के लिए टैप करें</string>
+	<key>control.center.wifi.button</key>
+	<string>वाई-फ़ाई</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>तेज़ प्रकाश</string>
+	<key>flash.level.low</key>
+	<string>निम्न प्रकाश</string>
+	<key>flash.level.medium</key>
+	<string>मध्यम प्रकाश</string>
+</dict>
+</plist>

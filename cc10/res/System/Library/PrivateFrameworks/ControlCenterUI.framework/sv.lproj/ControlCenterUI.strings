@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AIRPLAY_MIRRORING_ONE_LINE</key>
+	<string>AirPlay-dubblering</string>
+	<key>AIRPLAY_MIRRORING_TWO_LINES</key>
+	<string>AirPlay-
+dubblering</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>Apple Watch använder Bluetooth för anslutning till iPhone och för att ta emot notiser</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>Vill du stänga av Bluetooth?</string>
+	<key>CANCEL</key>
+	<string>Avbryt</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_HIGH</key>
+	<string>Starkt ljus</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_LOW</key>
+	<string>Svagt ljus</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_MEDIUM</key>
+	<string>Medelstarkt ljus</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_FIVE_MINUTES</key>
+	<string>5 minuter</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_HOUR</key>
+	<string>1 timme</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_MINUTE</key>
+	<string>1 minut</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_TWENTY_MINUTES</key>
+	<string>20 minuter</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_ONE_LINE</key>
+	<string>AirDrop: Bara kontakter</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_TWO_LINES</key>
+	<string>AirDrop:
+Bara kontakter</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_ONE_LINE</key>
+	<string>AirDrop: Alla</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_TWO_LINES</key>
+	<string>AirDrop:
+Alla</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_ONE_LINE</key>
+	<string>AirDrop: Mottagning av</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_TWO_LINES</key>
+	<string>AirDrop:
+Mottagning av</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_FOR_NOW_BUTTON</key>
+	<string>Stäng av just nu</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_BUTTON</key>
+	<string>Stäng av tills imorgon</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_FOR_NOW_BUTTON</key>
+	<string>Slå på just nu</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_BUTTON</key>
+	<string>Slå på tills imorgon</string>
+	<key>CONTROL_CENTER_FIRST_USE_CONTINUE_BUTTON</key>
+	<string>Fortsätt</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION</key>
+	<string>iPhone-reglage, Spelas nu och Hem har egna kort. Svep om du vill visa dem.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPAD</key>
+	<string>iPad-reglage, Spelas nu och Hem har egna kort. Svep om du vill visa dem.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPOD</key>
+	<string>iPod touch-reglage, Spelas nu och Hem har egna kort. Svep om du vill visa dem.</string>
+	<key>CONTROL_CENTER_FIRST_USE_TITLE</key>
+	<string>Kontrollcenter</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_CANCEL</key>
+	<string>Avbryt</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_ENABLE</key>
+	<string>Aktivera</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_MESSAGE</key>
+	<string>Om du aktiverar Night Shift avaktiveras invertering av färger. Vill du aktivera Night Shift?</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_TITLE</key>
+	<string>Aktivera Night Shift</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_SETTING_NAME</key>
+	<string>Night Shift</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_NAME</key>
+	<string>Flygplansläge</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_OFF</key>
+	<string>Flygplansläge: Av</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_ON</key>
+	<string>Flygplansläge: På</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_NAME</key>
+	<string>Bluetooth</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_OFF</key>
+	<string>Bluetooth: Av</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_ON</key>
+	<string>Bluetooth: På</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_FOR_NOW_FORMAT</key>
+	<string>Night Shift: Av just nu</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_FORMAT</key>
+	<string>Night Shift: Av till %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: Av till imorgon</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_FOR_NOW_FORMAT</key>
+	<string>Night Shift: På just nu</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_FORMAT</key>
+	<string>Night Shift: På till %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: På till imorgon</string>
+	<key>CONTROL_CENTER_STATUS_DND_NAME</key>
+	<string>Stör ej</string>
+	<key>CONTROL_CENTER_STATUS_DND_OFF</key>
+	<string>Stör ej: Av</string>
+	<key>CONTROL_CENTER_STATUS_DND_ON</key>
+	<string>Stör ej: På</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_DATE_TIME</key>
+	<string>Återupptas %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TODAY_TIME</key>
+	<string>Återupptas kl. %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TOMORROW_TIME</key>
+	<string>Återupptas imorgon kl. %@</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_OFF_FORMAT</key>
+	<string>%@: Av</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_ON_FORMAT</key>
+	<string>%@: På</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_UNAVAILABLE_FORMAT</key>
+	<string>%@ inte tillgänglig</string>
+	<key>CONTROL_CENTER_STATUS_HOTSPOT_NAME</key>
+	<string>Internetdelning</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_NAME</key>
+	<string>Ljud av</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_OFF</key>
+	<string>Ljud av: Av</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_ON</key>
+	<string>Ljud av: På</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: Av till %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: Av till %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_SUNSET_FORMAT</key>
+	<string>%@: Av till solnedgången</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: På till %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: På till %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_SUNRISE_FORMAT</key>
+	<string>%@: På till soluppgången</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_MUTE_NAME</key>
+	<string>Riktningslås/Ljud av</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_NAME</key>
+	<string>Riktningslås</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_OFF</key>
+	<string>Riktningslås: Av</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_ON</key>
+	<string>Riktningslås: På</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_NAME</key>
+	<string>Låst i stående riktning</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_OFF</key>
+	<string>Stående riktningslås: Av</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_ON</key>
+	<string>Stående riktningslås: På</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_NAME</key>
+	<string>Wi-Fi</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_OFF</key>
+	<string>Wi-Fi: Av</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_ON</key>
+	<string>Wi-Fi: På</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_NAME</key>
+	<string>WLAN</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_OFF</key>
+	<string>WLAN: Av</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_ON</key>
+	<string>WLAN: På</string>
+	<key>OK</key>
+	<string>OK</string>
+	<key>TURN_OFF</key>
+	<string>Stäng av</string>
+	<key>TURN_ON</key>
+	<string>Slå på</string>
+</dict>
+</plist>

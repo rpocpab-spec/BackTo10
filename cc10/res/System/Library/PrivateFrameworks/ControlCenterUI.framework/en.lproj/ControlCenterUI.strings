@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AIRPLAY_MIRRORING_ONE_LINE</key>
+	<string>AirPlay Mirroring</string>
+	<key>AIRPLAY_MIRRORING_TWO_LINES</key>
+	<string>AirPlay
+Mirroring</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>Apple Watch uses Bluetooth to connect to iPhone and receive notifications</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>Turn off Bluetooth?</string>
+	<key>CANCEL</key>
+	<string>Cancel</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_HIGH</key>
+	<string>Bright Light</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_LOW</key>
+	<string>Low Light</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_MEDIUM</key>
+	<string>Medium Light</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_FIVE_MINUTES</key>
+	<string>5 Minutes</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_HOUR</key>
+	<string>1 Hour</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_MINUTE</key>
+	<string>1 Minute</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_TWENTY_MINUTES</key>
+	<string>20 Minutes</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_ONE_LINE</key>
+	<string>AirDrop: Contacts Only</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_TWO_LINES</key>
+	<string>AirDrop:
+Contacts Only</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_ONE_LINE</key>
+	<string>AirDrop: Everyone</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_TWO_LINES</key>
+	<string>AirDrop:
+Everyone</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_ONE_LINE</key>
+	<string>AirDrop: Receiving Off</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_TWO_LINES</key>
+	<string>AirDrop:
+Receiving Off</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_FOR_NOW_BUTTON</key>
+	<string>Turn Off For Now</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_BUTTON</key>
+	<string>Turn Off Until Tomorrow</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_FOR_NOW_BUTTON</key>
+	<string>Turn On For Now</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_BUTTON</key>
+	<string>Turn On Until Tomorrow</string>
+	<key>CONTROL_CENTER_FIRST_USE_CONTINUE_BUTTON</key>
+	<string>Continue</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION</key>
+	<string>iPhone controls, Now Playing, and Home each have their own cards. Swipe to see each one.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPAD</key>
+	<string>iPad controls, Now Playing, and Home each have their own cards. Swipe to see each one.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPOD</key>
+	<string>iPod touch controls, Now Playing, and Home each have their own cards. Swipe to see each one.</string>
+	<key>CONTROL_CENTER_FIRST_USE_TITLE</key>
+	<string>Control Center</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_CANCEL</key>
+	<string>Cancel</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_ENABLE</key>
+	<string>Enable</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_MESSAGE</key>
+	<string>Enabling Night Shift will disable Invert Colors. Would you like to enable Night Shift?</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_TITLE</key>
+	<string>Enable Night Shift</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_SETTING_NAME</key>
+	<string>Night Shift</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_NAME</key>
+	<string>Airplane Mode</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_OFF</key>
+	<string>Airplane Mode: Off</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_ON</key>
+	<string>Airplane Mode: On</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_NAME</key>
+	<string>Bluetooth</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_OFF</key>
+	<string>Bluetooth: Off</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_ON</key>
+	<string>Bluetooth: On</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_FOR_NOW_FORMAT</key>
+	<string>Night Shift: Off For Now</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_FORMAT</key>
+	<string>Night Shift: Off Until %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: Off Until Tomorrow</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_FOR_NOW_FORMAT</key>
+	<string>Night Shift: On For Now</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_FORMAT</key>
+	<string>Night Shift: On Until %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: On Until Tomorrow</string>
+	<key>CONTROL_CENTER_STATUS_DND_NAME</key>
+	<string>Do Not Disturb</string>
+	<key>CONTROL_CENTER_STATUS_DND_OFF</key>
+	<string>Do Not Disturb: Off</string>
+	<key>CONTROL_CENTER_STATUS_DND_ON</key>
+	<string>Do Not Disturb: On</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_DATE_TIME</key>
+	<string>Will Resume on %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TODAY_TIME</key>
+	<string>Will Resume at %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TOMORROW_TIME</key>
+	<string>Will Resume Tomorrow, %@</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_OFF_FORMAT</key>
+	<string>%@: Off</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_ON_FORMAT</key>
+	<string>%@: On</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_UNAVAILABLE_FORMAT</key>
+	<string>%@ Not Available</string>
+	<key>CONTROL_CENTER_STATUS_HOTSPOT_NAME</key>
+	<string>Personal Hotspot</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_NAME</key>
+	<string>Mute</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_OFF</key>
+	<string>Mute: Off</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_ON</key>
+	<string>Mute: On</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: Off Until %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: Off Until %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_SUNSET_FORMAT</key>
+	<string>%@: Off Until Sunset</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: On Until %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: On Until %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_SUNRISE_FORMAT</key>
+	<string>%@: On Until Sunrise</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_MUTE_NAME</key>
+	<string>Orientation Lock/Mute</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_NAME</key>
+	<string>Orientation Lock</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_OFF</key>
+	<string>Orientation Lock: Off</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_ON</key>
+	<string>Orientation Lock: On</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_NAME</key>
+	<string>Portrait Orientation Lock</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_OFF</key>
+	<string>Portrait Orientation Lock: Off</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_ON</key>
+	<string>Portrait Orientation Lock: On</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_NAME</key>
+	<string>Wi-Fi</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_OFF</key>
+	<string>Wi-Fi: Off</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_ON</key>
+	<string>Wi-Fi: On</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_NAME</key>
+	<string>WLAN</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_OFF</key>
+	<string>WLAN: Off</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_ON</key>
+	<string>WLAN: On</string>
+	<key>OK</key>
+	<string>OK</string>
+	<key>TURN_OFF</key>
+	<string>Turn Off</string>
+	<key>TURN_ON</key>
+	<string>Turn On</string>
+</dict>
+</plist>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Mod Avion</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Luminozitate</string>
+	<key>control.center.calculator.button</key>
+	<string>Calculator</string>
+	<key>control.center.camera.button</key>
+	<string>Cameră</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Date celulare</string>
+	<key>control.center.clock.button</key>
+	<string>Temporizator</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Nu deranjați</string>
+	<key>control.center.flashlight.button</key>
+	<string>Lanternă</string>
+	<key>control.center.hotspot.button</key>
+	<string>Hotspot personal</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Mod consum redus</string>
+	<key>control.center.magnifier.button</key>
+	<string>Lupă</string>
+	<key>control.center.mute.button</key>
+	<string>Activare mod mut</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Ecran de blocare nou</string>
+	<key>control.center.orientation.button</key>
+	<string>Blocare orientare</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Hotspot personal</string>
+	<key>control.center.record.screenshot</key>
+	<string>Înregistrați o captură de ecran</string>
+	<key>control.center.showing</key>
+	<string>Centru de control</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Apăsați pentru Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Lumină puternică</string>
+	<key>flash.level.low</key>
+	<string>Lumină slabă</string>
+	<key>flash.level.medium</key>
+	<string>Lumină medie</string>
+</dict>
+</plist>

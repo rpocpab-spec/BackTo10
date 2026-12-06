@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Uso in aereo</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Luminosità</string>
+	<key>control.center.calculator.button</key>
+	<string>Calcolatrice</string>
+	<key>control.center.camera.button</key>
+	<string>Fotocamera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Dati cellulare</string>
+	<key>control.center.clock.button</key>
+	<string>Timer</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Non disturbare</string>
+	<key>control.center.flashlight.button</key>
+	<string>Torcia</string>
+	<key>control.center.hotspot.button</key>
+	<string>Hotspot personale</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Risparmio energetico</string>
+	<key>control.center.magnifier.button</key>
+	<string>Lente d'ingrandimento</string>
+	<key>control.center.mute.button</key>
+	<string>Muto</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Nuova schermata di blocco</string>
+	<key>control.center.orientation.button</key>
+	<string>Blocca orientamento</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Hotspot personale</string>
+	<key>control.center.record.screenshot</key>
+	<string>Registra istantanea schermo</string>
+	<key>control.center.showing</key>
+	<string>Centro di Controllo</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Luminosità intensa</string>
+	<key>flash.level.low</key>
+	<string>Luminosità bassa</string>
+	<key>flash.level.medium</key>
+	<string>Luminosità intermedia</string>
+</dict>
+</plist>

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AIRPLAY_MIRRORING_ONE_LINE</key>
+	<string>AirPlay Yansıtma</string>
+	<key>AIRPLAY_MIRRORING_TWO_LINES</key>
+	<string>AirPlay
+Yansıtma</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>Apple Watch, iPhone'a bağlanmak ve bildirimleri almak için Bluetooth'u kullanır</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>Bluetooth kapatılsın mı?</string>
+	<key>CANCEL</key>
+	<string>Vazgeç</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_HIGH</key>
+	<string>Parlak Işık</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_LOW</key>
+	<string>Az Işık</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_MEDIUM</key>
+	<string>Normal Işık</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_FIVE_MINUTES</key>
+	<string>5 Dakika</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_HOUR</key>
+	<string>1 Saat</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_MINUTE</key>
+	<string>1 Dakika</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_TWENTY_MINUTES</key>
+	<string>20 Dakika</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_ONE_LINE</key>
+	<string>AirDrop: Sadece Kişiler</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_TWO_LINES</key>
+	<string>AirDrop:
+Sadece Kişiler</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_ONE_LINE</key>
+	<string>AirDrop: Herkes</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_TWO_LINES</key>
+	<string>AirDrop:
+Herkes</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_ONE_LINE</key>
+	<string>AirDrop: Alma Kapalı</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_TWO_LINES</key>
+	<string>AirDrop:
+Alma Kapalı</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_FOR_NOW_BUTTON</key>
+	<string>Şimdilik Kapalı</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_BUTTON</key>
+	<string>Yarına Kadar Kapalı</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_FOR_NOW_BUTTON</key>
+	<string>Şimdilik Aç</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_BUTTON</key>
+	<string>Yarına Kadar Aç</string>
+	<key>CONTROL_CENTER_FIRST_USE_CONTINUE_BUTTON</key>
+	<string>Sürdür</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION</key>
+	<string>iPhone denetimleri, Şu An Çalınan ve Ev uygulaması ayrı kartlara sahip. Her birini görmek için kaydırın.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPAD</key>
+	<string>iPad denetimleri, Şu An Çalınan ve Ev uygulaması ayrı kartlara sahip. Her birini görmek için kaydırın.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPOD</key>
+	<string>iPod touch denetimleri, Şu An Çalınan ve Ev uygulaması ayrı kartlara sahip. Her birini görmek için kaydırın.</string>
+	<key>CONTROL_CENTER_FIRST_USE_TITLE</key>
+	<string>Denetim Merkezi</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_CANCEL</key>
+	<string>Vazgeç</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_ENABLE</key>
+	<string>Etkinleştir</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_MESSAGE</key>
+	<string>Night Shift'i etkinleştirme Renkleri Tersine Çevir'i etkisizleştirecektir. Night Shift'i etkinleştirmek istiyor musunuz?</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_TITLE</key>
+	<string>Night Shift'i Etkinleştir</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_SETTING_NAME</key>
+	<string>Night Shift</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_NAME</key>
+	<string>Uçak Modu</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_OFF</key>
+	<string>Uçak Modu: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_ON</key>
+	<string>Uçak Modu: Açık</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_NAME</key>
+	<string>Bluetooth</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_OFF</key>
+	<string>Bluetooth: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_ON</key>
+	<string>Bluetooth: Açık</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_FOR_NOW_FORMAT</key>
+	<string>Night Shift: Şimdilik Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_FORMAT</key>
+	<string>Night Shift: Şuna Dek Kapalı: %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: Yarına Kadar Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_FOR_NOW_FORMAT</key>
+	<string>Night Shift: Şimdilik Açık</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_FORMAT</key>
+	<string>Night Shift: Şuna Dek Açık: %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_FORMAT</key>
+	<string>Night Shift: Yarına Kadar Açık</string>
+	<key>CONTROL_CENTER_STATUS_DND_NAME</key>
+	<string>Rahatsız Etme</string>
+	<key>CONTROL_CENTER_STATUS_DND_OFF</key>
+	<string>Rahatsız Etme: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_DND_ON</key>
+	<string>Rahatsız Etme: Açık</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_DATE_TIME</key>
+	<string>%@ Tarihinde Devam Edecek</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TODAY_TIME</key>
+	<string>Şu Saatte Devam Edecek: %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TOMORROW_TIME</key>
+	<string>Yarın %@ İtibarıyla Devam Edecek</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_OFF_FORMAT</key>
+	<string>%@: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_ON_FORMAT</key>
+	<string>%@: Açık</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_UNAVAILABLE_FORMAT</key>
+	<string>%@ Kullanılamıyor</string>
+	<key>CONTROL_CENTER_STATUS_HOTSPOT_NAME</key>
+	<string>Kişisel Erişim Noktası</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_NAME</key>
+	<string>Sesi Kapat</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_OFF</key>
+	<string>Sesi Kapat: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_ON</key>
+	<string>Sesi Kapat: Açık</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: Şuna Dek Kapalı: %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: Şuna Dek Kapalı: %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_SUNSET_FORMAT</key>
+	<string>%@: Gün Batımına Dek Yok</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_PLURAL</key>
+	<string>%@: Şuna Dek Açık: %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_SINGULAR</key>
+	<string>%@: Şuna Dek Açık: %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_SUNRISE_FORMAT</key>
+	<string>%@: Gün Doğumuna Dek Var</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_MUTE_NAME</key>
+	<string>Yön Kilidi/Sesi Kapat</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_NAME</key>
+	<string>Yön Kilidi</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_OFF</key>
+	<string>Yön Kilidi: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_ON</key>
+	<string>Yön Kilidi: Açık</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_NAME</key>
+	<string>Düşey Yöne Kilitleme</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_OFF</key>
+	<string>Düşey Yöne Kilitleme: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_ON</key>
+	<string>Düşey Yöne Kilitleme: Açık</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_NAME</key>
+	<string>Wi-Fi</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_OFF</key>
+	<string>Wi-Fi: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_ON</key>
+	<string>Wi-Fi: Açık</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_NAME</key>
+	<string>WLAN</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_OFF</key>
+	<string>WLAN: Kapalı</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_ON</key>
+	<string>WLAN: Açık</string>
+	<key>OK</key>
+	<string>Tamam</string>
+	<key>TURN_OFF</key>
+	<string>Kapat</string>
+	<key>TURN_ON</key>
+	<string>Aç</string>
+</dict>
+</plist>

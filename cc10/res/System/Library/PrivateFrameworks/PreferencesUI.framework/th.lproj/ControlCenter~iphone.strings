@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>การเข้าถึงหน้าจอล็อค</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>เข้าถึงจากภายในแอพ</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>อนุญาตให้เข้าถึงศูนย์ควบคุมจากภายในแอพ ถ้าปิดอยู่ คุณยังสามารถเข้าถึงศูนย์ควบคุมได้จากหน้าจอโฮม</string>
+	<key>CONTROLCENTER</key>
+	<string>ศูนย์ควบคุม</string>
+	<key>SWIPE_FOOTER</key>
+	<string>อนุญาตการเข้าถึงศูนย์ควบคุมบนหน้าจอล็อค</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>ปัดจากด้านล่างหน้าจอขึ้นเพื่อให้ศูนย์ควบคุมปรากฏขึ้น</string>
+</dict>
+</plist>

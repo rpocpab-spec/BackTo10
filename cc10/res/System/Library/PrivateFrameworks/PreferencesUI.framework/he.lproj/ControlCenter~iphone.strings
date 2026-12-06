@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>גישה ממסך הנעילה</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>גישה מתוך יישומים</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>אפשר/י גישה למרכז הבקרה מתוך היישומים. כשאפשרות זו כבויה, עדיין ניתן לגשת למרכז הבקרה מתוך מסך הבית.</string>
+	<key>CONTROLCENTER</key>
+	<string>מרכז הבקרה</string>
+	<key>SWIPE_FOOTER</key>
+	<string>אפשר/י גישה ל״מרכז הבקרה״ ממסך הנעילה.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>החלק/י מתחתית המסך כלפי מעלה על-מנת להציג את ״מרכז הבקרה״.</string>
+</dict>
+</plist>

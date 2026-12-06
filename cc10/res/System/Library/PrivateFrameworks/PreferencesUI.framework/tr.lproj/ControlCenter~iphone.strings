@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Kilitli Ekranda Erişim</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Uygulama İçinden Erişim</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Uygulamaların içinden Denetim Merkezi’ne erişime izin verin. Bu seçenek etkin olmasa bile, Denetim Merkezi’ne Ana ekrandan erişebilirsiniz.</string>
+	<key>CONTROLCENTER</key>
+	<string>Denetim Merkezi</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Kilitli ekranda Denetim Merkezi erişimine izin verin.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Denetim Merkezi’ni görüntülemek için ekranı en alt noktasından yukarı doğru kaydırın.</string>
+</dict>
+</plist>

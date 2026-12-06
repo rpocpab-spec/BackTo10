@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Airplane Mode</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Brightness</string>
+	<key>control.center.calculator.button</key>
+	<string>Calculator</string>
+	<key>control.center.camera.button</key>
+	<string>Camera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Mobile data</string>
+	<key>control.center.clock.button</key>
+	<string>Timer</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Do Not Disturb</string>
+	<key>control.center.flashlight.button</key>
+	<string>Torch</string>
+	<key>control.center.hotspot.button</key>
+	<string>Personal hotspot</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Low power mode</string>
+	<key>control.center.magnifier.button</key>
+	<string>Magnifier</string>
+	<key>control.center.mute.button</key>
+	<string>Mute</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>New Lockscreen</string>
+	<key>control.center.orientation.button</key>
+	<string>Lock orientation</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Personal hotspot</string>
+	<key>control.center.record.screenshot</key>
+	<string>Record screenshot</string>
+	<key>control.center.showing</key>
+	<string>Control Centre</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Bright Light</string>
+	<key>flash.level.low</key>
+	<string>Low Light</string>
+	<key>flash.level.medium</key>
+	<string>Medium Light</string>
+</dict>
+</plist>

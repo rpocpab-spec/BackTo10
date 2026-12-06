@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Aceder com o ecrã bloqueado</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Acesso a partir de aplicações</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Permitir acesso à central de controlo a partir das aplicações. Se desativar esta opção, pode continuar a aceder a partir do ecrã principal.</string>
+	<key>CONTROLCENTER</key>
+	<string>Central de controlo</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Permitir aceder à central de controlo com o ecrã bloqueado.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Para ver a central de controlo, passe o dedo para cima, desde a parte de baixo do ecrã.</string>
+</dict>
+</plist>

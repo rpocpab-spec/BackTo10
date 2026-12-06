@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Zugriff im Sperrbildschirm</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Zugriff von Apps aus</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Zugriff auf das Kontrollzentrum von Apps aus erlauben. Der Zugriff auf das Kontrollzentrum vom Home-Bildschirm ist weiterhin möglich, wenn diese Option deaktiviert ist.</string>
+	<key>CONTROLCENTER</key>
+	<string>Kontrollzentrum</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Zugriff auf das Kontrollzentrum im Sperrbildschirm erlauben.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Zum Anzeigen des Kontrollzentrums vom unteren Bildschirmrand nach oben streichen.</string>
+</dict>
+</plist>

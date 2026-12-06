@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Mode Avió</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Brillantor</string>
+	<key>control.center.calculator.button</key>
+	<string>Calculadora</string>
+	<key>control.center.camera.button</key>
+	<string>Càmera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Dades mòbils</string>
+	<key>control.center.clock.button</key>
+	<string>Temporitzador</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>No molestar</string>
+	<key>control.center.flashlight.button</key>
+	<string>Llum de flaix</string>
+	<key>control.center.hotspot.button</key>
+	<string>Compartir Internet</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Mode de baix consum</string>
+	<key>control.center.magnifier.button</key>
+	<string>Lupa</string>
+	<key>control.center.mute.button</key>
+	<string>Silenci</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Pantalla bloquejada nova</string>
+	<key>control.center.orientation.button</key>
+	<string>Orientació del bloqueig</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Compartir Internet</string>
+	<key>control.center.record.screenshot</key>
+	<string>Gravar captura de pantalla</string>
+	<key>control.center.showing</key>
+	<string>Centre de control</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Prem‑per‑fer‑Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Llum brillant</string>
+	<key>flash.level.low</key>
+	<string>Llum tènue</string>
+	<key>flash.level.medium</key>
+	<string>Llum mitjana</string>
+</dict>
+</plist>

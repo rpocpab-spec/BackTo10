@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Zrakoplovni mod</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Svjetlina</string>
+	<key>control.center.calculator.button</key>
+	<string>Kalkulator</string>
+	<key>control.center.camera.button</key>
+	<string>Kamera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Mobilni podaci</string>
+	<key>control.center.clock.button</key>
+	<string>Brojač</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Zabrana ometanja</string>
+	<key>control.center.flashlight.button</key>
+	<string>Ručna svjetiljka</string>
+	<key>control.center.hotspot.button</key>
+	<string>Osobni hotspot</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Mod slabog napajanja</string>
+	<key>control.center.magnifier.button</key>
+	<string>Povećalo</string>
+	<key>control.center.mute.button</key>
+	<string>Bez zvuka</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Novi zaključani zaslon</string>
+	<key>control.center.orientation.button</key>
+	<string>Zaključaj orijentaciju</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Osobni hotspot</string>
+	<key>control.center.record.screenshot</key>
+	<string>Snimi sliku zaslona</string>
+	<key>control.center.showing</key>
+	<string>Kontrolni centar</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Dodirnite-za-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Jako svjetlo</string>
+	<key>flash.level.low</key>
+	<string>Slabo svjetlo</string>
+	<key>flash.level.medium</key>
+	<string>Srednje svjetlo</string>
+</dict>
+</plist>

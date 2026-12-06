@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Akses pada Skrin Kunci</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Akses Dalam App</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Benarkan akses ke Pusat Kawalan dalam app. Apabila dinyahdayakan, anda masih boleh mengakses Pusat Kawalan daripada Skrin Utama.</string>
+	<key>CONTROLCENTER</key>
+	<string>Pusat Kawalan</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Benarkan akses ke Pusat Kawalan pada skrin kunci.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Leret ke atas dari bawah skrin untuk melihat Pusat Kawalan.</string>
+</dict>
+</plist>

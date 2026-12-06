@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Přístup při uzamčení</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Přístup v aplikacích</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Povolit přístup k Ovládacímu centru v aplikacích. I když je tato volba vypnuta, můžete Ovládací centrum stále otvírat z plochy.</string>
+	<key>CONTROLCENTER</key>
+	<string>Ovládací centrum</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Povolit přístup k Ovládacímu centru na uzamčené obrazovce.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Přejetím nahoru od dolního okraje obrazovky zobrazíte Ovládací centrum.</string>
+</dict>
+</plist>

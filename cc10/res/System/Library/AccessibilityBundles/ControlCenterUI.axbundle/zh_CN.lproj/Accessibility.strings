@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>飞行模式</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>蓝牙</string>
+	<key>control.center.brightness.slider</key>
+	<string>亮度</string>
+	<key>control.center.calculator.button</key>
+	<string>计算器</string>
+	<key>control.center.camera.button</key>
+	<string>相机</string>
+	<key>control.center.cellular.data.button</key>
+	<string>蜂窝移动数据</string>
+	<key>control.center.clock.button</key>
+	<string>计时器</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>勿扰模式</string>
+	<key>control.center.flashlight.button</key>
+	<string>手电筒</string>
+	<key>control.center.hotspot.button</key>
+	<string>个人热点</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>低电量模式</string>
+	<key>control.center.magnifier.button</key>
+	<string>放大器</string>
+	<key>control.center.mute.button</key>
+	<string>静音</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>新锁屏</string>
+	<key>control.center.orientation.button</key>
+	<string>锁定方向</string>
+	<key>control.center.personal.hotspot</key>
+	<string>个人热点</string>
+	<key>control.center.record.screenshot</key>
+	<string>录制屏幕快照</string>
+	<key>control.center.showing</key>
+	<string>控制中心</string>
+	<key>control.center.taptoradar.button</key>
+	<string>轻点来报告 Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>无线局域网</string>
+	<key>flash.level.high</key>
+	<string>强光</string>
+	<key>flash.level.low</key>
+	<string>弱光</string>
+	<key>flash.level.medium</key>
+	<string>中等</string>
+</dict>
+</plist>

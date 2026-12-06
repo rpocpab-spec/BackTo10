@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>ロック画面でのアクセス</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>App内でのアクセス</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>App内でコントロールセンターへのアクセスを許可します。無効のときでも、ホーム画面からはコントロールセンターにアクセスできます。</string>
+	<key>CONTROLCENTER</key>
+	<string>コントロールセンター</string>
+	<key>SWIPE_FOOTER</key>
+	<string>ロック画面でコントロールセンターへのアクセスを許可します。</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>コントロールセンターを表示するには画面下部から上にスワイプします。</string>
+</dict>
+</plist>

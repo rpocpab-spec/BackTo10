@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Mod Pesawat</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Kecerahan</string>
+	<key>control.center.calculator.button</key>
+	<string>Kalkulator</string>
+	<key>control.center.camera.button</key>
+	<string>Kamera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Data selular</string>
+	<key>control.center.clock.button</key>
+	<string>Pemasa</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Jangan Ganggu</string>
+	<key>control.center.flashlight.button</key>
+	<string>Lampu Suluh</string>
+	<key>control.center.hotspot.button</key>
+	<string>Hotspot peribadi</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Mod kuasa rendah</string>
+	<key>control.center.magnifier.button</key>
+	<string>Kanta Pembesar</string>
+	<key>control.center.mute.button</key>
+	<string>Senyap</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Skrin Kunci Baru</string>
+	<key>control.center.orientation.button</key>
+	<string>Kunci orientasi</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Hotspot peribadi</string>
+	<key>control.center.record.screenshot</key>
+	<string>Rakam gambar skrin</string>
+	<key>control.center.showing</key>
+	<string>Pusat Kawalan</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Ketik untuk Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Lampu Cerah</string>
+	<key>flash.level.low</key>
+	<string>Lampu Malap</string>
+	<key>flash.level.medium</key>
+	<string>Lampu Sederhana</string>
+</dict>
+</plist>

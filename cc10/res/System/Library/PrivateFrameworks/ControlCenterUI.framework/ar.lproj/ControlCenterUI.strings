@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AIRPLAY_MIRRORING_ONE_LINE</key>
+	<string>انعكاس AirPlay</string>
+	<key>AIRPLAY_MIRRORING_TWO_LINES</key>
+	<string>انعكاس
+AirPlay</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>تستخدم Apple Watch الـ Bluetooth للاتصال بالـ iPhone واستلام الإشعارات</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>هل تريد إيقاف الـ Bluetooth؟</string>
+	<key>CANCEL</key>
+	<string>إلغاء</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_HIGH</key>
+	<string>ضوء ساطع</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_LOW</key>
+	<string>ضوء خفيف</string>
+	<key>CONTROL_CENTER_ACTION_FLASHLIGHT_MEDIUM</key>
+	<string>ضوء متوسط</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_FIVE_MINUTES</key>
+	<string>٥ دقائق</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_HOUR</key>
+	<string>ساعة واحدة</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_ONE_MINUTE</key>
+	<string>دقيقة واحدة</string>
+	<key>CONTROL_CENTER_ACTION_TIMER_TWENTY_MINUTES</key>
+	<string>٢٠ دقيقة</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_ONE_LINE</key>
+	<string>‏AirDrop: جهات الاتصال فقط</string>
+	<key>CONTROL_CENTER_AIRDROP_CONTACTS_TWO_LINES</key>
+	<string>‏AirDrop:
+جهات الاتصال</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_ONE_LINE</key>
+	<string>‏AirDrop: الجميع</string>
+	<key>CONTROL_CENTER_AIRDROP_EVERYONE_TWO_LINES</key>
+	<string>‏AirDrop:
+الجميع</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_ONE_LINE</key>
+	<string>‏AirDrop: الاستلام متوقف</string>
+	<key>CONTROL_CENTER_AIRDROP_RECEIVING_OFF_TWO_LINES</key>
+	<string>‏AirDrop
+الاستلام متوقف</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_FOR_NOW_BUTTON</key>
+	<string>إيقاف الآن</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_BUTTON</key>
+	<string>إيقاف حتى الغد</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_FOR_NOW_BUTTON</key>
+	<string>تشغيل الآن</string>
+	<key>CONTROL_CENTER_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_BUTTON</key>
+	<string>تشغيل حتى الغد</string>
+	<key>CONTROL_CENTER_FIRST_USE_CONTINUE_BUTTON</key>
+	<string>متابعة</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION</key>
+	<string>لكل من عناصر تحكم الـ iPhone، و"جاري التشغيل"، و"المنزل" بطاقته الخاصة. قم بالتحريك لرؤية كل بطاقة.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPAD</key>
+	<string>لكل من عناصر تحكم الـ iPad، و"جاري التشغيل"، و"المنزل" بطاقته الخاصة. قم بالتحريك لرؤية كل بطاقة.</string>
+	<key>CONTROL_CENTER_FIRST_USE_EXPLANATION_IPOD</key>
+	<string>لكل من عناصر تحكم الـ iPod touch، و"جاري التشغيل"، و"المنزل" بطاقته الخاصة. قم بالتحريك لرؤية كل بطاقة.</string>
+	<key>CONTROL_CENTER_FIRST_USE_TITLE</key>
+	<string>مركز التحكم</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_CANCEL</key>
+	<string>إلغاء</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_ENABLE</key>
+	<string>تمكين</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_MESSAGE</key>
+	<string>سيؤدي تمكين Night Shift إلى تعطيل عكس الألوان. هل ترغب في تمكين Night Shift؟</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_DISABLE_ACCESSIBILITY_SCREEN_FILTERS_TITLE</key>
+	<string>تمكين Night Shift</string>
+	<key>CONTROL_CENTER_NIGHT_SHIFT_SETTING_NAME</key>
+	<string>Night Shift</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_NAME</key>
+	<string>نمط الطيران</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_OFF</key>
+	<string>نمط الطيران: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_AIRPLANE_MODE_ON</key>
+	<string>نمط الطيران: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_NAME</key>
+	<string>Bluetooth</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_OFF</key>
+	<string>الـ Bluetooth: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_BLUETOOTH_ON</key>
+	<string>الـ Bluetooth: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_FOR_NOW_FORMAT</key>
+	<string>‏Night Shift: متوقف الآن</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_FORMAT</key>
+	<string>‏Night Shift: متوقف حتى %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_OFF_UNTIL_TOMORROW_FORMAT</key>
+	<string>‏Night Shift: متوقف حتى الغد</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_FOR_NOW_FORMAT</key>
+	<string>‏Night Shift: قيد التشغيل الآن</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_FORMAT</key>
+	<string>‏Night Shift: قيد التشغيل حتى %@</string>
+	<key>CONTROL_CENTER_STATUS_BLUE_LIGHT_TURN_ON_UNTIL_TOMORROW_FORMAT</key>
+	<string>‏Night Shift: قيد التشغيل حتى الغد</string>
+	<key>CONTROL_CENTER_STATUS_DND_NAME</key>
+	<string>عدم الإزعاج</string>
+	<key>CONTROL_CENTER_STATUS_DND_OFF</key>
+	<string>عدم الإزعاج: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_DND_ON</key>
+	<string>عدم الإزعاج: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_DATE_TIME</key>
+	<string>سيتم الاستئناف في %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TODAY_TIME</key>
+	<string>سيتم الاستئناف الساعة %@</string>
+	<key>CONTROL_CENTER_STATUS_DND_RESUME_TOMORROW_TIME</key>
+	<string>سيتم الاستئناف غدًا، %@</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_OFF_FORMAT</key>
+	<string>‏%@: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_ON_FORMAT</key>
+	<string>‏%@: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_GENERIC_UNAVAILABLE_FORMAT</key>
+	<string>‏%@ غير متوفر</string>
+	<key>CONTROL_CENTER_STATUS_HOTSPOT_NAME</key>
+	<string>نقطة اتصال شخصية</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_NAME</key>
+	<string>كتم الصوت</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_OFF</key>
+	<string>كتم الصوت: إيقاف</string>
+	<key>CONTROL_CENTER_STATUS_MUTE_ON</key>
+	<string>كتم الصوت: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_PLURAL</key>
+	<string>‏%@: متوقف حتى %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_FORMAT_SINGULAR</key>
+	<string>‏%@: متوقف حتى %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_OFF_UNTIL_SUNSET_FORMAT</key>
+	<string>‏%@: متوقف حتى الغروب</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_PLURAL</key>
+	<string>‏%@: قيد التشغيل حتى %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_FORMAT_SINGULAR</key>
+	<string>‏%@: قيد التشغيل حتى %@</string>
+	<key>CONTROL_CENTER_STATUS_NIGHT_SHIFT_ON_UNTIL_SUNRISE_FORMAT</key>
+	<string>‏%@: قيد التشغيل حتى الشروق</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_MUTE_NAME</key>
+	<string>قفل الاتجاه/كتم الصوت</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_NAME</key>
+	<string>قفل الاتجاه</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_OFF</key>
+	<string>قفل الاتجاه: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_ORIENTATION_LOCK_ON</key>
+	<string>قفل الاتجاه: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_NAME</key>
+	<string>قفل الاتجاه الرأسي</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_OFF</key>
+	<string>قفل الاتجاه الرأسي: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_PORTRAIT_ORIENTATION_LOCK_ON</key>
+	<string>قفل الاتجاه الرأسي: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_NAME</key>
+	<string>Wi-Fi</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_OFF</key>
+	<string>الـ Wi-Fi: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_WIFI_ON</key>
+	<string>الـ Wi-Fi: قيد التشغيل</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_NAME</key>
+	<string>WLAN</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_OFF</key>
+	<string>الـ WLAN: متوقف</string>
+	<key>CONTROL_CENTER_STATUS_WLAN_ON</key>
+	<string>الـ WLAN: قيد التشغيل</string>
+	<key>OK</key>
+	<string>موافق</string>
+	<key>TURN_OFF</key>
+	<string>إيقاف</string>
+	<key>TURN_ON</key>
+	<string>تشغيل</string>
+</dict>
+</plist>

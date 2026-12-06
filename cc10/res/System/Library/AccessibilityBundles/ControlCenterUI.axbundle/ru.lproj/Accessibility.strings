@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Авиарежим</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Яркость</string>
+	<key>control.center.calculator.button</key>
+	<string>Калькулятор</string>
+	<key>control.center.camera.button</key>
+	<string>Фотокамера</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Сотовые данные</string>
+	<key>control.center.clock.button</key>
+	<string>Таймер</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Не беспокоить</string>
+	<key>control.center.flashlight.button</key>
+	<string>Электрический фонарик</string>
+	<key>control.center.hotspot.button</key>
+	<string>Режим модема</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Режим энергосбережения</string>
+	<key>control.center.magnifier.button</key>
+	<string>Лупа</string>
+	<key>control.center.mute.button</key>
+	<string>Выключить звук</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Новый экран блокировки</string>
+	<key>control.center.orientation.button</key>
+	<string>Заблокировать ориентацию</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Режим модема</string>
+	<key>control.center.record.screenshot</key>
+	<string>Запись экрана</string>
+	<key>control.center.showing</key>
+	<string>Пункт управления</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi‑Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Яркий свет</string>
+	<key>flash.level.low</key>
+	<string>Слабый свет</string>
+	<key>flash.level.medium</key>
+	<string>Средний свет</string>
+</dict>
+</plist>

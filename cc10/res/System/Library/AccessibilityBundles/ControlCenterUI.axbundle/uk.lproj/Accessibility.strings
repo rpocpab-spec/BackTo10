@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Режим польоту</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Яскравість</string>
+	<key>control.center.calculator.button</key>
+	<string>Калькулятор</string>
+	<key>control.center.camera.button</key>
+	<string>Камера</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Стільникові дані</string>
+	<key>control.center.clock.button</key>
+	<string>Таймер</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Не турбувати</string>
+	<key>control.center.flashlight.button</key>
+	<string>Ліхтарик</string>
+	<key>control.center.hotspot.button</key>
+	<string>Власний хот-спот</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Режим низького заряду</string>
+	<key>control.center.magnifier.button</key>
+	<string>Лупа</string>
+	<key>control.center.mute.button</key>
+	<string>Вимкнути звук</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Новий екран під замком</string>
+	<key>control.center.orientation.button</key>
+	<string>Закріпити екран</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Власний хот-спот</string>
+	<key>control.center.record.screenshot</key>
+	<string>Записати знімок екрана</string>
+	<key>control.center.showing</key>
+	<string>Центр керування</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Торкніть-для-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Яскраве світло</string>
+	<key>flash.level.low</key>
+	<string>Тьмяне світло</string>
+	<key>flash.level.medium</key>
+	<string>Помірне світло</string>
+</dict>
+</plist>

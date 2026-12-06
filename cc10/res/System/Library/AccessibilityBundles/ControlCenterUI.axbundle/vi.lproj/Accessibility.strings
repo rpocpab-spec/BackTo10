@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Chế độ Máy bay</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Độ sáng</string>
+	<key>control.center.calculator.button</key>
+	<string>Máy tính</string>
+	<key>control.center.camera.button</key>
+	<string>Camera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Dữ liệu di động</string>
+	<key>control.center.clock.button</key>
+	<string>Hẹn giờ</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Không Làm phiền</string>
+	<key>control.center.flashlight.button</key>
+	<string>Đèn pin</string>
+	<key>control.center.hotspot.button</key>
+	<string>Điểm truy cập cá nhân</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Chế độ nguồn điện thấp</string>
+	<key>control.center.magnifier.button</key>
+	<string>Kính lúp</string>
+	<key>control.center.mute.button</key>
+	<string>Tắt tiếng</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Màn hình khóa mới</string>
+	<key>control.center.orientation.button</key>
+	<string>Khóa hướng</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Điểm truy cập cá nhân</string>
+	<key>control.center.record.screenshot</key>
+	<string>Chụp ảnh màn hình</string>
+	<key>control.center.showing</key>
+	<string>Trung tâm Kiểm soát</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Ánh sáng mạnh</string>
+	<key>flash.level.low</key>
+	<string>Ánh sáng yếu</string>
+	<key>flash.level.medium</key>
+	<string>Ánh sáng trung bình</string>
+</dict>
+</plist>

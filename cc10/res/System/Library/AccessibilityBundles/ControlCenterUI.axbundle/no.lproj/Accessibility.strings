@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>Flymodus</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>Lysstyrke</string>
+	<key>control.center.calculator.button</key>
+	<string>Kalkulator</string>
+	<key>control.center.camera.button</key>
+	<string>Kamera</string>
+	<key>control.center.cellular.data.button</key>
+	<string>Mobildata</string>
+	<key>control.center.clock.button</key>
+	<string>Nedtelling</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>Ikke forstyrr</string>
+	<key>control.center.flashlight.button</key>
+	<string>Lommelykt</string>
+	<key>control.center.hotspot.button</key>
+	<string>Delt Internett</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>Spareblussmodus</string>
+	<key>control.center.magnifier.button</key>
+	<string>Lupe</string>
+	<key>control.center.mute.button</key>
+	<string>Lyd av</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>Ny låst skjerm</string>
+	<key>control.center.orientation.button</key>
+	<string>Lås retning</string>
+	<key>control.center.personal.hotspot</key>
+	<string>Delt Internett</string>
+	<key>control.center.record.screenshot</key>
+	<string>Ta opp skjermaktivitet</string>
+	<key>control.center.showing</key>
+	<string>Kontrollsenter</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>Sterkt lys</string>
+	<key>flash.level.low</key>
+	<string>Svakt lys</string>
+	<key>flash.level.medium</key>
+	<string>Middels sterkt lys</string>
+</dict>
+</plist>

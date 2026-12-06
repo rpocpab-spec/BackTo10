@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCESS_ON_LOCKSCREEN</key>
+	<string>Accès sur écran verrouillé</string>
+	<key>ALLOWED_WITHIN_APPS</key>
+	<string>Accès à partir des apps</string>
+	<key>ALLOWED_WITHIN_APPS_FOOTER</key>
+	<string>Autorisez l’accès au centre de contrôle à partir des applications. Lorsqu’il est désactivé, vous pouvez y accéder depuis l’écran d’accueil.</string>
+	<key>CONTROLCENTER</key>
+	<string>Centre de contrôle</string>
+	<key>SWIPE_FOOTER</key>
+	<string>Autorisez l’accès au Centre de contrôle sur l’écran verrouillé.</string>
+	<key>SWIPE_INSTRUCTIONS</key>
+	<string>Balayez l’écran de bas en haut pour afficher le Centre de contrôle.</string>
+</dict>
+</plist>

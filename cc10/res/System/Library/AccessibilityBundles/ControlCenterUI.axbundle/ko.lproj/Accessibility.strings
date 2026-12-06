@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>control.center.airplanemode.button</key>
+	<string>에어플레인 모드</string>
+	<key>control.center.artrace.button</key>
+	<string>Artrace</string>
+	<key>control.center.bluetooth.button</key>
+	<string>Bluetooth</string>
+	<key>control.center.brightness.slider</key>
+	<string>밝기</string>
+	<key>control.center.calculator.button</key>
+	<string>계산기</string>
+	<key>control.center.camera.button</key>
+	<string>카메라</string>
+	<key>control.center.cellular.data.button</key>
+	<string>셀룰러 데이터</string>
+	<key>control.center.clock.button</key>
+	<string>타이머</string>
+	<key>control.center.donotdisturb.button</key>
+	<string>방해금지 모드</string>
+	<key>control.center.flashlight.button</key>
+	<string>손전등</string>
+	<key>control.center.hotspot.button</key>
+	<string>개인용 핫스팟</string>
+	<key>control.center.low.power.mode.button</key>
+	<string>저전력 모드</string>
+	<key>control.center.magnifier.button</key>
+	<string>확대기</string>
+	<key>control.center.mute.button</key>
+	<string>소리 끔</string>
+	<key>control.center.new.lockscreen.button</key>
+	<string>새로운 잠금 화면</string>
+	<key>control.center.orientation.button</key>
+	<string>화면 방향 고정</string>
+	<key>control.center.personal.hotspot</key>
+	<string>개인용 핫스팟</string>
+	<key>control.center.record.screenshot</key>
+	<string>스크린샷 찍기</string>
+	<key>control.center.showing</key>
+	<string>제어 센터</string>
+	<key>control.center.taptoradar.button</key>
+	<string>Tap-to-Radar</string>
+	<key>control.center.wifi.button</key>
+	<string>Wi-Fi</string>
+	<key>control.center.wlan.button</key>
+	<string>WLAN</string>
+	<key>flash.level.high</key>
+	<string>밝은 조명</string>
+	<key>flash.level.low</key>
+	<string>어두운 조명</string>
+	<key>flash.level.medium</key>
+	<string>중간 조명</string>
+</dict>
+</plist>
