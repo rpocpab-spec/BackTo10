@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  deb:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: brew install make ldid dpkg
+      - name: Install Theos
+        run: git clone --recursive --depth=1 https://github.com/theos/theos.git "$HOME/theos"
+      # pictures and wallpapers of iOS 10.3.3 extracted by recon.yml
+      - name: Put iOS 10 resources into the package
+        run: |
+          set -eu
+          mkdir -p layout/Library/BackTo10/Control layout/Library/BackTo10/Wallpaper
+          cp cc10/car/PrivateFrameworks_ControlCenterUI.framework/*.png layout/Library/BackTo10/Control/
+          cp cc10/car/PrivateFrameworks_ControlCenterUIKit.framework/*.png layout/Library/BackTo10/Control/
+          cp -R cc10/wall/Library/Wallpaper/. layout/Library/BackTo10/Wallpaper/
+          du -sh layout
+      - name: Build
+        run: |
+          export THEOS="$HOME/theos"
+          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
+          make package FINALPACKAGE=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BackTo10-deb
+          path: packages/*.deb
