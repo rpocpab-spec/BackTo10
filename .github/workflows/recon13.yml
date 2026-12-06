@@ -1,0 +1,100 @@
+name: recon13
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  cfstr10:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ipsw
+        run: |
+          brew tap blacktop/tap
+          brew trust --formula blacktop/tap/ipsw blacktop/tap/ipsw-frida || true
+          brew install blacktop/tap/ipsw && ipsw version
+
+      - name: Get iOS 10.3.3 rootfs (iPhone 7)
+        run: |
+          set -u
+          mkdir -p w && cd w
+          URL=$(ipsw download ipsw --device iPhone9,1 --version 10.3.3 --urls | grep -Eo 'https?://[^ "]+\.ipsw' | head -1)
+          case "$URL" in https://updates.cdn-apple.com/*|https://*.apple.com/*|http://updates-http.cdn-apple.com/*|http://*.apple.com/*) ;; *) echo "not an Apple URL: $URL"; exit 1;; esac
+          curl -fsSL --retry 3 -o fw.ipsw "$URL"
+          DMG=$(unzip -l fw.ipsw | awk '$4 ~ /\.dmg$/ {print $1, $4}' | sort -n | tail -1 | awk '{print $2}')
+          unzip -q fw.ipsw "$DMG" -d fs && rm fw.ipsw
+          mkdir -p mnt
+          hdiutil attach "fs/$DMG" -mountpoint "$PWD/mnt" -nobrowse -readonly
+
+      - name: Resolve CFStrings
+        run: |
+          set +e; set -u
+          cd w
+          OUT="$GITHUB_WORKSPACE/str10"
+          mkdir -p "$OUT"
+          D=$(ls mnt/System/Library/Caches/com.apple.dyld/dyld_shared_cache_arm64* 2>/dev/null | grep -v '\.map' | head -1)
+          D="$PWD/$D"
+          P=/System/Library/PrivateFrameworks
+          F=/System/Library/Frameworks
+          ipsw dyld macho "$D" $P/PhotoLibrary.framework/PhotoLibrary --loads > "$OUT/PhotoLibrary.loads.txt" 2>&1
+          ipsw dyld macho "$D" $F/UIKit.framework/UIKit --loads > "$OUT/UIKit.loads.txt" 2>&1
+          cat > "$GITHUB_WORKSPACE/cf.py" <<'PYEOF'
+          import struct, sys, re
+          D, OUT = sys.argv[1], sys.argv[2]
+          BASE = 0x180000000
+          MASK = 0xFFFFFFFFF
+          f = open(D, 'rb')
+          def rd(a, n):
+              f.seek(a - BASE)
+              return f.read(n)
+          def cstr(a):
+              return rd(a, 300).split(b'\0')[0].decode('utf8', 'replace')
+          def cfstr(a):
+              o = rd(a, 32)
+              if len(o) < 32:
+                  return None
+              isa, flags, p, ln = struct.unpack('<QQQQ', o)
+              if (flags & 0xffff) != 0x7c8:
+                  return None
+              return cstr(p & MASK)
+          with open(OUT + '/items-names.txt', 'w') as w:
+              for i in range(50):
+                  o = rd(0x1a205bcc0 + 48 * i, 48)
+                  p0, p1 = struct.unpack('<QQ', o[:16])
+                  a, b = p0 & MASK, p1 & MASK
+                  w.write('%d\t%r\t%r\t%r\t%r\n' % (i, cfstr(a) if a else None, cstr(a) if a else None, cfstr(b) if b else None, cstr(b) if b else None))
+          for img in ('PhotoLibrary', 'UIKit'):
+              txt = open(OUT + '/' + img + '.loads.txt').read()
+              lines = [l for l in txt.split('\n') if '__cfstring' in l]
+              w = open(OUT + '/' + img + '.cfstrings.txt', 'w')
+              w.write('# loads lines: %r\n' % lines)
+              start = None
+              size = None
+              for l in lines:
+                  nums = [int(x, 16) for x in re.findall(r'0x[0-9a-f]+', l)]
+                  for n in nums:
+                      if BASE <= n < BASE + 0x40000000 and cfstr(n) is not None and start is None:
+                          start = n
+                  for n in nums:
+                      if 0 < n < 0x400000 and size is None:
+                          size = n
+              w.write('# start=%r size=%r\n' % (start, size))
+              if start and size:
+                  for a in range(start, start + size, 32):
+                      s = cfstr(a)
+                      if s is not None:
+                          w.write('0x%x\t%s\n' % (a, s.replace('\n', '\\n')))
+              w.close()
+          PYEOF
+          python3 "$GITHUB_WORKSPACE/cf.py" "$D" "$OUT" > "$OUT/cf.log" 2>&1
+          ls -la "$OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add str10
+          git commit -m "recon13: CFStrings of UIKit and PhotoLibrary 10.3.3 [skip ci]" || true
+          git pull --rebase || true
+          git push || true
