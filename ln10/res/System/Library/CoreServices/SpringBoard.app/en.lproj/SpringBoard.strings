@@ -1,0 +1,1156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ACCEPT</key>
+	<string>Accept</string>
+	<key>ACCESSORY_LOW_POWER_MESSAGE</key>
+	<string>%@ battery remaining.</string>
+	<key>ACCESSORY_LOW_POWER_TITLE</key>
+	<string>%@: Battery is Low</string>
+	<key>ACTIVATION_FAILED_BODY</key>
+	<string>Contact your carrier if this problem continues to occur.</string>
+	<key>ACTIVATION_FAILED_BODY_SUPPORT</key>
+	<string>Contact your carrier at %@ from another phone if this problem continues to occur.</string>
+	<key>ACTIVATION_FAILED_IGNORE_BUTTON</key>
+	<string>Ignore</string>
+	<key>ACTIVATION_FAILED_RETRY_BUTTON</key>
+	<string>Try Again</string>
+	<key>ACTIVATION_FAILED_TITLE</key>
+	<string>iPhone is not Activated</string>
+	<key>ACTIVATION_REQUIRED</key>
+	<string>Activation Required</string>
+	<key>AFTERNOON1_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good afternoon, %@</string>
+	<key>AFTERNOON1_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good afternoon</string>
+	<key>AFTERNOON2_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good afternoon, %@</string>
+	<key>AFTERNOON2_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good afternoon</string>
+	<key>AIRPLANE_CANCEL</key>
+	<string>Cancel</string>
+	<key>AIRPLANE_CELL_PROMPT</key>
+	<string>You must disable airplane mode to access data.</string>
+	<key>AIRPLANE_CELL_PROMPT_SMS</key>
+	<string>You must disable airplane mode to send or receive messages.</string>
+	<key>AIRPLANE_DATA_OK</key>
+	<string>OK</string>
+	<key>AIRPLANE_DATA_PROMPT</key>
+	<string>Turn Off Airplane Mode or Use Wi-Fi to Access Data</string>
+	<key>AIRPLANE_DATA_PROMPT_NO_WIFI</key>
+	<string>Turn Off Airplane Mode to Access Data</string>
+	<key>AIRPLANE_DATA_PROMPT_WLAN</key>
+	<string>Turn Off Airplane Mode or Use WLAN to Access Data</string>
+	<key>AIRPLANE_DATA_SETTINGS</key>
+	<string>Settings</string>
+	<key>AIRPLANE_DISABLE</key>
+	<string>Disable</string>
+	<key>AIRPLANE_PROMPT</key>
+	<string>You must disable airplane mode to place a call.</string>
+	<key>ALARM_ALTERNATE_LABEL</key>
+	<string>Tap to snooze</string>
+	<key>ALARM_ALTERNATE_LABEL_SHORT</key>
+	<string>snooze</string>
+	<key>ALARM_DEFAULT_TITLE</key>
+	<string>Alarm</string>
+	<key>ALARM_LOCK_LABEL</key>
+	<string>Press home to stop</string>
+	<key>ALARM_LOCK_LABEL_SHORT</key>
+	<string>stop alarm</string>
+	<key>ALARM_OTHER_TIMEZONE_FORMAT</key>
+	<string>%1$@ (%2$@)</string>
+	<key>ALARM_SNOOZE</key>
+	<string>Snooze</string>
+	<key>ALARM_SNOOZE_TIME_REMAINING</key>
+	<string>%@ remaining</string>
+	<key>ALARM_SNOOZING</key>
+	<string>Snoozing:</string>
+	<key>ALARM_SNOOZING_TITLE</key>
+	<string>Snoozing</string>
+	<key>ALARM_STOP</key>
+	<string>Stop</string>
+	<key>ALARM_TITLE</key>
+	<string>Alarm</string>
+	<key>ALL_PENDING_DOWNLOADS_REMOVED_BODY</key>
+	<string>All downloads have been completed in iTunes on your computer.</string>
+	<key>ALL_PENDING_DOWNLOADS_REMOVED_OK</key>
+	<string>Dismiss</string>
+	<key>ALL_PENDING_DOWNLOADS_REMOVED_TITLE</key>
+	<string>Downloads Completed</string>
+	<key>ALPHANUMERIC_PASSCODE_CANCEL</key>
+	<string>Cancel</string>
+	<key>ALPHANUMERIC_PASSCODE_OK</key>
+	<string>OK</string>
+	<key>APP_BETA_EXPIRED_TITLE_WITH_NAME_FORMAT</key>
+	<string>“%@” Beta Has Expired</string>
+	<key>APP_BLACKLISTED_BODY</key>
+	<string>“%@” contains malware and cannot be opened. You should delete it from your device.</string>
+	<key>APP_BLACKLISTED_CANCEL</key>
+	<string>Cancel</string>
+	<key>APP_BLACKLISTED_TITLE_WITH_NAME_FORMAT</key>
+	<string>“%@” Contains Malware</string>
+	<key>APP_DOWNLOAD_QUEUE_ERROR</key>
+	<string>Cannot retrieve download information. Please connect with iTunes.</string>
+	<key>APP_FREE_DEVELOPER_PROFILE_NOT_TRUSTED_BODY_IPAD</key>
+	<string>Your device management settings do not allow using apps from developer “%@” on this iPad. You can allow using these apps in Settings.</string>
+	<key>APP_FREE_DEVELOPER_PROFILE_NOT_TRUSTED_BODY_IPHONE</key>
+	<string>Your device management settings do not allow using apps from developer “%@” on this iPhone. You can allow using these apps in Settings.</string>
+	<key>APP_FREE_DEVELOPER_PROFILE_NOT_TRUSTED_BODY_IPOD</key>
+	<string>Your device management settings do not allow using apps from developer “%@” on this iPod. You can allow using these apps in Settings.</string>
+	<key>APP_FREE_DEVELOPER_PROFILE_NOT_TRUSTED_CANCEL</key>
+	<string>Cancel</string>
+	<key>APP_FREE_DEVELOPER_PROFILE_NOT_TRUSTED_TITLE</key>
+	<string>Untrusted Developer</string>
+	<key>APP_PROFILE_EXPIRED_OK</key>
+	<string>OK</string>
+	<key>APP_PROFILE_EXPIRED_TITLE_WITH_NAME_FORMAT</key>
+	<string>“%@” Is No Longer Available</string>
+	<key>APP_PROFILE_NOT_TRUSTED_BODY_IPAD</key>
+	<string>“%@” has not been trusted on this iPad. Until this developer has been trusted, their enterprise apps will not be available for use.</string>
+	<key>APP_PROFILE_NOT_TRUSTED_BODY_IPHONE</key>
+	<string>“%@” has not been trusted on this iPhone. Until this developer has been trusted, their enterprise apps will not be available for use.</string>
+	<key>APP_PROFILE_NOT_TRUSTED_BODY_IPOD</key>
+	<string>“%@” has not been trusted on this iPod. Until this developer has been trusted, their enterprise apps will not be available for use.</string>
+	<key>APP_PROFILE_NOT_TRUSTED_CANCEL</key>
+	<string>Cancel</string>
+	<key>APP_PROFILE_NOT_TRUSTED_TITLE</key>
+	<string>Untrusted Enterprise Developer</string>
+	<key>APP_REPAIR_REQUIRES_NETWORK_MESSAGE_WITH_NAME_FORMAT_IPAD</key>
+	<string>A connection to the App Store is required for the first launch of “%@” on this iPad. Please connect to the Internet and try again.</string>
+	<key>APP_REPAIR_REQUIRES_NETWORK_MESSAGE_WITH_NAME_FORMAT_IPHONE</key>
+	<string>A connection to the App Store is required for the first launch of “%@” on this iPhone. Please connect to the Internet and try again.</string>
+	<key>APP_REPAIR_REQUIRES_NETWORK_MESSAGE_WITH_NAME_FORMAT_IPOD</key>
+	<string>A connection to the App Store is required for the first launch of “%@” on this iPod. Please connect to the Internet and try again.</string>
+	<key>APP_REPAIR_REQUIRES_NETWORK_OK</key>
+	<string>OK</string>
+	<key>APP_REPAIR_REQUIRES_NETWORK_TITLE</key>
+	<string>Unable to Verify App</string>
+	<key>ARRIVED_AT_HOME_SUGGESTION</key>
+	<string>Arrived at home</string>
+	<key>ARRIVED_AT_WORK_SUGGESTION</key>
+	<string>Arrived at work</string>
+	<key>AUTO_WIFI_SYNC_LOW_POWER</key>
+	<string>Automatic iTunes Wi-Fi Sync will resume when charged.</string>
+	<key>AUTO_WLAN_SYNC_LOW_POWER</key>
+	<string>Automatic iTunes WLAN Sync will resume when charged.</string>
+	<key>AWAY_ALERT_ALTERNATE_LABEL_FORMAT</key>
+	<string>Tap to %@</string>
+	<key>AWAY_LOCK_EMERGENCY_LABEL</key>
+	<string>slide for emergency</string>
+	<key>AWAY_LOCK_LABEL</key>
+	<string>slide to unlock</string>
+	<key>AWAY_LOCK_LABEL_FORMAT</key>
+	<string>slide to %@</string>
+	<key>AWAY_LOCK_LABEL_SHORT</key>
+	<string>unlock</string>
+	<key>AWAY_LOCK_TRY_AGAIN</key>
+	<string>try again</string>
+	<key>AWAY_MASKED_SMSES_LABEL</key>
+	<string>Text Messages</string>
+	<key>AWAY_MASKED_SMS_LABEL</key>
+	<string>Text Message</string>
+	<key>BACK</key>
+	<string>Back</string>
+	<key>BAD_SIM</key>
+	<string>Invalid SIM</string>
+	<key>BAD_SIM_STRING</key>
+	<string>Your SIM needs to be replaced. Please contact your service provider.</string>
+	<key>BAD_SIM_TITLE</key>
+	<string>SIM Failure</string>
+	<key>BATTERY_CHARGE_PERCENTAGE</key>
+	<string>%@ Charged</string>
+	<key>BATTERY_CHARGE_REMAINING</key>
+	<string>%@ Remaining</string>
+	<key>BATTERY_CHARGING</key>
+	<string>Battery Charging</string>
+	<key>BLOCKED</key>
+	<string>No Caller ID</string>
+	<key>BLUETOOTH_DEVICE_CONNECTED_SUGGESTION</key>
+	<string>Bluetooth device connected</string>
+	<key>BLUETOOTH_VOLUME</key>
+	<string>Bluetooth</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_MESSAGE</key>
+	<string>Apple Watch uses Bluetooth to connect to iPhone and receive notifications</string>
+	<key>BLUETOOTH_WATCH_CONFIRMATION_TITLE</key>
+	<string>Turn off Bluetooth?</string>
+	<key>BOOKMARK_FOLDER_NAME</key>
+	<string>Bookmarks</string>
+	<key>BRICKED_AND_SIM_LOCKED_STRING_IPAD</key>
+	<string>Insert a valid SIM with no PIN lock to activate iPad.</string>
+	<key>BRICKED_AND_SIM_LOCKED_STRING_IPHONE</key>
+	<string>Insert a valid SIM with no PIN lock to activate iPhone.</string>
+	<key>BULLETIN_LIST_CLEAR</key>
+	<string>Clear</string>
+	<key>BULLETIN_TO_DATE_FORMAT</key>
+	<string>thru %@</string>
+	<key>BULLETIN_TO_DATE_FORMAT_NEW</key>
+	<string> - %@</string>
+	<key>BULLETIN_TO_TIME_FORMAT</key>
+	<string>to %@</string>
+	<key>CALL</key>
+	<string>Call</string>
+	<key>CALLING</key>
+	<string>calling…</string>
+	<key>CALLING_LABEL_FORMAT</key>
+	<string>calling %@…</string>
+	<key>CALL_BACK</key>
+	<string>Call Back</string>
+	<key>CALL_FAILURE</key>
+	<string>Call Failure</string>
+	<key>CALL_FORWARDING_ACTIVE</key>
+	<string>Call Forwarding Active</string>
+	<key>CALL_PERMISSION_ALERT_CALL</key>
+	<string>Call</string>
+	<key>CALL_PERMISSION_ALERT_CANCEL</key>
+	<string>Cancel</string>
+	<key>CALL_WITH</key>
+	<string>Call with %@: %@</string>
+	<key>CANCEL</key>
+	<string>Cancel</string>
+	<key>CANCEL_DOWNLOAD_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Cancel Download</string>
+	<key>CARPLAY_CONNECTED_SUGGESTION</key>
+	<string>CarPlay connected</string>
+	<key>CARRIER_DEBUGGING_BODY</key>
+	<string>This device is configured to send diagnostic information to Apple.
+All usage information, including your personal information, will appear in the reports sent to Apple. Testers of this pre-release software are expected to submit this data.
+Should you have a business need to disable this feature please contact your employer for instructions.</string>
+	<key>CARRIER_DEBUGGING_TITLE</key>
+	<string>Configured for Diagnostics</string>
+	<key>CHARS_REMAINING</key>
+	<string>%@ characters remaining</string>
+	<key>CHAR_REMAINING</key>
+	<string>%@ character remaining</string>
+	<key>CLASS_0_ALERT_MESSAGE_FROM</key>
+	<string>Message from %@:</string>
+	<key>CLEANING_ICON_LABEL</key>
+	<string>Cleaning…</string>
+	<key>CLOSE</key>
+	<string>Close</string>
+	<key>COMMAND_TAB_DISCOVERABILITY</key>
+	<string>Switch App</string>
+	<key>COMMAND_TAB_SPRINGBOARD_DISPLAY_NAME</key>
+	<string>Home screen</string>
+	<key>CONFERENCE_CALL</key>
+	<string>Conference</string>
+	<key>CONFIRM_NEW_PASSCODE</key>
+	<string>Re-enter your new passcode</string>
+	<key>CONFIRM_NEW_PASSCODE_MISMATCH</key>
+	<string>The new passcodes did not match. %@</string>
+	<key>CONTINUITY_LOCATION_BASED_SUGGESTION</key>
+	<string>Based on your current location</string>
+	<key>CONTINUITY_ORIGINATOR_NAME_FORMAT</key>
+	<string>From “%@”</string>
+	<key>CORPORATE_LOCKED_LABEL</key>
+	<string>corporate personalization</string>
+	<key>CORPORATE_LOCKED_SIM_STRING</key>
+	<string>Your phone is tied to specific corporate-issued SIM cards.</string>
+	<key>COUNT_DOWN_TIMER_ENDED</key>
+	<string>Ended</string>
+	<key>COUNT_DOWN_TIMER_ENDS</key>
+	<string>Ends</string>
+	<key>COUNT_DOWN_TIMER_HMMSS_FORMAT</key>
+	<string>%1$@hr %2$@min %3$@sec</string>
+	<key>COUNT_DOWN_TIMER_MMSS_FORMAT</key>
+	<string>%1$@min %2$@sec</string>
+	<key>COUNT_DOWN_TIME_REACHED</key>
+	<string>Timer Done</string>
+	<key>Call Failure
+%@
+%@</key>
+	<string>Call Failure
+%@
+%@</string>
+	<key>Call failed</key>
+	<string>Call failed</string>
+	<key>DASHBOARD_BLOCK_EMERGENCY_BUTTON</key>
+	<string>Emergency</string>
+	<key>DATA_PLAN_ACTIVATED_FORMAT</key>
+	<string>Your %@ cellular data plan has been successfully activated.</string>
+	<key>DATA_PLAN_ACTIVATED_TITLE</key>
+	<string>Data Plan Activated</string>
+	<key>DATA_PLAN_ADD_EMPTY_BODY</key>
+	<string>There is no data remaining on your current plan. Would you like to add more data now? If you don’t add now, you can do it later in Settings.</string>
+	<key>DATA_PLAN_ADD_LOW_BODY</key>
+	<string>Only %@ of your data plan remains. Would you like to add more data to your plan now? If you don’t add now, you can do it later in Settings.</string>
+	<key>DATA_PLAN_ADD_TITLE</key>
+	<string>Cellular Data Plan Usage</string>
+	<key>DATA_PLAN_DISABLE_BODY</key>
+	<string>If you do not want to be asked about a cellular data plan, you can turn off Cellular Data in Settings.</string>
+	<key>DATA_PLAN_DISABLE_TITLE</key>
+	<string>Cellular Data</string>
+	<key>DATA_PLAN_FAILED_ACTIVATE_FORMAT</key>
+	<string>Your %@ cellular data plan did not successfully activate.</string>
+	<key>DATA_PLAN_FAILED_TITLE</key>
+	<string>Data Plan Activation Failure</string>
+	<key>DATA_PLAN_FAILED_TRY_AGAIN</key>
+	<string>Try Again</string>
+	<key>DATA_PLAN_FAILED_TRY_LATER</key>
+	<string>Cancel</string>
+	<key>DATA_PLAN_FAILED_UPDATE_FORMAT</key>
+	<string>Your %@ cellular data plan did not successfully update.</string>
+	<key>DATA_PLAN_LATER</key>
+	<string>Later</string>
+	<key>DATA_PLAN_NEW_ACCOUNT_BODY</key>
+	<string>You have not signed up for a data plan. Would you like to set up a new account? If you don’t, you can do it later in Settings.</string>
+	<key>DATA_PLAN_NEW_ACCOUNT_TITLE</key>
+	<string>Cellular Data Account</string>
+	<key>DATA_PLAN_NOW</key>
+	<string>Now</string>
+	<key>DATA_PLAN_UPDATED_FORMAT</key>
+	<string>Your %@ cellular data plan has been successfully updated.</string>
+	<key>DATA_PLAN_UPDATED_TITLE</key>
+	<string>Cellular Data Plan Updated</string>
+	<key>DEAD_RADIO_MESSAGE_DATA_ONLY</key>
+	<string>iPad cannot use cellular data. Restore from iTunes.
+www.apple.com/support</string>
+	<key>DEAD_RADIO_MESSAGE_TELEPHONY</key>
+	<string>iPhone cannot make or receive calls. Restore from iTunes.
+www.apple.com/support</string>
+	<key>DEAD_RADIO_TITLE</key>
+	<string>Restore Needed</string>
+	<key>DEPRECATED_32_BIT_APP_ACKNOWLEDGE</key>
+	<string>OK</string>
+	<key>DEPRECATED_32_BIT_APP_BODY_NO_UPDATE</key>
+	<string>This app will not work with iOS 11. The developer of this app will need to update it for compatibility.</string>
+	<key>DEPRECATED_32_BIT_APP_BODY_UPDATE_AVAILABLE</key>
+	<string>The version of “%@” you are using will not work with future versions of iOS. Update this app to improve its compatibility.</string>
+	<key>DEPRECATED_32_BIT_APP_SECONDARY_NO_UPDATE</key>
+	<string>Learn More</string>
+	<key>DEPRECATED_32_BIT_APP_SECONDARY_UPDATE_AVAILABLE</key>
+	<string>App Store</string>
+	<key>DEPRECATED_32_BIT_APP_TITLE</key>
+	<string>“%@” Needs to Be Updated</string>
+	<key>DEVELOPER_BUILD_EXPIRATION</key>
+	<string>A new iOS update is now available. Please update from the iOS %d beta.</string>
+	<key>DEVICE_CONNECTED_SUGGESTION_NAME_FORMAT</key>
+	<string>“%@” connected</string>
+	<key>DIAL</key>
+	<string>Dial</string>
+	<key>DISMISS_ALERT</key>
+	<string>Dismiss</string>
+	<key>DOCUMENT_ACCESS_CANCEL</key>
+	<string>Cancel</string>
+	<key>DOCUMENT_ACCESS_TITLE</key>
+	<string>Documents &amp; Data</string>
+	<key>DOCUMENT_ACCESS_WAITING_MESSAGE</key>
+	<string>Waiting for document access...</string>
+	<key>DONE</key>
+	<string>Done</string>
+	<key>DOWNLOADING_ICON_LABEL</key>
+	<string>Loading…</string>
+	<key>EMERGENCY_CALL</key>
+	<string>Emergency call</string>
+	<key>EMERGENCY_CALL_TITLE</key>
+	<string>Emergency
+Call</string>
+	<key>EMPTY_SEARCH_RESULT</key>
+	<string>(untitled)</string>
+	<key>ENABLE_LOW_POWER</key>
+	<string>Low Power Mode</string>
+	<key>ENTER_CURRENT_PASSCODE</key>
+	<string>To change your passcode, first enter your current passcode.</string>
+	<key>ENTER_NEW_PASSCODE</key>
+	<string>New Passcode</string>
+	<key>ENTER_PIN_TITLE</key>
+	<string>Enter PIN</string>
+	<key>ENTER_PUK_TITLE</key>
+	<string>Enter PUK</string>
+	<key>EVENING1_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good evening, %@</string>
+	<key>EVENING1_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good evening</string>
+	<key>EVENING2_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good evening, %@</string>
+	<key>EVENING2_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good evening</string>
+	<key>EXPIRED_FORMAT</key>
+	<string>Your rental period for “%@” has expired</string>
+	<key>FAIRPLAY_FAMILY_LEAVE_ALERT_MESSAGE</key>
+	<string>To use it, you must buy it from the App Store.</string>
+	<key>FAIRPLAY_FAMILY_LEAVE_ALERT_TITLE</key>
+	<string>This app is no longer shared with you.</string>
+	<key>FAIRPLAY_FAMILY_LEAVE_APP_STORE</key>
+	<string>View in App Store</string>
+	<key>FAIRPLAY_FAMILY_LEAVE_CANCEL</key>
+	<string>Cancel</string>
+	<key>FIXED_DIALING_LOCKED_SIM_STRING</key>
+	<string>Your SIM has fixed number dialing active. You will only be able to make emergency calls.</string>
+	<key>FIXED_DIALING_LOCKED_SIM_TITLE</key>
+	<string>Fixed Number Dialing Active</string>
+	<key>GAMECENTER_DELETE_STATS_BODY</key>
+	<string>You will no longer be listed on leaderboards for “%@”.</string>
+	<key>GAMECENTER_DELETE_STATS_CANCEL</key>
+	<string>Keep</string>
+	<key>GAMECENTER_DELETE_STATS_DELETE</key>
+	<string>Remove</string>
+	<key>GAMECENTER_DELETE_STATS_TITLE</key>
+	<string>Remove “%@” from Game Center?</string>
+	<key>GENERIC_DEVICE_CONNECTED_SUGGESTION</key>
+	<string>Device connected</string>
+	<key>HEADPHONES_CONNECTED_SUGGESTION</key>
+	<string>Audio connection</string>
+	<key>HEADPHONES_VOLUME</key>
+	<string>Headphones</string>
+	<key>HEALTHKIT_DELETE_DATA_BODY</key>
+	<string>You have data from “%@” in your Health data.</string>
+	<key>HEALTHKIT_DELETE_DATA_CANCEL</key>
+	<string>Keep</string>
+	<key>HEALTHKIT_DELETE_DATA_DELETE</key>
+	<string>Delete</string>
+	<key>HEALTHKIT_DELETE_DATA_TITLE</key>
+	<string>Health Data from “%@”</string>
+	<key>HIGH_VOLUME</key>
+	<string>High Volume</string>
+	<key>HOME_SCREEN_SHORTCUT_DISCOVERABILITY</key>
+	<string>Go to Home Screen</string>
+	<key>INCOMING_CALL_FORWARDED</key>
+	<string>Incoming Call Forwarded</string>
+	<key>INSTALLING_ICON_LABEL</key>
+	<string>Installing…</string>
+	<key>INTERNET_TETHERING_MULTIPLE_HOSTS</key>
+	<string>Personal Hotspot: %@ Connections</string>
+	<key>INTERNET_TETHERING_SINGLE_HOST</key>
+	<string>Personal Hotspot: %@ Connection</string>
+	<key>IN_CALL_LAUNCH_ALERT</key>
+	<string>Cellular data connections are not available during this call.</string>
+	<key>IN_CALL_LAUNCH_OK</key>
+	<string>OK</string>
+	<key>IPHONE_TOO_HOT</key>
+	<string>Temperature</string>
+	<key>IPHOTO_LAUNCH_ALERT_MESSAGE_POSTMIGRATION</key>
+	<string>iPhoto is not supported on iOS 8. Launch Photos to access your photos and videos.</string>
+	<key>IPHOTO_LAUNCH_ALERT_MESSAGE_PREMIGRATION</key>
+	<string>iPhoto is not supported on iOS 8. Your photos and image adjustments will be preserved in Photos.</string>
+	<key>IPHOTO_LAUNCH_ALERT_TITLE_POSTMIGRATION</key>
+	<string>Your iPhoto data has been migrated to Photos</string>
+	<key>IPHOTO_LAUNCH_ALERT_TITLE_PREMIGRATION</key>
+	<string>Migrate data from iPhoto to Photos</string>
+	<key>IPHOTO_LAUNCH_BUTTON_CANCEL</key>
+	<string>Cancel</string>
+	<key>IPHOTO_LAUNCH_BUTTON_LEARN_MORE</key>
+	<string>Learn More</string>
+	<key>IPHOTO_LAUNCH_BUTTON_MIGRATE</key>
+	<string>Migrate</string>
+	<key>IPOD</key>
+	<string>iPod</string>
+	<key>IPOD_ONLY</key>
+	<string>iPod</string>
+	<key>LIQUID_DETECTION_CHARGING_DISABLED_ACTION_CLOSE</key>
+	<string>Close</string>
+	<key>LIQUID_DETECTION_CHARGING_DISABLED_ACTION_LOW_POWER</key>
+	<string>Low Power Mode</string>
+	<key>LIQUID_DETECTION_CHARGING_DISABLED_ALERT_MESSAGE</key>
+	<string>To protect your iPhone, the Lightning connector has been disabled. You will be unable to charge until the liquid detection icon no longer appears in the status bar.</string>
+	<key>LIQUID_DETECTION_CHARGING_DISABLED_ALERT_MESSAGE_FORMAT</key>
+	<string>%@
+
+%@</string>
+	<key>LIQUID_DETECTION_CHARGING_DISABLED_ALERT_TITLE</key>
+	<string>Liquid Detected</string>
+	<key>LIQUID_DETECTION_DISCONNECT_ACCESSORY_ALERT_ACTION_DISMISS</key>
+	<string>dismiss</string>
+	<key>LIQUID_DETECTION_DISCONNECT_ACCESSORY_ALERT_ACTION_OVERRIDE</key>
+	<string>override</string>
+	<key>LIQUID_DETECTION_DISCONNECT_ACCESSORY_ALERT_MESSAGE</key>
+	<string>There is liquid inside the Lightning connector of your iPhone. Allow the connector to dry before connecting an accessory.</string>
+	<key>LIQUID_DETECTION_DISCONNECT_ACCESSORY_ALERT_MESSAGE_FORMAT</key>
+	<string>%@
+%@</string>
+	<key>LIQUID_DETECTION_DISCONNECT_ACCESSORY_ALERT_TITLE</key>
+	<string>Disconnect Lightning Accessory</string>
+	<key>LIQUID_DETECTION_LIGHTNING_PORT_DAMAGE_MESSAGE</key>
+	<string>Using the Lightning connector now may damage your iPhone.</string>
+	<key>LOCATION_COPIED_IN_APP_SUGGESTION_FORMAT</key>
+	<string>Recently copied in %@</string>
+	<key>LOCATION_DIRECTION_LAUNCH_SUGGESTION_FORMAT</key>
+	<string>Get Directions to “%@” in %@</string>
+	<key>LOCATION_DONATED_IN_APP_SUGGESTION_FORMAT</key>
+	<string>Recently viewed in %@</string>
+	<key>LOCATION_RIDE_LAUNCH_SUGGESTION_FORMAT</key>
+	<string>Get a Ride to “%@” with %@</string>
+	<key>LOCKED_SIM</key>
+	<string>Locked SIM</string>
+	<key>LOCKED_SIM_TITLE</key>
+	<string>Incorrect SIM</string>
+	<key>LOCKSCREEN_SOFTWARE_UPGRADE_ALERT_MESSAGE_IPAD</key>
+	<string>Your iPad has been updated to iOS %@</string>
+	<key>LOCKSCREEN_SOFTWARE_UPGRADE_ALERT_MESSAGE_IPHONE</key>
+	<string>Your iPhone has been updated to iOS %@</string>
+	<key>LOCKSCREEN_SOFTWARE_UPGRADE_ALERT_MESSAGE_IPOD</key>
+	<string>Your iPod has been updated to iOS %@</string>
+	<key>LOCKSCREEN_SOFTWARE_UPGRADE_ALERT_TITLE</key>
+	<string>Software Update</string>
+	<key>LOCKSCREEN_SOFTWARE_UPGRADE_NEED_TO_RUN_SETUP_ALERT_MESSAGE</key>
+	<string>Press home to finish setting up iOS %@</string>
+	<key>LOCK_SCREEN_SUPERVISION_NOTICE_IPAD</key>
+	<string>This iPad is managed by your organization.</string>
+	<key>LOCK_SCREEN_SUPERVISION_NOTICE_IPHONE</key>
+	<string>This iPhone is managed by your organization.</string>
+	<key>LOCK_SCREEN_SUPERVISION_NOTICE_IPOD</key>
+	<string>This iPod is managed by your organization.</string>
+	<key>LOCK_SCREEN_SUPERVISION_NOTICE_WITH_ORGNAME_IPAD</key>
+	<string>This iPad is managed by “%@”.</string>
+	<key>LOCK_SCREEN_SUPERVISION_NOTICE_WITH_ORGNAME_IPHONE</key>
+	<string>This iPhone is managed by “%@”.</string>
+	<key>LOCK_SCREEN_SUPERVISION_NOTICE_WITH_ORGNAME_IPOD</key>
+	<string>This iPod is managed by “%@”.</string>
+	<key>LOGOUT_BUTTON_TITLE</key>
+	<string>Log Out</string>
+	<key>LOGOUT_GOODBYE_USER</key>
+	<string>Goodbye, %@</string>
+	<key>LOGOUT_GOODBYE_USER_NAME_FORMAT</key>
+	<string>&lt;firstname&gt;</string>
+	<key>LOGOUT_GOODBYE_USER_NO_NAME</key>
+	<string>Goodbye</string>
+	<key>LOGOUT_SAVING_DOCUMENTS</key>
+	<string>Saving documents</string>
+	<key>LOGOUT_SAVING_DOCUMENTS_FROM</key>
+	<string>Saving documents from</string>
+	<key>LOW_BATT_MSG_LEVEL</key>
+	<string>%@ battery remaining.</string>
+	<key>LOW_BATT_TITLE</key>
+	<string>Low Battery</string>
+	<key>LOW_DISK_SPACE_DISMISS</key>
+	<string>Done</string>
+	<key>LOW_DISK_SPACE_MESSAGE</key>
+	<string>You can manage your storage in Settings.</string>
+	<key>LOW_DISK_SPACE_SETTINGS</key>
+	<string>Settings</string>
+	<key>LOW_DISK_SPACE_TITLE</key>
+	<string>Storage Almost Full</string>
+	<key>MANY_APPLICATIONS_CANCEL</key>
+	<string>Cancel</string>
+	<key>MANY_APPLICATIONS_MESSAGE</key>
+	<string>Open with...</string>
+	<key>MANY_APPLICATIONS_TITLE</key>
+	<string>Documents &amp; Data</string>
+	<key>MISMATCHED_SIM_BODY</key>
+	<string>Please connect to iTunes</string>
+	<key>MISMATCHED_SIM_TITLE</key>
+	<string>Different SIM detected</string>
+	<key>MISSING_SIM_TITLE</key>
+	<string>No SIM Card Installed</string>
+	<key>MOBILITY_MANAGEMENT_FORMAT_STRING</key>
+	<string>MM #%d</string>
+	<key>MORNING1_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good morning, %@</string>
+	<key>MORNING1_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good morning</string>
+	<key>MORNING2_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good morning, %@</string>
+	<key>MORNING2_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good morning</string>
+	<key>MULTIPLE_CALLS</key>
+	<string>Multiple Calls</string>
+	<key>MULTIPLE_NEW_MESSAGE_HIDDEN_PREVIEW</key>
+	<string>%@ New Text Messages</string>
+	<key>MULTIPLE_UPCOMING_ALARMS_SET</key>
+	<string>You have an alarm set for %@.</string>
+	<key>MUSIC</key>
+	<string>Music</string>
+	<key>MUTE_OFF</key>
+	<string>Mute Off</string>
+	<key>MUTE_ON</key>
+	<string>Mute On</string>
+	<key>MUTE_VOLUME</key>
+	<string>Mute</string>
+	<key>NETWORK_LOCKED_LABEL</key>
+	<string>network personalization</string>
+	<key>NETWORK_LOCKED_SIM_STRING</key>
+	<string>Your phone is tied to a specific SIM card.</string>
+	<key>NETWORK_LOST</key>
+	<string>Network Lost</string>
+	<key>NETWORK_LOST_LOCK_LABEL</key>
+	<string>slide to choose</string>
+	<key>NETWORK_LOST_LOCK_LABEL_SHORT</key>
+	<string>choose</string>
+	<key>NETWORK_LOST_TEXT</key>
+	<string>Your selected cellular network is no longer available. You can choose a different network in Settings.</string>
+	<key>NETWORK_RESTRICTED</key>
+	<string>Restricted Network</string>
+	<key>NETWORK_RESTRICTED_TEXT</key>
+	<string>Your selected cellular network is restricted. You can choose a different network in Settings.</string>
+	<key>NEW_TEXT_MESSAGE</key>
+	<string>New Text Message</string>
+	<key>NIGHT1_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good evening, %@</string>
+	<key>NIGHT1_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good evening</string>
+	<key>NIGHT2_FIRST_WAKE_SUGGESTION_FORMAT</key>
+	<string>Good evening, %@</string>
+	<key>NIGHT2_FIRST_WAKE_SUGGESTION_NONAME</key>
+	<string>Good evening</string>
+	<key>NO</key>
+	<string>No</string>
+	<key>NON_COMPLIANT_PASSCODE_CONTINUE</key>
+	<string>Continue</string>
+	<key>NON_COMPLIANT_PASSCODE_LATER</key>
+	<string>Later</string>
+	<key>NOTIFICATION_CENTER_CONTENT_UNAVAILABLE_ALL</key>
+	<string>No Notifications</string>
+	<key>NOTIFICATION_CENTER_MODE_ALL</key>
+	<string>Notifications</string>
+	<key>NOW</key>
+	<string>Now</string>
+	<key>NO_LOCAL_APPLICATION_APPSTORE</key>
+	<string>Search the App Store</string>
+	<key>NO_LOCAL_APPLICATION_CANCEL</key>
+	<string>Cancel</string>
+	<key>NO_LOCAL_APPLICATION_MESSAGE</key>
+	<string>No installed application can be used to open that document. Would you like to search the App Store for a suitable application?</string>
+	<key>NO_LOCAL_APPLICATION_TITLE</key>
+	<string>Documents &amp; Data</string>
+	<key>NO_NAME</key>
+	<string>Unknown</string>
+	<key>NO_SEARCH_RESULTS</key>
+	<string>No Results</string>
+	<key>NO_SERVICE</key>
+	<string>No Service</string>
+	<key>NO_SIM</key>
+	<string>No SIM</string>
+	<key>OK</key>
+	<string>OK</string>
+	<key>ONE_UPCOMING_ALARM_SET</key>
+	<string>Your alarm is set for %@.</string>
+	<key>OPERATOR_LOCKED_LABEL</key>
+	<string>operator personalization</string>
+	<key>OPERATOR_LOCKED_SIM_STRING</key>
+	<string>Your phone is tied to SIM cards issued by a specific network operator.</string>
+	<key>OPERATOR_SS_LOCKED_LABEL</key>
+	<string>operator subset personalization</string>
+	<key>OPERATOR_SUBSET_LOCKED_SIM_STRING</key>
+	<string>Your phone is tied to specific SIM cards issued by a specific network provider.</string>
+	<key>ORIENTATION_LOCK_LANDSCAPE_LOCKED</key>
+	<string>Landscape Orientation Locked</string>
+	<key>ORIENTATION_LOCK_PORTRAIT_LOCKED</key>
+	<string>Portrait Orientation Locked</string>
+	<key>ORIENTATION_LOCK_PORTRAIT_UNLOCKED</key>
+	<string>Portrait Orientation Unlocked</string>
+	<key>ORIENTATION_LOCK_UNLOCKED</key>
+	<string>Orientation Unlocked</string>
+	<key>OUTGOING_CALL_FORWARDED</key>
+	<string>Outgoing Call Forwarded</string>
+	<key>PASSCODE_ALERT_CANCEL</key>
+	<string>Cancel</string>
+	<key>PASSCODE_ALERT_DONE</key>
+	<string>Save</string>
+	<key>PASSCODE_ALERT_EMERGENCY</key>
+	<string>Emergency</string>
+	<key>PASSCODE_ALERT_INCORRECT_PASSCODE</key>
+	<string>Incorrect passcode. Enter your current passcode.</string>
+	<key>PASSCODE_ALERT_NEXT</key>
+	<string>Continue</string>
+	<key>PASSCODE_ALERT_TITLE</key>
+	<string>Passcode Requirement</string>
+	<key>PASSCODE_REMINDER_CANCEL</key>
+	<string>Not Now</string>
+	<key>PASSCODE_REMINDER_CONTINUE</key>
+	<string>Continue</string>
+	<key>PAUSED_ICON_LABEL</key>
+	<string>Paused</string>
+	<key>PAUSE_DOWNLOAD_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Pause Download</string>
+	<key>PENDING_DOWNLOAD_REMOVED_BODY</key>
+	<string>Some downloads have been completed in iTunes on your computer.</string>
+	<key>PENDING_DOWNLOAD_REMOVED_OK</key>
+	<string>Dismiss</string>
+	<key>PENDING_DOWNLOAD_REMOVED_TITLE</key>
+	<string>Downloads Completed</string>
+	<key>PERSONALIZATION_LOCKED_SIM_STRING</key>
+	<string>This iPhone must be used with an approved SIM.</string>
+	<key>PERSONALIZATION_LOCK_ENTER_CODE</key>
+	<string>Enter Code</string>
+	<key>PERSONALIZATION_UNLOCK_FAILED_TITLE</key>
+	<string>Incorrect Code</string>
+	<key>PHONE_ACTIVATED</key>
+	<string>iPhone is activated</string>
+	<key>PIN_ATTEMPTS_REMAINING</key>
+	<string>%@ attempts remaining</string>
+	<key>PIN_ATTEMPT_REMAINING</key>
+	<string>1 attempt remaining</string>
+	<key>PIN_ENTRY_SUCCESS</key>
+	<string>PIN Entry Succeeded</string>
+	<key>PIN_LOCKED_STRING</key>
+	<string>Your SIM card is locked. Would you like to unlock it?</string>
+	<key>PIN_LOCKED_TITLE</key>
+	<string>SIM Locked</string>
+	<key>PIN_UNLOCK_FAILED_TITLE</key>
+	<string>Incorrect PIN</string>
+	<key>PLEASE_WAIT</key>
+	<string>Please Wait…</string>
+	<key>POWER_DOWN_LINE_1</key>
+	<string>hold button down</string>
+	<key>POWER_DOWN_LINE_2</key>
+	<string>to power off</string>
+	<key>PRESS_HOME_TO_OPEN</key>
+	<string>Press home to open</string>
+	<key>PRESS_HOME_TO_UNLOCK</key>
+	<string>Press home to unlock</string>
+	<key>PRINT_CENTER_TITLE</key>
+	<string>Print Center</string>
+	<key>PRIORITIZE_DOWNLOAD_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Prioritize Download</string>
+	<key>PUK_ENTRY_SUCCESS</key>
+	<string>PUK Entry Succeeded</string>
+	<key>PUK_HOPELESSLY_LOCKED_STRING</key>
+	<string>You have exhausted all attempts to unlock your SIM. Please contact your carrier.</string>
+	<key>PUK_HOPELESSLY_LOCKED_TITLE</key>
+	<string>PUK Exhausted</string>
+	<key>PUK_LOCKED_CONFIRM_PIN</key>
+	<string>Confirm new PIN</string>
+	<key>PUK_LOCKED_CONFIRM_PIN_LABEL</key>
+	<string>re-enter new PIN code</string>
+	<key>PUK_LOCKED_ENTER_PIN</key>
+	<string>Enter PIN</string>
+	<key>PUK_LOCKED_ENTER_PIN_LABEL</key>
+	<string>choose a new PIN code</string>
+	<key>PUK_LOCKED_PIN_MISMATCH_LABEL</key>
+	<string>previous PINs did not match</string>
+	<key>PUK_LOCKED_STRING</key>
+	<string>Your SIM cannot be accessed. Please call your carrier to obtain your PUK code.</string>
+	<key>PUK_LOCKED_TITLE</key>
+	<string>PUK Locked</string>
+	<key>PUK_UNLOCK_FAILED_TITLE</key>
+	<string>Incorrect PUK</string>
+	<key>Phone not allowed</key>
+	<string>Phone not allowed</string>
+	<key>REDIAL</key>
+	<string>Redial</string>
+	<key>REGISTRATION_FAILED_BODY</key>
+	<string>No signal detected. Signal is required to complete activation.</string>
+	<key>REGISTRATION_FAILED_TITLE</key>
+	<string>Activation Alert</string>
+	<key>REGULATORY_INFO_BUTTON_LABEL</key>
+	<string>Regulatory</string>
+	<key>RELATIVE_DATE_FUTURE_HOUR</key>
+	<string>in %@h</string>
+	<key>RELATIVE_DATE_FUTURE_MIN</key>
+	<string>in %@m</string>
+	<key>RELATIVE_DATE_FUTURE_SEC</key>
+	<string>in %@s</string>
+	<key>RELATIVE_DATE_NOW</key>
+	<string>now</string>
+	<key>RELATIVE_DATE_PAST_DAY</key>
+	<string>%@d ago</string>
+	<key>RELATIVE_DATE_PAST_DAYS</key>
+	<string>%@d ago</string>
+	<key>RELATIVE_DATE_PAST_HOUR</key>
+	<string>%@h ago</string>
+	<key>RELATIVE_DATE_PAST_MIN</key>
+	<string>%@m ago</string>
+	<key>RELATIVE_DATE_PAST_SEC</key>
+	<string>%@s ago</string>
+	<key>REMOTE_NOTIFICATIONS_LOCK_FORMAT</key>
+	<string>slide to %@</string>
+	<key>REMOTE_NOTIFICATIONS_LOCK_LABEL</key>
+	<string>slide to view</string>
+	<key>RENAME_FOLDER_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Rename</string>
+	<key>REORDER_INFO_BODY</key>
+	<string>To rearrange icons, touch and hold any icon until it starts to wiggle, then drag icons to desired locations.
+Drag an icon to the far right to create additional Home screens.
+Press the Home button when done.</string>
+	<key>REORDER_INFO_TEXT</key>
+	<string>Tap and hold an icon to enter reorder mode. Click the menu button to stop.</string>
+	<key>REORDER_INFO_TITLE</key>
+	<string>Edit Home Screen</string>
+	<key>REPLY</key>
+	<string>Reply</string>
+	<key>RESET_COMPLETE</key>
+	<string>Reset complete</string>
+	<key>RESET_IN_PROGRESS</key>
+	<string>Resetting %@</string>
+	<key>RESTORE_COMPLETE</key>
+	<string>Restore complete</string>
+	<key>RESTORE_FAILED</key>
+	<string>Restore failed</string>
+	<key>RESTORE_FAILURE_ALERT_BODY_TEXT</key>
+	<string>There was a problem during restore. Please restart your %@ and try restoring again.</string>
+	<key>RESTORE_FAILURE_ALERT_RESTART_BUTTON_TITLE</key>
+	<string>Restart</string>
+	<key>RESTORE_IN_PROGRESS</key>
+	<string>Restore in Progress</string>
+	<key>RESTRICTED_ICON_LABEL</key>
+	<string>Restricted</string>
+	<key>RESTRICTED_URL_BODY</key>
+	<string>This URL wasn’t loaded:
+%@</string>
+	<key>RESTRICTED_URL_TITLE</key>
+	<string>Restricted URL</string>
+	<key>RESUME_DOWNLOAD_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Resume Download</string>
+	<key>RINGER_VOLUME</key>
+	<string>Ringer</string>
+	<key>SCREENSHOT_SHORTCUT_DISCOVERABILITY</key>
+	<string>Take a Screen Shot</string>
+	<key>SEARCHING</key>
+	<string>Searching…</string>
+	<key>SEARCH_APP_STORE</key>
+	<string>Search App Store</string>
+	<key>SEARCH_APP_VIEW_BUTTON</key>
+	<string>VIEW</string>
+	<key>SEARCH_BAR_PLACEHOLDER</key>
+	<string>Spotlight Search</string>
+	<key>SEARCH_BAR_PLACEHOLDER_LOCAL_ONLY</key>
+	<string>Search %@</string>
+	<key>SEARCH_FIRST_TIME_MORE</key>
+	<string>Learn more…</string>
+	<key>SEARCH_FIRST_TIME_TEXT_IPAD</key>
+	<string>In addition to searching your iPad, Spotlight now shows suggestions from the Internet, iTunes, App Store, locations nearby, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_IPHONE</key>
+	<string>In addition to searching your iPhone, Spotlight now shows suggestions from the Internet, iTunes, App Store, locations nearby, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_IPOD</key>
+	<string>In addition to searching your iPod, Spotlight now shows suggestions from the Internet, iTunes, App Store, locations nearby, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_JP_IPAD</key>
+	<string>In addition to searching your iPad, Spotlight now shows suggestions from the Internet, iTunes, App Store, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_JP_IPHONE</key>
+	<string>In addition to searching your iPhone, Spotlight now shows suggestions from the Internet, iTunes, App Store, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_JP_IPOD</key>
+	<string>In addition to searching your iPod, Spotlight now shows suggestions from the Internet, iTunes, App Store, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_US_IPAD</key>
+	<string>In addition to searching your iPad, Spotlight now shows suggestions from the Internet, iTunes, App Store, movie showtimes, locations nearby, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_US_IPHONE</key>
+	<string>In addition to searching your iPhone, Spotlight now shows suggestions from the Internet, iTunes, App Store, movie showtimes, locations nearby, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_FIRST_TIME_TEXT_US_IPOD</key>
+	<string>In addition to searching your iPod, Spotlight now shows suggestions from the Internet, iTunes, App Store, movie showtimes, locations nearby, and more. You can change this in Settings. %@</string>
+	<key>SEARCH_MAPS</key>
+	<string>Search Maps</string>
+	<key>SEARCH_PHONE_NUMBER_PROMPT_CANCEL</key>
+	<string>Cancel</string>
+	<key>SEARCH_RESULTS_FROM</key>
+	<string>Results from %@</string>
+	<key>SEARCH_SUBTITLE_SEPARATOR</key>
+	<string> — </string>
+	<key>SEARCH_TOP_HIT</key>
+	<string>Top Hit</string>
+	<key>SEARCH_WEB</key>
+	<string>Search Web</string>
+	<key>SEND</key>
+	<string>Send</string>
+	<key>SEND_BETA_FEEDBACK_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Send Beta Feedback</string>
+	<key>SERVICE_PROVIDER_LOCKED_LABEL</key>
+	<string>service provider personalization</string>
+	<key>SERVICE_PROVIDER_LOCKED_SIM_STRING</key>
+	<string>Your phone is tied to SIM cards issued by a specific service provider.</string>
+	<key>SETTINGS</key>
+	<string>Settings</string>
+	<key>SETTING_LANGUAGE</key>
+	<string>Setting Language…</string>
+	<key>SHARE_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Share %@</string>
+	<key>SHARE_BOOKMARK_APPLICATION_SHORTCUT_ITEM_TITLE</key>
+	<string>Share Bookmark</string>
+	<key>SILENT_VOLUME</key>
+	<string>Silent</string>
+	<key>SIMULATOR_CARRIER_STRING</key>
+	<string>Carrier</string>
+	<key>SINGLE_LINE_SUGGESTION_FORMAT</key>
+	<string> - %@</string>
+	<key>SIRI</key>
+	<string>Siri</string>
+	<key>SLEEP_ALARM_BEDTIME_SNOOZE</key>
+	<string>Remind in 10 Min</string>
+	<key>SLEEP_ALARM_BEDTIME_STOP</key>
+	<string>Going to Bed Now</string>
+	<key>SLIDE_TO_ANSWER</key>
+	<string>slide to answer</string>
+	<key>SLIDE_TO_CALL_BACK</key>
+	<string>slide to call back</string>
+	<key>SLIDE_TO_CALL_BACK_SHORT</key>
+	<string>call back</string>
+	<key>SLIDE_TO_CANCEL</key>
+	<string>slide to cancel</string>
+	<key>SMS_ALERT_TITLE</key>
+	<string>Text Message</string>
+	<key>SMS_READ</key>
+	<string>Read</string>
+	<key>SNOOZE_STOP</key>
+	<string>Stop</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_ACTION</key>
+	<string>Details</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_BODY</key>
+	<string>%@ is now available.</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_BODY_IPAD</key>
+	<string>%@ is now available for your iPad.</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_BODY_IPHONE</key>
+	<string>%@ is now available for your iPhone.</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_BODY_IPOD</key>
+	<string>%@ is now available for your iPod.</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_CANCEL</key>
+	<string>Close</string>
+	<key>SOFTWARE_UPDATE_AVAILABLE_ALERT_TITLE</key>
+	<string>Software Update</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_ALERT_ACTION</key>
+	<string>Settings</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_ALERT_BODY_GENERIC</key>
+	<string>An error occurred downloading %@.</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_ALERT_CANCEL</key>
+	<string>Close</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_ALERT_TITLE</key>
+	<string>Software Update Failed</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_STORAGE_ALERT_ACTION</key>
+	<string>Settings</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_STORAGE_ALERT_BODY</key>
+	<string>There is not enough available storage to download %@. You can manage your storage in Settings.</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_STORAGE_ALERT_BODY_BUDDY</key>
+	<string>There is not enough available storage to download %@.</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_STORAGE_ALERT_CANCEL</key>
+	<string>Close</string>
+	<key>SOFTWARE_UPDATE_DOWNLOAD_FAILURE_STORAGE_ALERT_TITLE</key>
+	<string>Cannot Download Update</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_DETAILS</key>
+	<string>Details</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_INSTALL_LATER</key>
+	<string>Install Later</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_INSTALL_NOW</key>
+	<string>Install Now</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_INSTALL_TOMORROW_NIGHT</key>
+	<string>Install Tomorrow Night</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_INSTALL_TONIGHT</key>
+	<string>Install Tonight</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_LATER</key>
+	<string>Later</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_ACTION_REMIND_ME_LATER</key>
+	<string>Remind Me Later</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_DOWNLOAD_BODY</key>
+	<string>%@ is available for your device and is ready to install.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_DOWNLOAD_BODY_IPAD</key>
+	<string>%@ is available for your iPad and is ready to install.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_DOWNLOAD_BODY_IPHONE</key>
+	<string>%@ is available for your iPhone and is ready to install.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_DOWNLOAD_BODY_IPOD</key>
+	<string>%@ is available for your iPod and is ready to install.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_DOWNLOAD_INTERNAL_LIVABILITY</key>
+	<string>(internal only: %@, visit:
+%@
+for known issues)</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_INSTALL_BODY_FALLBACK</key>
+	<string>%@ can update automatically while connected to power.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_INSTALL_BODY_PLURAL_TO_PLURAL</key>
+	<string>%@ can update automatically between %@ and %@ while connected to power.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_INSTALL_BODY_PLURAL_TO_SINGULAR</key>
+	<string>%@ can update automatically between %@ and %@ while connected to power.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_INSTALL_BODY_SINGULAR_TO_PLURAL</key>
+	<string>%@ can update automatically between %@ and %@ while connected to power.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_AUTO_INSTALL_BODY_SINGULAR_TO_SINGULAR</key>
+	<string>%@ can update automatically between %@ and %@ while connected to power.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_COUNTDOWN_BODY_PLURAL</key>
+	<string>%@ will begin installing in %@ seconds.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_COUNTDOWN_BODY_SINGULAR</key>
+	<string>%@ will begin installing in %@ second.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_LOCK_LABEL</key>
+	<string>slide to wait</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_LOCK_LABEL_SHORT</key>
+	<string>wait</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_NON_COUNTDOWN_BODY</key>
+	<string>%@ is ready to install.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_ALERT_TITLE</key>
+	<string>Software Update</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_ACTION_RETRY</key>
+	<string>Retry</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_ALERT_TITLE</key>
+	<string>Unable to Install Update</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_BATTERY_ALERT_BODY</key>
+	<string>Software update requires at least %@ battery, or to be connected to a power source.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_GENERIC_ALERT_BODY</key>
+	<string>An error occurred installing %@.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_NETWORK_ALERT_BODY</key>
+	<string>Software update requires a network connection.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_STORAGE_ALERT_BODY</key>
+	<string>Software update requires at least %@ of available storage.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_UNAVAILABLE_BODY</key>
+	<string>Software Update is not available at this time. Try again later.</string>
+	<key>SOFTWARE_UPDATE_INSTALL_FAILURE_UNAVAILABLE_TITLE</key>
+	<string>Software Update Unavailable</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_PLURAL</key>
+	<string>Device will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_PLURAL_IPAD</key>
+	<string>iPad will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_PLURAL_IPHONE</key>
+	<string>iPhone will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_PLURAL_IPOD</key>
+	<string>iPod will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_SINGULAR</key>
+	<string>Device will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_SINGULAR_IPAD</key>
+	<string>iPad will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_SINGULAR_IPHONE</key>
+	<string>iPhone will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_PLURAL_TO_SINGULAR_IPOD</key>
+	<string>iPod will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_PLURAL</key>
+	<string>Device will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_PLURAL_IPAD</key>
+	<string>iPad will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_PLURAL_IPHONE</key>
+	<string>iPhone will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_PLURAL_IPOD</key>
+	<string>iPod will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_SINGULAR</key>
+	<string>Device will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_SINGULAR_IPAD</key>
+	<string>iPad will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_SINGULAR_IPHONE</key>
+	<string>iPhone will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_SUBTITLE_SINGULAR_TO_SINGULAR_IPOD</key>
+	<string>iPod will update if connected to power between %@ and %@</string>
+	<key>SOFTWARE_UPDATE_PASSCODE_TITLE</key>
+	<string>Enter Passcode to Update Tonight</string>
+	<key>SOFTWARE_UPDATE_VERIFICATION_FAILED_ALERT_BODY</key>
+	<string>%@ failed verification because you are no longer connected to the Internet.</string>
+	<key>SOFTWARE_UPDATE_VERIFICATION_FAILED_ALERT_TITLE</key>
+	<string>Unable to Verify Update</string>
+	<key>SOFTWARE_UPDATE_VERIFYING_ALERT_BODY</key>
+	<string>Verifying update...</string>
+	<key>SOS_ONLY</key>
+	<string>SOS only</string>
+	<key>SOUND_EFFECTS_VOLUME</key>
+	<string>Sound Effects</string>
+	<key>SPOTLIGHT_SHORTCUT_DISCOVERABILITY</key>
+	<string>Search</string>
+	<key>STATUS_BAR_BACKGROUND_LOCATION_MULTIPLE_APPS_WITH_COUNT_FORMAT</key>
+	<string>%d Apps are Using Your Location</string>
+	<key>STATUS_BAR_BACKGROUND_LOCATION_MULTIPLE_OTHER_APPS_WITH_COUNT_FORMAT</key>
+	<string>%d Other Apps are Using Your Location</string>
+	<key>STATUS_BAR_BACKGROUND_LOCATION_SINGLE_APP_WITH_NAME_FORMAT</key>
+	<string>%@ is Using Your Location</string>
+	<key>SYNCING_ICON_LABEL</key>
+	<string>Syncing…</string>
+	<key>SYNC_LOW_POWER</key>
+	<string>iTunes Sync will resume when charged.</string>
+	<key>SYSTEM_NOTIFICATION_HEADER</key>
+	<string>System</string>
+	<key>SYSTEM_SEARCH_TITLE</key>
+	<string>Search</string>
+	<key>Smart chip not allowed</key>
+	<string>SIM not allowed</string>
+	<key>Smart chip not provisioned</key>
+	<string>SIM not provisioned</string>
+	<key>THERMAL_ALERT_STRING_IPAD</key>
+	<string>iPad needs to cool down
+before you can use it.</string>
+	<key>THERMAL_ALERT_STRING_IPHONE</key>
+	<string>iPhone needs to cool down
+before you can use it.</string>
+	<key>THERMAL_ALERT_STRING_IPOD</key>
+	<string>iPod needs to cool down
+before you can use it.</string>
+	<key>THERMAL_WARN_BODY_IPAD</key>
+	<string>iPad needs to cool down.</string>
+	<key>THERMAL_WARN_BODY_IPHONE</key>
+	<string>iPhone needs to cool down.</string>
+	<key>THERMAL_WARN_BODY_IPOD</key>
+	<string>iPod needs to cool down.</string>
+	<key>THERMAL_WARN_BUTTON_COOLDOWN</key>
+	<string>Cool Down</string>
+	<key>THERMAL_WARN_BUTTON_IGNORE</key>
+	<string>Use Anyway</string>
+	<key>THERMAL_WARN_TITLE</key>
+	<string>Temperature</string>
+	<key>TIMER_ALTERNATE_LABEL</key>
+	<string>Tap to stop</string>
+	<key>TIMER_ALTERNATE_LABEL_SHORT</key>
+	<string>stop</string>
+	<key>TIMER_LOCK_LABEL</key>
+	<string>Press home to stop</string>
+	<key>TIMER_STOP</key>
+	<string>Stop</string>
+	<key>TODAY</key>
+	<string>Today</string>
+	<key>TOMORROW</key>
+	<string>Tomorrow</string>
+	<key>TTY</key>
+	<string>TTY</string>
+	<key>TTY (No SIM)</key>
+	<string>TTY (No SIM)</string>
+	<key>TURN_OFF</key>
+	<string>Turn Off</string>
+	<key>TURN_ON</key>
+	<string>Turn On</string>
+	<key>UNHANDLED_URL_BODY</key>
+	<string>This URL wasn’t loaded:
+%@</string>
+	<key>UNHANDLED_URL_TITLE</key>
+	<string>Unsupported URL</string>
+	<key>UNINSTALL_ICON_BODY_DELETE_DATA</key>
+	<string>Deleting this app will also delete its data.</string>
+	<key>UNINSTALL_ICON_BODY_DELETE_DATA_LEAVES_DOCUMENTS_IN_CLOUD</key>
+	<string>Deleting this app will also delete its data, but any documents or data stored in iCloud will not be deleted.</string>
+	<key>UNINSTALL_ICON_BODY_NOT_ALLOWED</key>
+	<string>It is not possible to uninstall this app at this time.</string>
+	<key>UNINSTALL_ICON_BODY_REMOVE_DATA</key>
+	<string>Removing this app from the home screen will also delete your “%@” data.</string>
+	<key>UNINSTALL_ICON_BODY_REMOVE_DATA_LEAVES_DOCUMENTS_IN_CLOUD</key>
+	<string>Removing this app from the home screen will also delete your “%@” data, but any documents and data stored in iCloud will not be deleted.</string>
+	<key>UNINSTALL_ICON_BUTTON_CANCEL</key>
+	<string>Cancel</string>
+	<key>UNINSTALL_ICON_BUTTON_DELETE</key>
+	<string>Delete</string>
+	<key>UNINSTALL_ICON_BUTTON_REMOVE</key>
+	<string>Remove</string>
+	<key>UNINSTALL_ICON_TITLE_DELETE_WITH_NAME</key>
+	<string>Delete “%@”?</string>
+	<key>UNINSTALL_ICON_TITLE_NOT_ALLOWED</key>
+	<string>Uninstall Not Allowed</string>
+	<key>UNINSTALL_ICON_TITLE_REMOVE_WITH_NAME</key>
+	<string>Remove “%@”?</string>
+	<key>UNKNOWN</key>
+	<string>Unknown</string>
+	<key>UNLOCK</key>
+	<string>Unlock</string>
+	<key>UNSUPPORTED_CHARGING_ACCESSORY</key>
+	<string>This accessory may
+not be supported.</string>
+	<key>USE_TTY_FOR_CALL</key>
+	<string>Use TTY for this call?</string>
+	<key>VIEW</key>
+	<string>View</string>
+	<key>VOD_OK</key>
+	<string>OK</string>
+	<key>VOICE</key>
+	<string>Voice</string>
+	<key>VOLUME_VOLUME</key>
+	<string>Volume</string>
+	<key>WAITING_FOR_ACTIVATION_BODY</key>
+	<string>This may take some time.</string>
+	<key>WAITING_FOR_ACTIVATION_TITLE</key>
+	<string>Waiting for Activation</string>
+	<key>WAITING_ICON_LABEL</key>
+	<string>Waiting…</string>
+	<key>WAITING_RESPONSE_TITLE</key>
+	<string>Unlocking…</string>
+	<key>WAIT_FOR_UNLOCK</key>
+	<string>please wait</string>
+	<key>WALLET_ACTION_SHOW_PASS</key>
+	<string>Show Pass</string>
+	<key>WARNING_DAYS_FORMAT</key>
+	<string>You have %@ days to watch “%@” and then it will be deleted</string>
+	<key>WARNING_DAY_FORMAT</key>
+	<string>You have %@ day to watch “%@” and then it will be deleted</string>
+	<key>WARNING_HOURS_FORMAT</key>
+	<string>You have %@ hours to watch “%@” and then it will be deleted</string>
+	<key>WARNING_HOUR_FORMAT</key>
+	<string>You have %@ hour to watch “%@” and then it will be deleted</string>
+	<key>WARNING_MINUTES_FORMAT</key>
+	<string>You have %@ minutes to watch “%@” and then it will be deleted</string>
+	<key>WARNING_MINUTE_FORMAT</key>
+	<string>You have %@ minute to watch “%@” and then it will be deleted</string>
+	<key>WIFI_SYNC_LOW_POWER</key>
+	<string>iTunes Wi-Fi Sync will resume when charged.</string>
+	<key>WLAN_SYNC_LOW_POWER</key>
+	<string>iTunes WLAN Sync will resume when charged.</string>
+	<key>YES</key>
+	<string>Yes</string>
+	<key>YESTERDAY</key>
+	<string>Yesterday</string>
+	<key>iPad</key>
+	<string>iPad</string>
+	<key>iPhone</key>
+	<string>iPhone</string>
+	<key>iPod</key>
+	<string>iPod</string>
+</dict>
+</plist>

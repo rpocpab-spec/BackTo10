@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>order</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>ja</string>
+		<string>zh_TW</string>
+		<string>nl</string>
+		<string>it</string>
+		<string>ko</string>
+		<string>zh_CN</string>
+		<string>ar</string>
+		<string>pt</string>
+		<string>da</string>
+		<string>fi</string>
+		<string>nb</string>
+		<string>ca</string>
+		<string>pl</string>
+		<string>pt_BR</string>
+		<string>ru</string>
+		<string>sv</string>
+		<string>th</string>
+		<string>tr</string>
+		<string>hr</string>
+		<string>cs</string>
+		<string>el</string>
+		<string>he</string>
+		<string>id</string>
+		<string>hu</string>
+		<string>ms</string>
+		<string>ro</string>
+		<string>sk</string>
+		<string>uk</string>
+		<string>vi</string>
+		<string>hi</string>
+	</array>
+	<key>strings</key>
+	<dict>
+		<key>ar</key>
+		<dict>
+			<key>Configure</key>
+			<string>اضغط على زر الشاشة الرئيسية</string>
+			<key>Greeting</key>
+			<string>مرحبًا</string>
+		</dict>
+		<key>ca</key>
+		<dict>
+			<key>Configure</key>
+			<string>Prem el botó d'inici per obrir</string>
+			<key>Greeting</key>
+			<string>Hola</string>
+		</dict>
+		<key>cs</key>
+		<dict>
+			<key>Configure</key>
+			<string>otevřete stisknutím tlačítka</string>
+			<key>Greeting</key>
+			<string>Dobrý den</string>
+		</dict>
+		<key>da</key>
+		<dict>
+			<key>Configure</key>
+			<string>Tryk på hjem for at åbne</string>
+			<key>Greeting</key>
+			<string>Hej</string>
+		</dict>
+		<key>de</key>
+		<dict>
+			<key>Configure</key>
+			<string>Zum Öffnen Home-Taste drücken</string>
+			<key>Greeting</key>
+			<string>Hallo</string>
+		</dict>
+		<key>el</key>
+		<dict>
+			<key>Configure</key>
+			<string>πιέστε Αφετηρία</string>
+			<key>Greeting</key>
+			<string>Γεια σου</string>
+		</dict>
+		<key>en</key>
+		<dict>
+			<key>Configure</key>
+			<string>Press home to open</string>
+			<key>Greeting</key>
+			<string>Hello</string>
+		</dict>
+		<key>es</key>
+		<dict>
+			<key>Configure</key>
+			<string>Pulsa el botón de inicio
+para abrir</string>
+			<key>Greeting</key>
+			<string>Hola</string>
+		</dict>
+		<key>fi</key>
+		<dict>
+			<key>Configure</key>
+			<string>Avaa painamalla
+Koti-näppäintä</string>
+			<key>Greeting</key>
+			<string>Hei</string>
+		</dict>
+		<key>fr</key>
+		<dict>
+			<key>Configure</key>
+			<string>Appuyez sur le bouton principal
+pour ouvrir</string>
+			<key>Greeting</key>
+			<string>Bonjour</string>
+		</dict>
+		<key>he</key>
+		<dict>
+			<key>Configure</key>
+			<string>לחץ/י על כפתור הבית לפתיחה</string>
+			<key>Greeting</key>
+			<string>שלום</string>
+		</dict>
+		<key>hi</key>
+		<dict>
+			<key>Configure</key>
+			<string>होम बटन दबाकर खोलें</string>
+			<key>Greeting</key>
+			<string>नमस्ते</string>
+		</dict>
+		<key>hr</key>
+		<dict>
+			<key>Configure</key>
+			<string>Pritisnite Home za otvaranje</string>
+			<key>Greeting</key>
+			<string>Dobar dan</string>
+		</dict>
+		<key>hu</key>
+		<dict>
+			<key>Configure</key>
+			<string>nyomja meg a főgombot</string>
+			<key>Greeting</key>
+			<string>Helló</string>
+		</dict>
+		<key>id</key>
+		<dict>
+			<key>Configure</key>
+			<string>tekan-buka</string>
+			<key>Greeting</key>
+			<string>Halo</string>
+		</dict>
+		<key>it</key>
+		<dict>
+			<key>Configure</key>
+			<string>premi il tasto Home per aprire</string>
+			<key>Greeting</key>
+			<string>Ciao</string>
+		</dict>
+		<key>ja</key>
+		<dict>
+			<key>Configure</key>
+			<string>ホームを押して開く</string>
+			<key>Greeting</key>
+			<string>こんにちは</string>
+		</dict>
+		<key>ko</key>
+		<dict>
+			<key>Configure</key>
+			<string>홈 버튼 눌러서 열기</string>
+			<key>Greeting</key>
+			<string>안녕하세요</string>
+		</dict>
+		<key>ms</key>
+		<dict>
+			<key>Configure</key>
+			<string>tekan - buka</string>
+			<key>Greeting</key>
+			<string>Helo</string>
+		</dict>
+		<key>nb</key>
+		<dict>
+			<key>Configure</key>
+			<string>Trykk Hjem-knappen for å åpne</string>
+			<key>Greeting</key>
+			<string>Hei</string>
+		</dict>
+		<key>nl</key>
+		<dict>
+			<key>Configure</key>
+			<string>open met thuisknop</string>
+			<key>Greeting</key>
+			<string>Hallo</string>
+		</dict>
+		<key>pl</key>
+		<dict>
+			<key>Configure</key>
+			<string>Aby otworzyć, naciśnij Początek</string>
+			<key>Greeting</key>
+			<string>Cześć</string>
+		</dict>
+		<key>pt</key>
+		<dict>
+			<key>Configure</key>
+			<string>Prima o botão principal
+para abrir</string>
+			<key>Greeting</key>
+			<string>Olá</string>
+		</dict>
+		<key>pt_BR</key>
+		<dict>
+			<key>Configure</key>
+			<string>pressione início para abrir</string>
+			<key>Greeting</key>
+			<string>Olá</string>
+		</dict>
+		<key>ro</key>
+		<dict>
+			<key>Configure</key>
+			<string>Apăsați butonul principal</string>
+			<key>Greeting</key>
+			<string>Salut</string>
+		</dict>
+		<key>ru</key>
+		<dict>
+			<key>Configure</key>
+			<string>Нажмите кнопку «Домой»</string>
+			<key>Greeting</key>
+			<string>Здравствуйте</string>
+		</dict>
+		<key>sk</key>
+		<dict>
+			<key>Configure</key>
+			<string>stlačte tlačidlo domov</string>
+			<key>Greeting</key>
+			<string>Dobrý deň</string>
+		</dict>
+		<key>sv</key>
+		<dict>
+			<key>Configure</key>
+			<string>Tryck Hem-knappen för att öppna</string>
+			<key>Greeting</key>
+			<string>Hej</string>
+		</dict>
+		<key>th</key>
+		<dict>
+			<key>Configure</key>
+			<string>กดปุ่มโฮมเพื่อเปิด</string>
+			<key>Greeting</key>
+			<string>สวัสดี</string>
+		</dict>
+		<key>tr</key>
+		<dict>
+			<key>Configure</key>
+			<string>açmak için ana ekran
+düğmesine basın</string>
+			<key>Greeting</key>
+			<string>Merhaba</string>
+		</dict>
+		<key>uk</key>
+		<dict>
+			<key>Configure</key>
+			<string>Натисніть кнопку «Початок»</string>
+			<key>Greeting</key>
+			<string>Привіт</string>
+		</dict>
+		<key>vi</key>
+		<dict>
+			<key>Configure</key>
+			<string>nhấn home để mở</string>
+			<key>Greeting</key>
+			<string>Xin chào</string>
+		</dict>
+		<key>zh_CN</key>
+		<dict>
+			<key>Configure</key>
+			<string>按下主屏幕按钮来打开</string>
+			<key>Greeting</key>
+			<string>您好</string>
+		</dict>
+		<key>zh_TW</key>
+		<dict>
+			<key>Configure</key>
+			<string>按下主畫面按鈕來打開</string>
+			<key>Greeting</key>
+			<string>哈囉</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

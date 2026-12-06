@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>BSPluginBundleController</key>
+		<string>SBPluginBundleController</string>
+		<key>BSPluginType</key>
+		<string>servicebundle</string>
+		<key>BSPluginWhitelist</key>
+		<array>
+			<string>ChatKit</string>
+			<string>EKCalendar</string>
+			<string>IncomingCall</string>
+			<string>NanoCameraSpringBoardPlugin</string>
+			<string>SIMToolkitUI</string>
+			<string>Sharing</string>
+			<string>StoreServicesPlugin</string>
+			<string>WiFiPicker</string>
+			<string>SoftwareUpdateServicesUIPlugin</string>
+		</array>
+	</dict>
+	<dict>
+		<key>BSPluginBundleController</key>
+		<string>SBUIPluginController</string>
+		<key>BSPluginType</key>
+		<string>uibundle</string>
+		<key>BSPluginWhitelist</key>
+		<array>
+			<string>Assistant</string>
+		</array>
+	</dict>
+	<dict>
+		<key>BSPluginBundleController</key>
+		<string>SBPluginBundleController</string>
+		<key>BSPluginType</key>
+		<string>lockbundle</string>
+		<key>BSPluginWhitelist</key>
+		<array>
+			<string>ClassroomLockScreen</string>
+			<string>FindMyiPhoneLockScreen</string>
+			<string>InCallLockScreen</string>
+			<string>MapsLockScreen</string>
+			<string>PassesLockScreenPlugin</string>
+			<string>VoiceMemosLockScreen</string>
+			<string>LockScreenTestPlugin</string>
+		</array>
+	</dict>
+</array>
+</plist>

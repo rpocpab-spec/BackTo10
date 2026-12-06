@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BANNER_OKAY</key>
+	<string>OK</string>
+	<key>BEGIN_GATHERING_LOGS</key>
+	<string>Gathering CarPlay Diagnostics</string>
+	<key>END_GATHERING_LOGS</key>
+	<string>Finished Gathering CarPlay Diagnostics</string>
+	<key>LAUNCHER_NAME-com.apple.cardisplay.OEM</key>
+	<string>Car</string>
+	<key>LAUNCHER_NAME-com.apple.cardisplay.nowplaying</key>
+	<string>Now Playing</string>
+	<key>LOCKOUT_BACK_TO_OEM</key>
+	<string>Cancel</string>
+	<key>LOCKOUT_GENERIC_TTL_IPAD</key>
+	<string>Unlock your iPad
+to start CarPlay</string>
+	<key>LOCKOUT_GENERIC_TTL_IPHONE</key>
+	<string>Unlock your iPhone
+to start CarPlay</string>
+	<key>LOCKOUT_GENERIC_TTL_IPOD</key>
+	<string>Unlock your iPod
+to start CarPlay</string>
+	<key>LOCKOUT_SIRI_MSG_IPAD</key>
+	<string>To use CarPlay, enable Siri in the
+Settings app on your iPad</string>
+	<key>LOCKOUT_SIRI_MSG_IPHONE</key>
+	<string>To use CarPlay, enable Siri in the
+Settings app on your iPhone</string>
+	<key>LOCKOUT_SIRI_MSG_IPOD</key>
+	<string>To use CarPlay, enable Siri in the
+Settings app on your iPod</string>
+	<key>LOCKOUT_SIRI_TTL</key>
+	<string>CarPlay Not Available</string>
+	<key>LOCKOUT_THERMAL_MSG_IPAD</key>
+	<string>iPad needs to cool down
+before you can use it.</string>
+	<key>LOCKOUT_THERMAL_MSG_IPHONE</key>
+	<string>iPhone needs to cool down
+before you can use it.</string>
+	<key>LOCKOUT_THERMAL_MSG_IPOD</key>
+	<string>iPod needs to cool down
+before you can use it.</string>
+	<key>LOCKOUT_THERMAL_TTL</key>
+	<string>Temperature</string>
+	<key>RELOCK_UI_ALERT_MESSAGE</key>
+	<string>CarPlay</string>
+</dict>
+</plist>

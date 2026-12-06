@@ -1,0 +1,336 @@
+System/Library/AccessibilityBundles/BatteryWidget.axbundle/BatteryWidget	103024
+System/Library/AccessibilityBundles/BatteryWidget.axbundle/Info.plist	967
+System/Library/AccessibilityBundles/BatteryWidget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/CameraUI.axbundle/Info.plist	877
+System/Library/AccessibilityBundles/CameraUI.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/FMFTodayWidget.axbundle/FMFTodayWidget	102032
+System/Library/AccessibilityBundles/FMFTodayWidget.axbundle/Info.plist	971
+System/Library/AccessibilityBundles/FMFTodayWidget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/MailVIPWidget.axbundle/Info.plist	822
+System/Library/AccessibilityBundles/MailVIPWidget.axbundle/MailVIPWidget	102384
+System/Library/AccessibilityBundles/MailVIPWidget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/NotificationCenter.axbundle/Info.plist	763
+System/Library/AccessibilityBundles/NotificationCenter.axbundle/NotificationCenter	101360
+System/Library/AccessibilityBundles/NotificationCenter.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/RemindersWidget.axbundle/Info.plist	979
+System/Library/AccessibilityBundles/RemindersWidget.axbundle/RemindersWidget	109712
+System/Library/AccessibilityBundles/RemindersWidget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/Info.plist	1003
+System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/SpringBoardUIServices	124768
+System/Library/AccessibilityBundles/SpringBoardUIServices.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/StocksWidget.axbundle/Info.plist	963
+System/Library/AccessibilityBundles/StocksWidget.axbundle/StocksWidget	107616
+System/Library/AccessibilityBundles/StocksWidget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/TipsWidgetExtension.axbundle/Info.plist	852
+System/Library/AccessibilityBundles/TipsWidgetExtension.axbundle/TipsWidgetExtension	106400
+System/Library/AccessibilityBundles/TipsWidgetExtension.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/UserNotificationsUIKit.axbundle/Info.plist	1007
+System/Library/AccessibilityBundles/UserNotificationsUIKit.axbundle/UserNotificationsUIKit	211824
+System/Library/AccessibilityBundles/UserNotificationsUIKit.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/WeatherAppTodayWidget.axbundle/Info.plist	854
+System/Library/AccessibilityBundles/WeatherAppTodayWidget.axbundle/WeatherAppTodayWidget	127552
+System/Library/AccessibilityBundles/WeatherAppTodayWidget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/Widgets.axbundle/Info.plist	737
+System/Library/AccessibilityBundles/Widgets.axbundle/Widgets	106176
+System/Library/AccessibilityBundles/Widgets.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/activity-widget.axbundle/Info.plist	839
+System/Library/AccessibilityBundles/activity-widget.axbundle/_CodeSignature/CodeResources	2467
+System/Library/AccessibilityBundles/activity-widget.axbundle/activity-widget	138656
+System/Library/Audio/UISounds/nano/OnOffPasscodeFailure_Haptic.caf	93000
+System/Library/Audio/UISounds/nano/OnOffPasscodeUnlockCampanion_Haptic.caf	152862
+System/Library/Audio/UISounds/nano/OnOffPasscodeUnlock_Haptic.caf	151716
+System/Library/BulletinBoardPlugins/CMASBBPlugin.bundle/Info.plist	827
+System/Library/BulletinBoardPlugins/CMASBBPlugin.bundle/_CodeSignature/CodeResources	2467
+System/Library/BulletinBoardPlugins/MPDataProvider.bundle/Info.plist	932
+System/Library/BulletinBoardPlugins/MPDataProvider.bundle/_CodeSignature/CodeResources	2467
+System/Library/BulletinBoardPlugins/PhotoLibraryDataProvider.bundle/Info.plist	837
+System/Library/BulletinBoardPlugins/PhotoLibraryDataProvider.bundle/_CodeSignature/CodeResources	2467
+System/Library/BulletinBoardPlugins/SMSBBPlugin.bundle/Info.plist	822
+System/Library/BulletinBoardPlugins/SMSBBPlugin.bundle/_CodeSignature/CodeResources	2467
+System/Library/BulletinBoardPlugins/SocialBulletinBoardProvider.bundle/Info.plist	868
+System/Library/BulletinBoardPlugins/SocialBulletinBoardProvider.bundle/_CodeSignature/CodeResources	2467
+System/Library/CoreServices/SpringBoard.app/Assets.car	253442
+System/Library/CoreServices/SpringBoard.app/DefaultApplicationState.plist	208
+System/Library/CoreServices/SpringBoard.app/DefaultEnabledWeeApps.plist	304
+System/Library/CoreServices/SpringBoard.app/DefaultIconState-375w-667h~iphone.plist	940
+System/Library/CoreServices/SpringBoard.app/DefaultIconState-568h~iphone.plist	940
+System/Library/CoreServices/SpringBoard.app/DefaultIconState-568h~ipod.plist	868
+System/Library/CoreServices/SpringBoard.app/DefaultIconState.plist	918
+System/Library/CoreServices/SpringBoard.app/DefaultIconState_CarDisplay.plist	256
+System/Library/CoreServices/SpringBoard.app/DefaultTodaySnippetBulletinOrder.plist	287
+System/Library/CoreServices/SpringBoard.app/DefaultTomorrowSnippetBulletinOrder.plist	132
+System/Library/CoreServices/SpringBoard.app/EmergencyCallStrings.strings	266
+System/Library/CoreServices/SpringBoard.app/Info.plist	1203
+System/Library/CoreServices/SpringBoard.app/PkgInfo	8
+System/Library/CoreServices/SpringBoard.app/PluginSpecification.plist	604
+System/Library/CoreServices/SpringBoard.app/RingerChanged.aif	14902
+System/Library/CoreServices/SpringBoard.app/SBApplicationShortcutMenuMask@2x.png	710	250 10 
+System/Library/CoreServices/SpringBoard.app/SIMToolkitCallDropped.aiff	15198
+System/Library/CoreServices/SpringBoard.app/SIMToolkitGeneralBeep.aiff	33570
+System/Library/CoreServices/SpringBoard.app/SIMToolkitNegativeACK.aiff	14562
+System/Library/CoreServices/SpringBoard.app/SIMToolkitPositiveACK.aiff	111186
+System/Library/CoreServices/SpringBoard.app/SIMToolkitSMS.aiff	43454
+System/Library/CoreServices/SpringBoard.app/SetupDashBoardStrings.plist	2563
+System/Library/CoreServices/SpringBoard.app/SpringBoard	10485648
+System/Library/CoreServices/SpringBoard.app/TVOutSettings.plist	537
+System/Library/CoreServices/SpringBoard.app/TinkX2.aif	14902
+System/Library/CoreServices/SpringBoard.app/US.uchr	5588
+System/Library/CoreServices/SpringBoard.app/_CodeSignature/CodeResources	2467
+System/Library/CoreServices/SpringBoard.app/com.apple.SpringBoard.mesa.plist	103
+System/Library/CoreServices/SpringBoard.app/com.apple.springboard-cloud-users.defaults	2090
+System/Library/CoreServices/SpringBoard.app/lock.aiff	70454
+System/Library/CoreServices/SpringBoard.app/ussd.aiff	233786
+System/Library/Frameworks/LocalAuthentication.framework/Support/MechanismPlugins/MechPasscode.bundle/Info.plist	828
+System/Library/Frameworks/LocalAuthentication.framework/Support/MechanismPlugins/MechPasscode.bundle/MechPasscode	136208
+System/Library/Frameworks/LocalAuthentication.framework/Support/MechanismPlugins/MechPasscode.bundle/_CodeSignature/CodeResources	2467
+System/Library/Frameworks/NotificationCenter.framework/Info.plist	1439
+System/Library/Frameworks/NotificationCenter.framework/_CodeSignature/CodeResources	2467
+System/Library/Frameworks/UserNotifications.framework/Info.plist	1242
+System/Library/Frameworks/UserNotifications.framework/_CodeSignature/CodeResources	2467
+System/Library/Frameworks/UserNotifications.framework/com.apple.UserNotifications.plist	42
+System/Library/Frameworks/UserNotificationsUI.framework/Info.plist	1442
+System/Library/Frameworks/UserNotificationsUI.framework/_CodeSignature/CodeResources	2467
+System/Library/Frameworks/VideoSubscriberAccount.framework/Support/VideoSubscriberAccountBulletind	34608
+System/Library/IdentityServices/ServiceDefinitions/com.apple.BulletinBoard.plist	330
+System/Library/IdentityServices/ServiceDefinitions/com.apple.private.alloy.bulletindistributor.plist	597
+System/Library/IdentityServices/ServiceDefinitions/com.apple.private.alloy.bulletindistributor.settings.plist	604
+System/Library/LaunchDaemons/com.apple.VideoSubscriberAccount.Bulletind.plist	729
+System/Library/LaunchDaemons/com.apple.newswidgetpolicyd.plist	745
+System/Library/NanoLaunchDaemons/com.apple.bulletindistributord.plist	531
+System/Library/NanoPreferenceBundles/General/PairedUnlockSettings.bundle/PasscodeSettings.plist	1030
+System/Library/PairedSyncServices/com.apple.pairedsync.bulletindistributor.plist	199
+System/Library/PreferenceBundles/BatteryUsageUI.bundle/NotificationCenter@2x.png	3771	58 58 
+System/Library/Preferences/Logging/Subsystems/com.apple.UserNotifications.plist	181
+System/Library/Preferences/Logging/Subsystems/com.apple.UserNotificationsUI.plist	551
+System/Library/Preferences/Logging/Subsystems/com.apple.widgets.plist	348
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/Info.plist	838
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/PlugIns/AppPredictionWidget.appex/AppPredictionWidget	73344
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/PlugIns/AppPredictionWidget.appex/Assets.car	53280
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/PlugIns/AppPredictionWidget.appex/Entitlements.plist	535
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/PlugIns/AppPredictionWidget.appex/Info.plist	1006
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/PlugIns/AppPredictionWidget.appex/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/AppPredictionWidget.framework/_CodeSignature/CodeResources	2820
+System/Library/PrivateFrameworks/BatteryCenter.framework/PlugIns/BatteryWidget.appex/Assets.car	18363
+System/Library/PrivateFrameworks/BatteryCenter.framework/PlugIns/BatteryWidget.appex/BatteryWidget	57088
+System/Library/PrivateFrameworks/BatteryCenter.framework/PlugIns/BatteryWidget.appex/Info.plist	1173
+System/Library/PrivateFrameworks/BatteryCenter.framework/PlugIns/BatteryWidget.appex/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/BulletinBoard.framework/DefaultSectionOrder.plist	686
+System/Library/PrivateFrameworks/BulletinBoard.framework/Info.plist	859
+System/Library/PrivateFrameworks/BulletinBoard.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/BulletinDistributorCompanion.framework/Info.plist	810
+System/Library/PrivateFrameworks/BulletinDistributorCompanion.framework/SectionConfiguration.plist	1061
+System/Library/PrivateFrameworks/BulletinDistributorCompanion.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/CameraUI.framework/Assets.car	71657
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-0-PhotoIris@2x.png	1585	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-1-PhotoIris@2x.png	1597	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-10-PhotoIris@2x.png	1650	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-11-PhotoIris@2x.png	1686	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-12-PhotoIris@2x.png	1678	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-13-PhotoIris@2x.png	1611	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-14-PhotoIris@2x.png	1593	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-15-PhotoIris@2x.png	1713	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-16-PhotoIris@2x.png	1708	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-17-PhotoIris@2x.png	1700	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-18-PhotoIris@2x.png	1710	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-19-PhotoIris@2x.png	1709	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-2-PhotoIris@2x.png	1604	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-20-PhotoIris@2x.png	1718	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-21-PhotoIris@2x.png	1798	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-22-PhotoIris@2x.png	1822	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-23-PhotoIris@2x.png	1852	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-24-PhotoIris@2x.png	1852	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-25-PhotoIris@2x.png	1836	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-26-PhotoIris@2x.png	1824	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-27-PhotoIris@2x.png	1862	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-28-PhotoIris@2x.png	1882	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-29-PhotoIris@2x.png	1865	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-3-PhotoIris@2x.png	1598	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-30-PhotoIris@2x.png	1859	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-31-PhotoIris@2x.png	1966	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-32-PhotoIris@2x.png	1989	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-33-PhotoIris@2x.png	1999	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-34-PhotoIris@2x.png	1990	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-35-PhotoIris@2x.png	2035	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-36-PhotoIris@2x.png	2089	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-37-PhotoIris@2x.png	2082	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-38-PhotoIris@2x.png	2097	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-39-PhotoIris@2x.png	2163	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-4-PhotoIris@2x.png	1582	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-40-PhotoIris@2x.png	2153	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-41-PhotoIris@2x.png	2159	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-42-PhotoIris@2x.png	2128	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-43-PhotoIris@2x.png	2132	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-44-PhotoIris@2x.png	2207	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-45-PhotoIris@2x.png	2305	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-46-PhotoIris@2x.png	2279	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-47-PhotoIris@2x.png	2289	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-48-PhotoIris@2x.png	2299	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-49-PhotoIris@2x.png	2319	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-5-PhotoIris@2x.png	1594	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-50-PhotoIris@2x.png	2369	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-51-PhotoIris@2x.png	2326	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-52-PhotoIris@2x.png	2412	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-53-PhotoIris@2x.png	2377	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-54-PhotoIris@2x.png	2306	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-55-PhotoIris@2x.png	2326	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-56-PhotoIris@2x.png	2346	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-57-PhotoIris@2x.png	2317	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-58-PhotoIris@2x.png	2303	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-59-PhotoIris@2x.png	2285	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-6-PhotoIris@2x.png	1605	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-60-PhotoIris@2x.png	2241	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-61-PhotoIris@2x.png	2278	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-62-PhotoIris@2x.png	2270	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-63-PhotoIris@2x.png	2268	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-64-PhotoIris@2x.png	2326	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-65-PhotoIris@2x.png	2311	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-66-PhotoIris@2x.png	2284	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-67-PhotoIris@2x.png	2234	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-68-PhotoIris@2x.png	2269	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-69-PhotoIris@2x.png	2281	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-7-PhotoIris@2x.png	1617	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-70-PhotoIris@2x.png	2307	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-71-PhotoIris@2x.png	2276	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-72-PhotoIris@2x.png	2223	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-73-PhotoIris@2x.png	2246	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-74-PhotoIris@2x.png	2259	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-75-PhotoIris@2x.png	2248	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-76-PhotoIris@2x.png	2175	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-77-PhotoIris@2x.png	2161	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-78-PhotoIris@2x.png	2115	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-79-PhotoIris@2x.png	2046	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-8-PhotoIris@2x.png	1616	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-80-PhotoIris@2x.png	2000	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-81-PhotoIris@2x.png	1984	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-82-PhotoIris@2x.png	1943	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-83-PhotoIris@2x.png	1884	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-84-PhotoIris@2x.png	1836	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-85-PhotoIris@2x.png	1850	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-86-PhotoIris@2x.png	1783	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-87-PhotoIris@2x.png	1769	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-88-PhotoIris@2x.png	1743	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-89-PhotoIris@2x.png	1616	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-9-PhotoIris@2x.png	1640	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-90-PhotoIris@2x.png	1600	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMIrisButton-91-PhotoIris@2x.png	1600	88 88 
+System/Library/PrivateFrameworks/CameraUI.framework/CAMZoomLabelBackground-bravo@2x.png	210	80 42 
+System/Library/PrivateFrameworks/CameraUI.framework/Entitlements.plist	1941
+System/Library/PrivateFrameworks/CameraUI.framework/Info.plist	751
+System/Library/PrivateFrameworks/CameraUI.framework/Support/nebulad	37024
+System/Library/PrivateFrameworks/CameraUI.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/FindMyDevice.framework/XPCServices/FindMyDeviceUserNotificationsXPCService.xpc/Entitlements.plist	82
+System/Library/PrivateFrameworks/FindMyDevice.framework/XPCServices/FindMyDeviceUserNotificationsXPCService.xpc/FindMyDeviceUserNotificationsXPCService	36976
+System/Library/PrivateFrameworks/FindMyDevice.framework/XPCServices/FindMyDeviceUserNotificationsXPCService.xpc/Info.plist	855
+System/Library/PrivateFrameworks/FindMyDevice.framework/XPCServices/FindMyDeviceUserNotificationsXPCService.xpc/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/GameCenterUI.framework/GKNotificationCenter@2x.png	11114	80 80 
+System/Library/PrivateFrameworks/NewsServices.framework/newswidgetpolicyd	37120
+System/Library/PrivateFrameworks/Preferences.framework/NotificationCenter@2x.png	1096	58 58 
+System/Library/PrivateFrameworks/Preferences.framework/Passcode@2x.png	3506	58 58 
+System/Library/PrivateFrameworks/Preferences.framework/PasscodeFailure@2x.png	2313	54 54 
+System/Library/PrivateFrameworks/Preferences.framework/passcodeDash@2x.png	2770	36 5 
+System/Library/PrivateFrameworks/Preferences.framework/passcodeDashInverted@2x.png	2825	36 5 
+System/Library/PrivateFrameworks/Preferences.framework/passcodeDot-full@2x.png	337	36 36 
+System/Library/PrivateFrameworks/Preferences.framework/passcodeDot-outline@2x.png	468	36 36 
+System/Library/PrivateFrameworks/Preferences.framework/passcodeDotInverted-full@2x.png	401	36 36 
+System/Library/PrivateFrameworks/Preferences.framework/passcodeDotInverted-outline@2x.png	658	36 36 
+System/Library/PrivateFrameworks/PreferencesUI.framework/5.0~Passcode Lock Assistant.plist	260
+System/Library/PrivateFrameworks/PreferencesUI.framework/Passcode Lock.plist	1734
+System/Library/PrivateFrameworks/ProactiveWidgetTracker.framework/Info.plist	797
+System/Library/PrivateFrameworks/ProactiveWidgetTracker.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/RemoteUI.framework/passcodeDash@2x.png	2770	36 5 
+System/Library/PrivateFrameworks/RemoteUI.framework/passcodeDot@2x.png	3018	36 36 
+System/Library/PrivateFrameworks/SpringBoardUI.framework/Assets.car	53115
+System/Library/PrivateFrameworks/SpringBoardUI.framework/Info.plist	776
+System/Library/PrivateFrameworks/SpringBoardUI.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/SpringBoardUIServices.framework/Assets.car	23443
+System/Library/PrivateFrameworks/SpringBoardUIServices.framework/Info.plist	1334
+System/Library/PrivateFrameworks/SpringBoardUIServices.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/TelephonyUI.framework/PlugIns/FavoritesTodayWidget.appex/FavoritesTodayWidget	36592
+System/Library/PrivateFrameworks/TelephonyUI.framework/PlugIns/FavoritesTodayWidget.appex/Info.plist	1112
+System/Library/PrivateFrameworks/TelephonyUI.framework/PlugIns/FavoritesTodayWidget.appex/PhoneIcon29x29@2x.png	3877	58 58 
+System/Library/PrivateFrameworks/TelephonyUI.framework/PlugIns/FavoritesTodayWidget.appex/PhoneIcon40x40@2x.png	2600	80 80 
+System/Library/PrivateFrameworks/TelephonyUI.framework/PlugIns/FavoritesTodayWidget.appex/PhoneIcon60x60@2x.png	5053	120 120 
+System/Library/PrivateFrameworks/TelephonyUI.framework/PlugIns/FavoritesTodayWidget.appex/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/ToneLibrary.framework/Vibrations/Synchronized/Bulletin.plist	731
+System/Library/PrivateFrameworks/UpNextWidget.framework/Assets.car	18382
+System/Library/PrivateFrameworks/UpNextWidget.framework/Info.plist	996
+System/Library/PrivateFrameworks/UpNextWidget.framework/PlugIns/UpNext.appex/Info.plist	994
+System/Library/PrivateFrameworks/UpNextWidget.framework/PlugIns/UpNext.appex/UpNext	41328
+System/Library/PrivateFrameworks/UpNextWidget.framework/PlugIns/UpNext.appex/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/UpNextWidget.framework/_CodeSignature/CodeResources	2807
+System/Library/PrivateFrameworks/UserNotificationServices.framework/Info.plist	809
+System/Library/PrivateFrameworks/UserNotificationServices.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/UserNotificationsKit.framework/Info.plist	791
+System/Library/PrivateFrameworks/UserNotificationsKit.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/UserNotificationsServer.framework/Info.plist	806
+System/Library/PrivateFrameworks/UserNotificationsServer.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/Assets.car	24043
+System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/Info.plist	802
+System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/NCAudioPauseGlyph.pdf	11561
+System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/NCAudioPlayGlyph.pdf	52897
+System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/NCVideoPlayGlyph.pdf	661741
+System/Library/PrivateFrameworks/UserNotificationsUIKit.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/Widgets.framework/DefaultTodayViewArchive~iphone.plist	362
+System/Library/PrivateFrameworks/Widgets.framework/Info.plist	748
+System/Library/PrivateFrameworks/Widgets.framework/_CodeSignature/CodeResources	2467
+System/Library/PrivateFrameworks/Widgets.framework/com.apple.widgets.plist	42
+Applications/Bridge.app/DeviceAssets/Screen-LongPasscode-v2-compact@2x.png	17908	136 170 
+Applications/Bridge.app/DeviceAssets/Screen-LongPasscode-v2-regular@2x.png	18384	142 177 
+Applications/Bridge.app/DeviceAssets/Screen-Passcode-v2-compact@2x.png	17764	136 170 
+Applications/Bridge.app/DeviceAssets/Screen-Passcode-v2-regular@2x.png	18280	142 177 
+Applications/FindMyFriends.app/PlugIns/FMFTodayWidget.appex/FMFTodayWidget	146096
+Applications/FindMyFriends.app/PlugIns/FMFTodayWidget.appex/Info.plist	1066
+Applications/FindMyFriends.app/PlugIns/FMFTodayWidget.appex/_CodeSignature/CodeResources	2467
+Applications/Fitness.app/PlugIns/activity-widget.appex/Info.plist	1055
+Applications/Fitness.app/PlugIns/activity-widget.appex/_CodeSignature/CodeResources	2467
+Applications/Fitness.app/PlugIns/activity-widget.appex/activity-widget	80592
+Applications/Maps.app/PlugIns/MapsWidget.appex/Assets.car	31187
+Applications/Maps.app/PlugIns/MapsWidget.appex/Info.plist	955
+Applications/Maps.app/PlugIns/MapsWidget.appex/MapsWidget	1072112
+Applications/Maps.app/PlugIns/MapsWidget.appex/_CodeSignature/CodeResources	2467
+Applications/Maps.app/PlugIns/TransitWidget.appex/Assets.car	372579
+Applications/Maps.app/PlugIns/TransitWidget.appex/Info.plist	1048
+Applications/Maps.app/PlugIns/TransitWidget.appex/TransitWidget	321984
+Applications/Maps.app/PlugIns/TransitWidget.appex/_CodeSignature/CodeResources	2467
+Applications/MobileCal.app/PlugIns/CalendarWidget.appex/CalendarWidget	93568
+Applications/MobileCal.app/PlugIns/CalendarWidget.appex/Info.plist	975
+Applications/MobileCal.app/PlugIns/CalendarWidget.appex/_CodeSignature/CodeResources	2467
+Applications/MobileMail.app/L-BulletinAccessoryBell@2x.png	269	20 22 
+Applications/MobileMail.app/L-BulletinAccessoryStar@2x.png	319	20 22 
+Applications/MobileMail.app/M-BulletinAccessoryBell@2x.png	255	18 20 
+Applications/MobileMail.app/M-BulletinAccessoryStar@2x.png	290	20 20 
+Applications/MobileMail.app/PlugIns/MailVIPWidget.appex/Entitlements.plist	274
+Applications/MobileMail.app/PlugIns/MailVIPWidget.appex/Info.plist	959
+Applications/MobileMail.app/PlugIns/MailVIPWidget.appex/MailVIPWidget	74864
+Applications/MobileMail.app/PlugIns/MailVIPWidget.appex/_CodeSignature/CodeResources	2467
+Applications/MobileMail.app/S-BulletinAccessoryBell@2x.png	258	17 19 
+Applications/MobileMail.app/S-BulletinAccessoryStar@2x.png	300	19 19 
+Applications/MobileMail.app/XL-BulletinAccessoryBell@2x.png	290	21 23 
+Applications/MobileMail.app/XL-BulletinAccessoryStar@2x.png	343	23 23 
+Applications/MobileMail.app/XS-BulletinAccessoryBell@2x.png	248	16 18 
+Applications/MobileMail.app/XS-BulletinAccessoryStar@2x.png	286	18 18 
+Applications/MobileMail.app/XXL-BulletinAccessoryBell@2x.png	315	23 25 
+Applications/MobileMail.app/XXL-BulletinAccessoryStar@2x.png	362	25 25 
+Applications/MobileMail.app/XXXL-BulletinAccessoryBell@2x.png	328	24 26 
+Applications/MobileMail.app/XXXL-BulletinAccessoryStar@2x.png	374	26 26 
+Applications/MobileSlideShow.app/Photos-NotificationCenter@2x.png	5017	40 40 
+Applications/MobileSlideShow.app/PlugIns/PhotosWidget.appex/Info.plist	971
+Applications/MobileSlideShow.app/PlugIns/PhotosWidget.appex/PhotosWidget	36832
+Applications/MobileSlideShow.app/PlugIns/PhotosWidget.appex/PhotosWidget-Entitlements.plist	498
+Applications/MobileSlideShow.app/PlugIns/PhotosWidget.appex/_CodeSignature/CodeResources	2467
+Applications/MobileSlideShow.app/PlugIns/com.apple.social.StreamShareService.appex/Photos-NotificationCenter@2x.png	5017	40 40 
+Applications/Reminders.app/PlugIns/RemindersWidget.appex/Assets.car	30725
+Applications/Reminders.app/PlugIns/RemindersWidget.appex/Info.plist	988
+Applications/Reminders.app/PlugIns/RemindersWidget.appex/RemindersWidget	147552
+Applications/Reminders.app/PlugIns/RemindersWidget.appex/_CodeSignature/CodeResources	2467
+Applications/Stocks.app/PlugIns/StocksWidget.appex/Info.plist	1082
+Applications/Stocks.app/PlugIns/StocksWidget.appex/StocksWidget	76912
+Applications/Stocks.app/PlugIns/StocksWidget.appex/_CodeSignature/CodeResources	2467
+Applications/Tips.app/PlugIns/TipsWidgetExtension.appex/Assets.car	21764
+Applications/Tips.app/PlugIns/TipsWidgetExtension.appex/Info.plist	971
+Applications/Tips.app/PlugIns/TipsWidgetExtension.appex/TipsWidgetExtension	272848
+Applications/Tips.app/PlugIns/TipsWidgetExtension.appex/_CodeSignature/CodeResources	2467
+Applications/Weather.app/PlugIns/WeatherAppTodayWidget.appex/Info.plist	1015
+Applications/Weather.app/PlugIns/WeatherAppTodayWidget.appex/WeatherAppTodayWidget	66000
+Applications/Weather.app/PlugIns/WeatherAppTodayWidget.appex/_CodeSignature/CodeResources	2467
+Applications/iBooks.app/AppleWidgetController.js	9703

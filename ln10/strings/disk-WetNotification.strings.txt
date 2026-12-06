@@ -1,0 +1,65 @@
+
+[__TEXT.__objc_methname]
+------------------------
+0x100003d2f: "extensionContext"
+0x100003d4b: "firstObject"
+0x100003d57: "userInfo"
+0x100003e22: "setNumberOfLines:"
+0x100003e34: "sizeToFit"
+0x100003e5b: "setNeedsLayout"
+0x100003e6a: "invalidatePreferredContentSize"
+0x100003e93: "frame"
+0x100003d60: "alloc"
+0x100003d66: "initWithFrame:"
+0x100003e10: "setLineBreakMode:"
+0x100003ea7: "viewWillLayoutSubviews"
+0x100003ebe: "viewDidLayoutSubviews"
+0x100003ef4: ".cxx_destruct"
+0x100003d26: "loadView"
+0x100003d75: "setView:"
+0x100003de2: "redColor"
+0x100003ed4: "initialize"
+0x100003edf: "preferredContentSize"
+0x100003e99: "sizeThatFits:"
+0x100003f02: "_imageView"
+0x100003d20: "class"
+0x100003d40: "inputItems"
+0x100003d8a: "initWithImage:"
+0x100003d99: "view"
+0x100003db1: "setTextAlignment:"
+0x100003e3e: "systemFontOfSize:"
+0x100003e50: "blackColor"
+0x100003f19: "_bodyLabel"
+0x100003d9e: "addSubview:"
+0x100003deb: "setTextColor:"
+0x100003df9: "objectForKey:"
+0x100003f0d: "_titleLabel"
+0x100003daa: "bounds"
+0x100003dc3: "boldSystemFontOfSize:"
+0x100003dd9: "setFont:"
+0x100003e07: "setText:"
+0x100003e89: "setFrame:"
+0x100003d7e: "imageNamed:"
+
+[__TEXT.__cstring]
+------------------
+0x100003f24: "titleImage"
+0x100003f2f: "header"
+0x100003f36: "body"
+
+[__TEXT.__objc_classname]
+-------------------------
+0x100003f3b: "WetNotificationViewController"
+
+[__TEXT.__objc_methtype]
+------------------------
+0x100003f5b: "v16@0:8"
+0x100003f63: "{CGSize=dd}16@0:8"
+0x100003f75: "@\"UIImageView\""
+0x100003f84: "@\"UILabel\""
+
+CFStrings
+---------
+0x100004040:  "titleImage"
+0x100004060:  "header"
+0x100004080:  "body"
