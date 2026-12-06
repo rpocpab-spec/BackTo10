@@ -325,8 +325,9 @@ static void SB10ShackleUnlock(UIView *shackle) {
     UIImage *body = SB10Art(@"Black_LockBody");
     UIImage *shackle = SB10Art(@"Black_LockShackle");
     if (!body || !shackle) return;
-    id bodyView = [self respondsToSelector:@selector(bodyView)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(bodyView)) : nil;
-    id shackleView = [self respondsToSelector:@selector(shackleView)] ? ((id (*)(id, SEL))objc_msgSend)(self, @selector(shackleView)) : nil;
+    id lock = (id)self;
+    id bodyView = [lock respondsToSelector:@selector(bodyView)] ? ((id (*)(id, SEL))objc_msgSend)(lock, @selector(bodyView)) : nil;
+    id shackleView = [lock respondsToSelector:@selector(shackleView)] ? ((id (*)(id, SEL))objc_msgSend)(lock, @selector(shackleView)) : nil;
     if ([bodyView isKindOfClass:UIImageView.class]) {
         ((UIImageView *)bodyView).image = body;
         if (![((UIImageView *)bodyView).layer.animationKeys count]) ((UIImageView *)bodyView).frame = CGRectMake(0, 6, 8, 6);
