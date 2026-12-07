@@ -248,7 +248,15 @@ static UIImage *SB10BatteryImage(UIImage *bg, UIImage *insides, double level, UI
         CGContextClipToRect(ctx.CGContext, CGRectMake(pad + 1, 0, 20.5 * level, canvas.height));
         [tintedFill drawAtPoint:CGPointMake(pad, pad)];
         CGContextRestoreGState(ctx.CGContext);
+        // body as in 10.3.3; the terminal is moved right by 0.2 pt so the gap to the body stays the same
+        CGContextSaveGState(ctx.CGContext);
+        CGContextClipToRect(ctx.CGContext, CGRectMake(0, 0, pad + 22.8, canvas.height));
         [tintedBG drawAtPoint:CGPointMake(pad, pad)];
+        CGContextRestoreGState(ctx.CGContext);
+        CGContextSaveGState(ctx.CGContext);
+        CGContextClipToRect(ctx.CGContext, CGRectMake(pad + 22.8 + 0.2, 0, canvas.width, canvas.height));
+        [tintedBG drawAtPoint:CGPointMake(pad + 0.2, pad)];
+        CGContextRestoreGState(ctx.CGContext);
         // outline +0.2 pt: shifted copies, clipped away inside the original outline so the inner gap is untouched
         CGContextSaveGState(ctx.CGContext);
         CGMutablePathRef path = CGPathCreateMutable();
@@ -388,7 +396,10 @@ static void SB10LayoutBattery(UIView *view) {
     id result = %orig;
     UIImageView *bolt = ((id (*)(id, SEL))objc_msgSend)(self, @selector(chargingView));
     UIImage *image = SB10Art(@"Black_BatteryChargingAccessory");
-    if (image && [bolt isKindOfClass:UIImageView.class]) bolt.image = image;
+    if (image && [bolt isKindOfClass:UIImageView.class]) {
+        UIImage *white = SB10Tinted(image, UIColor.whiteColor); // the bolt is white, as in 10.3.3
+        bolt.image = [(white ?: image) imageWithRenderingMode:UIImageRenderingModeAlwaysOriginal];
+    }
     return result;
 }
 %end
