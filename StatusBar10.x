@@ -503,8 +503,8 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 // Only the connection icons (signal bars, Wi-Fi) come from iOS 10.3.3; everything else stays system.
 // Other groups are kept in the code but start only when their name is in /var/jb/var/mobile/Library/BackTo10/on.txt.
 static BOOL SB10On(NSString *name) {
-    // icons on by default; battery, fonts, network text/position and spacing only through on.txt
-    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons", @"battery"]) if ([name isEqualToString:on]) return YES;
+    // everything is on by default; the file on.txt only adds names of groups that are off by default (none now)
+    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons", @"battery", @"fonts", @"network", @"spacing"]) if ([name isEqualToString:on]) return YES;
     NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/on.txt" encoding:NSUTF8StringEncoding error:nil];
     if (!list.length) return NO;
     return [list rangeOfString:name].location != NSNotFound;
@@ -516,7 +516,7 @@ void SB10Install(void) {
     if (NSClassFromString(@"STUIStatusBarIndicatorItem") && SB10On(@"indicators")) %init(SB10Indicators);
     if (NSClassFromString(@"STUIStatusBarCellularSignalView") && SB10On(@"signal")) %init(SB10Signal);
     if (NSClassFromString(@"STUIStatusBarWifiSignalView") && SB10On(@"wifi")) %init(SB10Wifi);
-    if (NSClassFromString(@"STUIStatusBarStringView") && SB10On(@"neticons")) %init(SB10NetIcons);
+    if (NSClassFromString(@"STUIStatusBarStringView") && SB10On(@"neticons") && !SB10On(@"network")) %init(SB10NetIcons);
     if (NSClassFromString(@"STUIStatusBarBatteryView") && SB10On(@"battery")) %init(SB10Battery);
     if (NSClassFromString(@"STUIStatusBarStyleAttributes") && SB10On(@"fonts")) %init(SB10Fonts);
     if (NSClassFromString(@"STUIStatusBarLockView") && SB10On(@"lock")) %init(SB10Lock);
