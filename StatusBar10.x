@@ -114,8 +114,8 @@ static UIImage *SB10SignalImage(UIView *view, BOOL wifi) {
 static const void *kSB10SignalActive = &kSB10SignalActive;
 static const void *kSB10SignalInactive = &kSB10SignalInactive;
 
-static void SB10ApplySignal(UIView *view) {
-    UIImage *image = SB10SignalImage(view, NO);
+static void SB10ApplySignal(UIView *view, BOOL wifi) {
+    UIImage *image = SB10SignalImage(view, wifi);
     static BOOL logged;
     if (!logged) { logged = YES; B10Log(@"signal: first draw, image %d, bounds %@", image != nil, NSStringFromCGRect(view.bounds)); }
     if (!image) return;
@@ -156,23 +156,53 @@ static void SB10ApplySignal(UIView *view) {
 - (void)setActiveColor:(UIColor *)colour {
     if (colour && ![colour isEqual:UIColor.clearColor]) objc_setAssociatedObject(self, kSB10SignalActive, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     %orig(UIColor.clearColor);
-    SB10ApplySignal((UIView *)self);
+    SB10ApplySignal((UIView *)self, NO);
 }
 - (void)setInactiveColor:(UIColor *)colour {
     %orig(UIColor.clearColor);
 }
 - (void)layoutSubviews {
     %orig;
-    SB10ApplySignal((UIView *)self);
+    SB10ApplySignal((UIView *)self, NO);
 }
 - (void)_updateBars {
     %orig;
     [(UIView *)self invalidateIntrinsicContentSize];
-    SB10ApplySignal((UIView *)self);
+    SB10ApplySignal((UIView *)self, NO);
 }
 - (void)_updateActiveBars {
     %orig;
-    SB10ApplySignal((UIView *)self);
+    SB10ApplySignal((UIView *)self, NO);
+}
+%end
+%end
+
+%group SB10Wifi
+%hook STUIStatusBarWifiSignalView
+- (CGSize)intrinsicContentSize {
+    UIImage *image = SB10SignalImage((UIView *)self, YES);
+    return image ? image.size : %orig;
+}
+- (void)setActiveColor:(UIColor *)colour {
+    if (colour && ![colour isEqual:UIColor.clearColor]) objc_setAssociatedObject(self, kSB10SignalActive, colour, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
+    %orig(UIColor.clearColor);
+    SB10ApplySignal((UIView *)self, YES);
+}
+- (void)setInactiveColor:(UIColor *)colour {
+    %orig(UIColor.clearColor);
+}
+- (void)layoutSubviews {
+    %orig;
+    SB10ApplySignal((UIView *)self, YES);
+}
+- (void)_updateBars {
+    %orig;
+    [(UIView *)self invalidateIntrinsicContentSize];
+    SB10ApplySignal((UIView *)self, YES);
+}
+- (void)_updateActiveBars {
+    %orig;
+    SB10ApplySignal((UIView *)self, YES);
 }
 %end
 %end
@@ -410,6 +440,21 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 %end
 %end
 
+// only the pictures for LTE / GPRS / VPN (no text, font or position changes)
+%group SB10NetIcons
+%hook STUIStatusBarStringView
+- (void)setText:(NSString *)text {
+    %orig(text);
+    SB10NetworkImage((UILabel *)self, text);
+}
+- (void)applyStyleAttributes:(id)attributes {
+    %orig;
+    NSString *text = objc_getAssociatedObject(self, kSB10NetText);
+    if (text) SB10NetworkImage((UILabel *)self, text);
+}
+%end
+%end
+
 // отступы 10.3.3: между значками 6 (standardPadding), от края 6 (edgePadding)
 %group SB10Spacing
 %hook STUIStatusBarRegionAxisStackingLayout
@@ -433,7 +478,8 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 // Only the connection icons (signal bars, Wi-Fi) come from iOS 10.3.3; everything else stays system.
 // Other groups are kept in the code but start only when their name is in /var/jb/var/mobile/Library/BackTo10/on.txt.
 static BOOL SB10On(NSString *name) {
-    if ([name isEqualToString:@"signal"]) return YES;
+    // icons on by default; battery, fonts, network text/position and spacing only through on.txt
+    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons"]) if ([name isEqualToString:on]) return YES;
     NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/on.txt" encoding:NSUTF8StringEncoding error:nil];
     if (!list.length) return NO;
     return [list rangeOfString:name].location != NSNotFound;
@@ -444,6 +490,8 @@ void SB10Install(void) {
     B10Log(@"status bar: install, groups: signal=%d indicators=%d battery=%d fonts=%d lock=%d network=%d spacing=%d", SB10On(@"signal"), SB10On(@"indicators"), SB10On(@"battery"), SB10On(@"fonts"), SB10On(@"lock"), SB10On(@"network"), SB10On(@"spacing"));
     if (NSClassFromString(@"STUIStatusBarIndicatorItem") && SB10On(@"indicators")) %init(SB10Indicators);
     if (NSClassFromString(@"STUIStatusBarCellularSignalView") && SB10On(@"signal")) %init(SB10Signal);
+    if (NSClassFromString(@"STUIStatusBarWifiSignalView") && SB10On(@"wifi")) %init(SB10Wifi);
+    if (NSClassFromString(@"STUIStatusBarStringView") && SB10On(@"neticons")) %init(SB10NetIcons);
     if (NSClassFromString(@"STUIStatusBarBatteryView") && SB10On(@"battery")) %init(SB10Battery);
     if (NSClassFromString(@"STUIStatusBarStyleAttributes") && SB10On(@"fonts")) %init(SB10Fonts);
     if (NSClassFromString(@"STUIStatusBarLockView") && SB10On(@"lock")) %init(SB10Lock);
