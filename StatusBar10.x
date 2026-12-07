@@ -508,11 +508,7 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
         && ![@[@"LTE", @"GPRS"] containsObject:text] && !objc_getAssociatedObject(self, kSB10NetText);
     CGAffineTransform shift = carrier ? CGAffineTransformMakeTranslation(0, -1.5) : CGAffineTransformIdentity;
     if (!CGAffineTransformEqualToTransform(label.transform, shift)) label.transform = shift;
-    // UIStatusBarLockScreenForegroundStyleAttributes (10.3.3): на экране блокировки шрифт 14 pt, обычный системный
-    Class barClass = NSClassFromString(@"STUIStatusBar");
-    UIView *bar = label;
-    while (bar && barClass && ![bar isKindOfClass:barClass]) bar = bar.superview;
-    if ([objc_getAssociatedObject(bar, kSB10OnLock) boolValue] && fabs(label.font.pointSize - 14) > 0.1) label.font = [UIFont systemFontOfSize:14];
+    // the operator name keeps the same size everywhere (home, lock screen, notification shade)
 }
 - (void)applyStyleAttributes:(id)attributes {
     %orig;
