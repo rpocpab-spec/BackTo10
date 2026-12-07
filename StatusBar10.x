@@ -254,6 +254,7 @@ static UIImage *SB10BatteryImage(UIImage *bg, UIImage *insides, double level, UI
         CGMutablePathRef path = CGPathCreateMutable();
         CGPathAddRect(path, NULL, CGRectMake(0, 0, canvas.width, canvas.height));
         CGPathAddRect(path, NULL, CGRectMake(pad + 0.5, pad + 6, 21.5, 8.5));
+        CGPathAddRect(path, NULL, CGRectMake(pad + 22.8, 0, canvas.width, canvas.height)); // the terminal on the right stays untouched
         CGContextAddPath(ctx.CGContext, path);
         CGContextEOClip(ctx.CGContext);
         CGPathRelease(path);
