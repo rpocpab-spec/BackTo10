@@ -240,15 +240,26 @@ static UIImage *SB10BatteryImage(UIImage *bg, UIImage *insides, double level, UI
     UIImage *tintedFill = SB10Tinted(insides, fill);
     UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
     format.scale = 6; // fractional offsets below need a finer canvas than @2x
-    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:bg.size format:format];
+    const CGFloat pad = 0.2; // room for the outline to grow outwards only; the gap to the fill stays as in 10.3.3
+    CGSize canvas = CGSizeMake(bg.size.width + 2 * pad, bg.size.height + 2 * pad);
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:canvas format:format];
     result = [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
         CGContextSaveGState(ctx.CGContext);
-        CGContextClipToRect(ctx.CGContext, CGRectMake(1, 0, 20.5 * level, bg.size.height));
-        [tintedFill drawAtPoint:CGPointZero];
+        CGContextClipToRect(ctx.CGContext, CGRectMake(pad + 1, 0, 20.5 * level, canvas.height));
+        [tintedFill drawAtPoint:CGPointMake(pad, pad)];
         CGContextRestoreGState(ctx.CGContext);
-        // outline +0.2 pt: the body is drawn again shifted by 0.2 pt right and down
-        for (NSNumber *dx in @[@0, @0.2]) for (NSNumber *dy in @[@0, @0.2])
+        [tintedBG drawAtPoint:CGPointMake(pad, pad)];
+        // outline +0.2 pt: shifted copies, clipped away inside the original outline so the inner gap is untouched
+        CGContextSaveGState(ctx.CGContext);
+        CGMutablePathRef path = CGPathCreateMutable();
+        CGPathAddRect(path, NULL, CGRectMake(0, 0, canvas.width, canvas.height));
+        CGPathAddRect(path, NULL, CGRectMake(pad + 0.5, pad + 6, 21.5, 8.5));
+        CGContextAddPath(ctx.CGContext, path);
+        CGContextEOClip(ctx.CGContext);
+        CGPathRelease(path);
+        for (NSNumber *dx in @[@0, @0.2, @0.4]) for (NSNumber *dy in @[@0, @0.2, @0.4])
             [tintedBG drawAtPoint:CGPointMake(dx.doubleValue, dy.doubleValue)];
+        CGContextRestoreGState(ctx.CGContext);
     }];
     if (result) cache[key] = result;
     return result;
@@ -304,7 +315,7 @@ static void SB10LayoutBattery(UIView *view) {
     if (!picture) return;
     // the picture is 24.5 x 20 pt: placed at the left edge, centred vertically
     view.layer.contentsScale = 6;
-    view.layer.contentsGravity = kCAGravityLeft;
+    view.layer.contentsGravity = fabs(view.bounds.size.width - bg.size.width) < 0.6 ? kCAGravityCenter : kCAGravityLeft;
     if (view.layer.contents != (__bridge id)picture.CGImage) view.layer.contents = (__bridge id)picture.CGImage;
     SB10HideOthers(view);
 }
