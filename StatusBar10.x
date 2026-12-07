@@ -239,18 +239,52 @@ static UIImage *SB10BatteryImage(UIImage *bg, UIImage *insides, double level, UI
     UIImage *tintedBG = SB10Tinted(bg, body);
     UIImage *tintedFill = SB10Tinted(insides, fill);
     UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
-    format.scale = bg.scale;
+    format.scale = 6; // fractional offsets below need a finer canvas than @2x
     UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:bg.size format:format];
     result = [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
         CGContextSaveGState(ctx.CGContext);
         CGContextClipToRect(ctx.CGContext, CGRectMake(1, 0, 20.5 * level, bg.size.height));
         [tintedFill drawAtPoint:CGPointZero];
         CGContextRestoreGState(ctx.CGContext);
-        for (NSNumber *dx in @[@0, @0.5]) for (NSNumber *dy in @[@0, @0.5])
+        // outline +0.2 pt: the body is drawn again shifted by 0.2 pt right and down
+        for (NSNumber *dx in @[@0, @0.2]) for (NSNumber *dy in @[@0, @0.2])
             [tintedBG drawAtPoint:CGPointMake(dx.doubleValue, dy.doubleValue)];
     }];
     if (result) cache[key] = result;
     return result;
+}
+
+// the state of charging: through the getter, then the instance variable; names of all charge methods are logged once
+static NSInteger SB10ChargingState(UIView *view) {
+    static BOOL logged;
+    if (!logged) {
+        logged = YES;
+        NSMutableArray *names = [NSMutableArray array];
+        for (Class c = [view class]; c && c != UIView.class; c = class_getSuperclass(c)) {
+            unsigned int count = 0;
+            Method *methods = class_copyMethodList(c, &count);
+            for (unsigned int i = 0; i < count; i++) {
+                NSString *name = NSStringFromSelector(method_getName(methods[i]));
+                if ([name rangeOfString:@"harg" options:NSCaseInsensitiveSearch].location != NSNotFound) [names addObject:name];
+            }
+            free(methods);
+            unsigned int ivarCount = 0;
+            Ivar *ivars = class_copyIvarList(c, &ivarCount);
+            for (unsigned int i = 0; i < ivarCount; i++) [names addObject:[NSString stringWithFormat:@"ivar %s", ivar_getName(ivars[i])]];
+            free(ivars);
+        }
+        B10Log(@"battery view members: %@", [names componentsJoinedByString:@" "]);
+    }
+    for (NSString *name in @[@"chargingState", @"isCharging", @"charging", @"isPluggedIn"]) {
+        SEL selector = NSSelectorFromString(name);
+        if (![view respondsToSelector:selector]) continue;
+        NSInteger value = ((NSInteger (*)(id, SEL))objc_msgSend)(view, selector);
+        static NSMutableDictionary *last;
+        if (!last) last = [NSMutableDictionary dictionary];
+        if (![last[name] isEqual:@(value)]) { last[name] = @(value); B10Log(@"battery %@ = %ld", name, (long)value); }
+        if (value != 0) return value;
+    }
+    return 0;
 }
 
 static void SB10LayoutBattery(UIView *view) {
@@ -261,7 +295,7 @@ static void SB10LayoutBattery(UIView *view) {
     if (!bg || !insides) return;
     double level = [view respondsToSelector:@selector(chargePercent)] ? ((double (*)(id, SEL))objc_msgSend)(view, @selector(chargePercent)) : 1.0;
     level = MAX(0.0, MIN(level, 1.0));
-    NSInteger state = [view respondsToSelector:@selector(chargingState)] ? ((NSInteger (*)(id, SEL))objc_msgSend)(view, @selector(chargingState)) : 0;
+    NSInteger state = SB10ChargingState(view);
     UIColor *colour = objc_getAssociatedObject(view, kSB10Colour) ?: UIColor.whiteColor;
     UIColor *fill = colour;
     if (state != 0) fill = [UIColor colorWithRed:0.30 green:0.85 blue:0.39 alpha:1];
@@ -269,7 +303,7 @@ static void SB10LayoutBattery(UIView *view) {
     UIImage *picture = SB10BatteryImage(bg, insides, level, colour, fill);
     if (!picture) return;
     // the picture is 24.5 x 20 pt: placed at the left edge, centred vertically
-    view.layer.contentsScale = bg.scale;
+    view.layer.contentsScale = 6;
     view.layer.contentsGravity = kCAGravityLeft;
     if (view.layer.contents != (__bridge id)picture.CGImage) view.layer.contents = (__bridge id)picture.CGImage;
     SB10HideOthers(view);
