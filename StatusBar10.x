@@ -557,7 +557,7 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 // Other groups are kept in the code but start only when their name is in /var/jb/var/mobile/Library/BackTo10/on.txt.
 static BOOL SB10On(NSString *name) {
     // everything is on by default; the file on.txt only adds names of groups that are off by default (none now)
-    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons", @"battery", @"fonts", @"network", @"spacing"]) if ([name isEqualToString:on]) return YES;
+    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons", @"fonts", @"network", @"spacing"]) if ([name isEqualToString:on]) return YES;
     NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/on.txt" encoding:NSUTF8StringEncoding error:nil];
     if (!list.length) return NO;
     return [list rangeOfString:name].location != NSNotFound;
