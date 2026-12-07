@@ -44,7 +44,7 @@ static void SB10HideOthers(UIView *view) {
     }
 }
 
-static UIImageView *SB10ImageView(UIView *parent, NSInteger tag) {
+__attribute__((unused)) static UIImageView *SB10ImageView(UIView *parent, NSInteger tag) {
     UIImageView *iv = (UIImageView *)[parent viewWithTag:tag];
     if (!iv) {
         iv = [[UIImageView alloc] init];
@@ -210,6 +210,49 @@ static void SB10ApplySignal(UIView *view, BOOL wifi) {
 // ---------------------------------------------------------------- battery
 // iOS 10 battery: body picture (BG), fill picture (Insides) clipped to the charge; the charging bolt is a separate picture to the left of the body.
 // Fill area: x 2...42 px of 49, i.e. 1 pt to 21.5 pt.
+// the body picture is thickened: the 10.3.3 outline is a hairline of 1 px (@2x), on a 3x/OLED screen next to iOS 17
+// graphics it looks thin and rough. The picture is drawn 4 times shifted by half a point (outline 2 px = 1 pt).
+// Everything is drawn into ONE picture that is the contents of the battery view's own layer: no view is added.
+static UIImage *SB10Tinted(UIImage *template, UIColor *colour) {
+    UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+    format.scale = template.scale;
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:template.size format:format];
+    return [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
+        CGRect rect = CGRectMake(0, 0, template.size.width, template.size.height);
+        [colour setFill];
+        [[template imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate] drawInRect:rect];
+        CGContextSetBlendMode(ctx.CGContext, kCGBlendModeSourceIn);
+        CGContextFillRect(ctx.CGContext, rect);
+    }];
+}
+
+static UIImage *SB10BatteryImage(UIImage *bg, UIImage *insides, double level, UIColor *body, UIColor *fill) {
+    static NSMutableDictionary *cache;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ cache = [NSMutableDictionary dictionary]; });
+    CGFloat br = 1, bgc = 1, bb = 1, ba = 1, fr = 1, fg = 1, fb = 1, fa = 1;
+    [body getRed:&br green:&bgc blue:&bb alpha:&ba];
+    [fill getRed:&fr green:&fg blue:&fb alpha:&fa];
+    NSString *key = [NSString stringWithFormat:@"%ld|%.3f,%.3f,%.3f,%.3f|%.3f,%.3f,%.3f,%.3f", lround(level * 41), br, bgc, bb, ba, fr, fg, fb, fa];
+    UIImage *result = cache[key];
+    if (result) return result;
+    UIImage *tintedBG = SB10Tinted(bg, body);
+    UIImage *tintedFill = SB10Tinted(insides, fill);
+    UIGraphicsImageRendererFormat *format = [UIGraphicsImageRendererFormat preferredFormat];
+    format.scale = bg.scale;
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:bg.size format:format];
+    result = [renderer imageWithActions:^(UIGraphicsImageRendererContext *ctx) {
+        CGContextSaveGState(ctx.CGContext);
+        CGContextClipToRect(ctx.CGContext, CGRectMake(1, 0, 20.5 * level, bg.size.height));
+        [tintedFill drawAtPoint:CGPointZero];
+        CGContextRestoreGState(ctx.CGContext);
+        for (NSNumber *dx in @[@0, @0.5]) for (NSNumber *dy in @[@0, @0.5])
+            [tintedBG drawAtPoint:CGPointMake(dx.doubleValue, dy.doubleValue)];
+    }];
+    if (result) cache[key] = result;
+    return result;
+}
+
 static void SB10LayoutBattery(UIView *view) {
     UIImage *bg = SB10Art(@"Black_BatteryDrainingBG");
     UIImage *insides = SB10Art(@"Black_BatteryDrainingInsides");
@@ -219,34 +262,16 @@ static void SB10LayoutBattery(UIView *view) {
     double level = [view respondsToSelector:@selector(chargePercent)] ? ((double (*)(id, SEL))objc_msgSend)(view, @selector(chargePercent)) : 1.0;
     level = MAX(0.0, MIN(level, 1.0));
     NSInteger state = [view respondsToSelector:@selector(chargingState)] ? ((NSInteger (*)(id, SEL))objc_msgSend)(view, @selector(chargingState)) : 0;
-    BOOL charging = state != 0;
-    UIColor *colour = objc_getAssociatedObject(view, kSB10Colour) ?: UIColor.whiteColor; // tintColor is the system blue here
+    UIColor *colour = objc_getAssociatedObject(view, kSB10Colour) ?: UIColor.whiteColor;
     UIColor *fill = colour;
-    if (charging) fill = [UIColor colorWithRed:0.30 green:0.85 blue:0.39 alpha:1];
+    if (state != 0) fill = [UIColor colorWithRed:0.30 green:0.85 blue:0.39 alpha:1];
     else if (level <= 0.2) fill = [UIColor colorWithRed:1.0 green:0.23 blue:0.19 alpha:1];
-
-    CGSize size = bg.size;
-    CGFloat y = (view.bounds.size.height - size.height) / 2;
-    UIImageView *body = SB10ImageView(view, kSB10Tag);
-    body.image = bg;
-    body.tintColor = colour;
-    body.frame = CGRectMake(0, y, size.width, size.height);
-
-    UIView *clip = [view viewWithTag:kSB10ClipTag];
-    if (!clip) {
-        clip = [[UIView alloc] init];
-        clip.tag = kSB10ClipTag;
-        clip.clipsToBounds = YES;
-        UIImageView *inner = [[UIImageView alloc] init];
-        [clip addSubview:inner];
-        [view addSubview:clip];
-    }
-    clip.frame = CGRectMake(1, y, 20.5 * level, size.height);
-    UIImageView *inner = (UIImageView *)clip.subviews.firstObject;
-    inner.image = insides;
-    inner.tintColor = fill;
-    inner.frame = CGRectMake(-1, 0, size.width, size.height);
-
+    UIImage *picture = SB10BatteryImage(bg, insides, level, colour, fill);
+    if (!picture) return;
+    // the picture is 24.5 x 20 pt: placed at the left edge, centred vertically
+    view.layer.contentsScale = bg.scale;
+    view.layer.contentsGravity = kCAGravityLeft;
+    if (view.layer.contents != (__bridge id)picture.CGImage) view.layer.contents = (__bridge id)picture.CGImage;
     SB10HideOthers(view);
 }
 
@@ -479,7 +504,7 @@ static void SB10NetworkImage(UILabel *label, NSString *text) {
 // Other groups are kept in the code but start only when their name is in /var/jb/var/mobile/Library/BackTo10/on.txt.
 static BOOL SB10On(NSString *name) {
     // icons on by default; battery, fonts, network text/position and spacing only through on.txt
-    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons"]) if ([name isEqualToString:on]) return YES;
+    for (NSString *on in @[@"signal", @"wifi", @"indicators", @"lock", @"neticons", @"battery"]) if ([name isEqualToString:on]) return YES;
     NSString *list = [NSString stringWithContentsOfFile:@"/var/jb/var/mobile/Library/BackTo10/on.txt" encoding:NSUTF8StringEncoding error:nil];
     if (!list.length) return NO;
     return [list rangeOfString:name].location != NSNotFound;
